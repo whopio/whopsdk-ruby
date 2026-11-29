@@ -20,6 +20,15 @@ module Whop_sdk
           AVG_BUSINESS_AGE = "avg_business_age"
           AVG_OWNER_AGE = "avg_owner_age"
           AVG_CUSTOMER_AGE = "avg_customer_age"
+          P10GROSS_REVENUE = "p10_gross_revenue"
+          P25GROSS_REVENUE = "p25_gross_revenue"
+          P75GROSS_REVENUE = "p75_gross_revenue"
+          P90GROSS_REVENUE = "p90_gross_revenue"
+          WHOP_INDEX = "whop_index"
+          CHECKOUTS = "checkouts"
+          PAYMENT_STARTED = "payment_started"
+          COMPLETED_CHECKOUTS = "completed_checkouts"
+          CHECKOUT_CONVERSION = "checkout_conversion"
         end
       end
     end

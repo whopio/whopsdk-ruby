@@ -6,11 +6,16 @@ require_relative "custom.gemspec"
 #       You can change them here or overwrite them in the custom gemspec file.
 Gem::Specification.new do |spec|
   spec.name = "whop_sdk"
-  spec.authors = ["Whop_sdk"]
+  spec.authors = ["Whop"]
   spec.version = "2.8.1"
-  spec.summary = "Ruby client library for the Whop_sdk API"
-  spec.description = "The Whop_sdk Ruby library provides convenient access to the Whop_sdk API from Ruby."
+  spec.summary = "Ruby library for the Whop API"
+  spec.description = "Typed access to the Whop API from Ruby, with helpers to verify webhooks and user tokens, " \
+                     "authenticate with OIDC, and watch live reads."
+  spec.license = "Apache-2.0"
+  spec.homepage = "https://github.com/whopio/whopsdk-ruby"
   spec.required_ruby_version = ">= 3.3.0"
+  spec.metadata["source_code_uri"] = "https://github.com/whopio/whopsdk-ruby"
+  spec.metadata["documentation_uri"] = "https://docs.whop.com/api-reference"
   spec.metadata["rubygems_mfa_required"] = "true"
 
   # Specify which files should be added to the gem when it is released.
@@ -33,13 +38,13 @@ Gem::Specification.new do |spec|
   end
   spec.files = tracked_files.reject do |f|
     (f == gemspec) ||
-      f.start_with?(*%w[bin/ test/ spec/ features/ .git appveyor Gemfile])
+      f.start_with?(*%w[bin/ test/ spec/ features/ .git .fern/ appveyor Gemfile])
   end
   spec.bindir = "exe"
   spec.executables = spec.files.grep(%r{\Aexe/}) { |f| File.basename(f) }
   spec.require_paths = ["lib"]
-  spec.add_dependency "jwt", ">= 2.7"
-  spec.add_dependency "standardwebhooks", ">= 1.0"
+  spec.add_dependency "jwt", ">= 2.7", "< 4"
+  spec.add_dependency "standardwebhooks", "~> 1.0"
   # For more information and examples about making a new gem, check out our
   # guide at: https://bundler.io/guides/creating_gem.html
 

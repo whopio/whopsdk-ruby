@@ -1,319 +1,249 @@
 # Whop Ruby Library
 
-[![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=https%3A%2F%2Fgithub.com%2Fwhopio%2Fwhopsdk-ruby)
-
-The Whop SDK gives you typed access to the Whop API. Pass your API key to the client explicitly: the SDK reads no environment variables, so a client built without a key sends unauthenticated requests and the API answers 401.
-
+The Whop SDK gives you typed access to the [Whop API](https://docs.whop.com/api-reference) from Ruby.
 
 ## Table of Contents
 
-- [Mcp Server](#mcp-server)
-- [Documentation](#documentation)
-- [Installation](#installation)
-- [Reference](#reference)
-- [Usage](#usage)
-- [Advanced Concepts](#advanced-concepts)
-- [Sorbet](#sorbet)
-- [Versioning](#versioning)
 - [Requirements](#requirements)
+- [Installation](#installation)
+- [Usage](#usage)
 - [Environments](#environments)
+- [Pagination](#pagination)
 - [Errors](#errors)
-- [Advanced](#advanced)
-  - [Retries](#retries)
-  - [Timeouts](#timeouts)
-  - [Additional Headers](#additional-headers)
-  - [Additional Query Parameters](#additional-query-parameters)
+- [Retries and timeouts](#retries-and-timeouts)
+- [Request options](#request-options)
+- [Verifying webhooks](#verifying-webhooks)
+- [Verifying user tokens](#verifying-user-tokens)
+- [Authenticating with OIDC](#authenticating-with-oidc)
+- [Live reads](#live-reads)
+- [Reference](#reference)
 - [Contributing](#contributing)
 
-## MCP Server
+## Requirements
 
-Use the Whop MCP Server to enable AI assistants to interact with this API, allowing them to explore endpoints, make test requests, and use documentation to help integrate this SDK into your application.
-
-[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en-US/install-mcp?name=%40whop%2Fmcp&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkB3aG9wL21jcCJdLCJlbnYiOnsiV0hPUF9BUElfS0VZIjoiTXkgQVBJIEtleSIsIldIT1BfV0VCSE9PS19TRUNSRVQiOiJNeSBXZWJob29rIEtleSIsIldIT1BfQVBQX0lEIjoiYXBwX3h4eHh4eHh4eHh4eHh4IiwiV0hPUF9BUElfVkVSU0lPTiI6IjIwMjYtMDctMDgtMSJ9fQ)
-[![Install in VS Code](https://img.shields.io/badge/_-Add_to_VS_Code-blue?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHBhdGggZmlsbD0iI0VFRSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMzAuMjM1IDM5Ljg4NGEyLjQ5MSAyLjQ5MSAwIDAgMS0xLjc4MS0uNzNMMTIuNyAyNC43OGwtMy40NiAyLjYyNC0zLjQwNiAyLjU4MmExLjY2NSAxLjY2NSAwIDAgMS0xLjA4Mi4zMzggMS42NjQgMS42NjQgMCAwIDEtMS4wNDYtLjQzMWwtMi4yLTJhMS42NjYgMS42NjYgMCAwIDEgMC0yLjQ2M0w3LjQ1OCAyMCA0LjY3IDE3LjQ1MyAxLjUwNyAxNC41N2ExLjY2NSAxLjY2NSAwIDAgMSAwLTIuNDYzbDIuMi0yYTEuNjY1IDEuNjY1IDAgMCAxIDIuMTMtLjA5N2w2Ljg2MyA1LjIwOUwyOC40NTIuODQ0YTIuNDg4IDIuNDg4IDAgMCAxIDEuODQxLS43MjljLjM1MS4wMDkuNjk5LjA5MSAxLjAxOS4yNDVsOC4yMzYgMy45NjFhMi41IDIuNSAwIDAgMSAxLjQxNSAyLjI1M3YuMDk5LS4wNDVWMzMuMzd2LS4wNDUuMDk1YTIuNTAxIDIuNTAxIDAgMCAxLTEuNDE2IDIuMjU3bC04LjIzNSAzLjk2MWEyLjQ5MiAyLjQ5MiAwIDAgMS0xLjA3Ny4yNDZabS43MTYtMjguOTQ3LTExLjk0OCA5LjA2MiAxMS45NTIgOS4wNjUtLjAwNC0xOC4xMjdaIi8+PC9zdmc+)](https://vscode.stainless.com/mcp/%7B%22name%22%3A%22%40whop%2Fmcp%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22%40whop%2Fmcp%22%5D%2C%22env%22%3A%7B%22WHOP_API_KEY%22%3A%22My%20API%20Key%22%2C%22WHOP_WEBHOOK_SECRET%22%3A%22My%20Webhook%20Key%22%2C%22WHOP_APP_ID%22%3A%22app_xxxxxxxxxxxxxx%22%2C%22WHOP_API_VERSION%22%3A%222026-07-08-1%22%7D%7D)
-
-> Note: You may need to set environment variables in your MCP client.
-
-## Documentation
-
-API reference documentation is available [here](https://docs.whop.com/api-reference).
+Ruby 3.3 or higher.
 
 ## Installation
 
-To use this gem, install via Bundler by adding the following to your application's `Gemfile`:
+Add the gem to your application's `Gemfile`:
 
 ```ruby
 gem "whop_sdk"
 ```
 
-## Reference
+Or install it directly:
 
-A full reference for this library is available [here](https://github.com/whopio/whopsdk-ruby/blob/HEAD/./reference.md).
+```sh
+gem install whop_sdk
+```
 
 ## Usage
 
-Instantiate and use the client with the following:
-
 ```ruby
 require "whop_sdk"
 
-client = Whop_sdk::Client.new(token: "<token>")
+client = Whop_sdk::Client.new(token: ENV.fetch("WHOP_API_KEY"))
 
-client.access_tokens.create
+product = client.products.retrieve(id: "prod_xxxxxxxxxxxxx")
+puts product.title
 ```
 
-## Advanced concepts
+`token:` is required, and the SDK reads no environment variables itself: pass your API key, or any
+other access token, explicitly. Keep business API keys on your server.
 
-### BaseModel
+The client also takes:
 
-All parameter and response objects inherit from `WhopSDK::Internal::Type::BaseModel`, which provides several conveniences, including:
-
-1. All fields, including unknown ones, are accessible with `obj[:prop]` syntax, and can be destructured with `obj => {prop: prop}` or pattern-matching syntax.
-
-2. Structural equivalence for equality; if two API calls return the same values, comparing the responses with == will return true.
-
-3. Both instances and the classes themselves can be pretty-printed.
-
-4. Helpers such as `#to_h`, `#deep_to_h`, `#to_json`, and `#to_yaml`.
-
-### Making custom or undocumented requests
-
-#### Undocumented properties
-
-You can send undocumented parameters to any endpoint, and read undocumented response properties, like so:
-
-Note: the `extra_` parameters of the same name overrides the documented parameters.
-
-```ruby
-page =
-  whop.payments.list(
-    company_id: "biz_xxxxxxxxxxxxxx",
-    request_options: {
-      extra_query: {my_query_parameter: value},
-      extra_body: {my_body_parameter: value},
-      extra_headers: {"my-header": value}
-    }
-  )
-
-puts(page[:my_undocumented_property])
-```
-
-#### Undocumented request params
-
-If you want to explicitly send an extra param, you can do so with the `extra_query`, `extra_body`, and `extra_headers` under the `request_options:` parameter when making a request, as seen in the examples above.
-
-#### Undocumented endpoints
-
-To make requests to undocumented endpoints while retaining the benefit of auth, retries, and so on, you can make requests using `client.request`, like so:
-
-```ruby
-response = client.request(
-  method: :post,
-  path: '/undocumented/endpoint',
-  query: {"dog": "woof"},
-  headers: {"useful-header": "interesting-value"},
-  body: {"hello": "world"}
-)
-```
-
-### Concurrency & connection pooling
-
-The `WhopSDK::Client` instances are threadsafe, but are only are fork-safe when there are no in-flight HTTP requests.
-
-Each instance of `WhopSDK::Client` has its own HTTP connection pool with a default size of 99. As such, we recommend instantiating the client once per application in most settings.
-
-When all available connections from the pool are checked out, requests wait for a new connection to become available, with queue time counting towards the request timeout.
-
-Unless otherwise specified, other classes in the SDK do not have locks protecting their underlying data structure.
-
-## Sorbet
-
-This library provides comprehensive [RBI](https://sorbet.org/docs/rbi) definitions, and has no dependency on sorbet-runtime.
-
-You can provide typesafe request parameters like so:
-
-```ruby
-whop.payments.list(company_id: "biz_xxxxxxxxxxxxxx")
-```
-
-Or, equivalently:
-
-```ruby
-# Hashes work, but are not typesafe:
-whop.payments.list(company_id: "biz_xxxxxxxxxxxxxx")
-
-# You can also splat a full Params class:
-params = WhopSDK::PaymentListParams.new(company_id: "biz_xxxxxxxxxxxxxx")
-whop.payments.list(**params)
-```
-
-### Enums
-
-Since this library does not depend on `sorbet-runtime`, it cannot provide [`T::Enum`](https://sorbet.org/docs/tenum) instances. Instead, we provide "tagged symbols" instead, which is always a primitive at runtime:
-
-```ruby
-# :b2b_app
-puts(WhopSDK::AppType::B2B_APP)
-
-# Revealed type: `T.all(WhopSDK::AppType, Symbol)`
-T.reveal_type(WhopSDK::AppType::B2B_APP)
-```
-
-Enum parameters have a "relaxed" type, so you can either pass in enum constants or their literal value:
-
-```ruby
-# Using the enum constants preserves the tagged type information:
-whop.apps.update(
-  app_type: WhopSDK::AppType::B2B_APP,
-  # …
-)
-
-# Literal values are also permissible:
-whop.apps.update(
-  app_type: :b2b_app,
-  # …
-)
-```
-
-## Versioning
-
-This package follows [SemVer](https://semver.org/spec/v2.0.0.html) conventions. As the library is in initial development and has a major version of `0`, APIs may change at any time.
-
-This package considers improvements to the (non-runtime) `*.rbi` and `*.rbs` type definitions to be non-breaking changes.
-
-## Requirements
-
-Ruby 3.2.0 or higher.
+- `max_retries:` how many times a failed request is retried (default `2`, see
+  [Retries and timeouts](#retries-and-timeouts)).
+- `idempotency_key:` an `Idempotency-Key` header sent with every request the client makes.
+- `api_version_date:` the `Api-Version-Date` header. It defaults to the API version this SDK was
+  generated against, so leave it unset unless you have a reason to pin another version.
 
 ## Environments
 
-This SDK allows you to configure different environments or custom URLs for API requests. You can either use the predefined environments or specify your own custom URL.
-### Environments
-```ruby
-require "whop_sdk"
+The client calls production by default. To call the sandbox, pass the environment:
 
-whop_sdk = Whop_sdk::Client.new(
-    environment: Whop_sdk::Environment::PRODUCTION
+```ruby
+client = Whop_sdk::Client.new(
+  token: ENV.fetch("WHOP_API_KEY"),
+  environment: Whop_sdk::Environment::SANDBOX
 )
 ```
 
-### Custom URL
-```ruby
-require "whop_sdk"
+An environment names both of Whop's hosts: the API, and the vault host that receives card details.
+To send every request to one URL instead, for example a proxy, pass `base_url:`:
 
-client = Whop_sdk::Client.new(
-    base_url: "https://example.com"
-)
+```ruby
+client = Whop_sdk::Client.new(token: ENV.fetch("WHOP_API_KEY"), base_url: "https://proxy.example.com/api/v1")
+```
+
+## Pagination
+
+List methods return an `Enumerable` that fetches the next page as you iterate:
+
+```ruby
+client.products.list(account_id: "biz_xxxxxxxxxxxxx").each do |product|
+  puts product.id
+end
+```
+
+Pass `first:` to set the page size. To work a page at a time, iterate `pages`; each page is the list
+response, with `data` and `page_info`:
+
+```ruby
+client.products.list(account_id: "biz_xxxxxxxxxxxxx", first: 50).pages.each do |page|
+  puts page.data.size
+end
 ```
 
 ## Errors
 
-Failed API calls will raise errors that can be rescued from granularly.
+A response with an error status raises a subclass of `Whop_sdk::Errors::ResponseError`, which
+carries the status as `code`:
+
+| Status | Error |
+|---|---|
+| 401 | `Whop_sdk::Errors::UnauthorizedError` |
+| 403 | `Whop_sdk::Errors::ForbiddenError` |
+| 404 | `Whop_sdk::Errors::NotFoundError` |
+| other 4xx | `Whop_sdk::Errors::ClientError` |
+| 503 | `Whop_sdk::Errors::ServiceUnavailableError` |
+| other 5xx | `Whop_sdk::Errors::ServerError` |
+| 3xx | `Whop_sdk::Errors::RedirectError` |
 
 ```ruby
-require "whop_sdk"
-
-client = Whop_sdk::Client.new(
-    base_url: "https://example.com"
-)
-
 begin
-    result = client.access_tokens.create
-rescue Whop_sdk::Errors::TimeoutError
-    puts "API didn't respond before our timeout elapsed"
-rescue Whop_sdk::Errors::ServiceUnavailableError
-    puts "API returned status 503, is probably overloaded, try again later"
-rescue Whop_sdk::Errors::ServerError
-    puts "API returned some other 5xx status, this is probably a bug"
+  client.products.retrieve(id: "prod_xxxxxxxxxxxxx")
+rescue Whop_sdk::Errors::NotFoundError
+  puts "No such product"
 rescue Whop_sdk::Errors::ResponseError => e
-    puts "API returned an unexpected status other than 5xx: #{e.code} #{e.message}"
-rescue Whop_sdk::Errors::ApiError => e
-    puts "Some other error occurred when calling the API: #{e.message}"
+  puts "The API answered #{e.code}: #{e.message}"
 end
 ```
 
-## Advanced
+Every SDK error descends from `Whop_sdk::Errors::ApiError`.
 
-### Retries
+## Retries and timeouts
 
-The SDK is instrumented with automatic retries. A request will be retried as long as the request is deemed
-retryable and the number of retry attempts has not grown larger than the configured retry limit (default: 2).
-
-A request is deemed retryable when any of the following HTTP status codes is returned:
-
-- [408](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/408) (Timeout)
-- [429](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429) (Too Many Requests)
-- [5XX](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status#server_error_responses) (Internal Server Error)
-
-The `retryStatusCodes` configuration controls which [5XX](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status#server_error_responses) status codes are retried:
-
-- `legacy` (default): Retries `408`, `429`, `500`, `502`, `503`, `504`, `521`, `522`, `524`
-- `recommended`: Retries `408`, `429`, `502`, `503`, `504` only (excludes `500 Internal Server Error` to avoid retrying non-idempotent failures)
-
-Use the `max_retries` option to configure this behavior.
+A request that gets a 408, 429, 500, 502, 503, 504, 521, 522 or 524 is retried up to `max_retries`
+times (default `2`), with exponential backoff and jitter, honoring a `Retry-After` header:
 
 ```ruby
-require "whop_sdk"
+client = Whop_sdk::Client.new(token: ENV.fetch("WHOP_API_KEY"), max_retries: 4)
+```
 
-client = Whop_sdk::Client.new(
-    base_url: "https://example.com",
-    max_retries: 3  # Configure max retries (default is 2)
+Each request times out after 60 seconds.
+
+## Request options
+
+Every method takes `request_options:` for that one call:
+
+```ruby
+client.products.list(
+  account_id: "biz_xxxxxxxxxxxxx",
+  request_options: {
+    additional_headers: {"Idempotency-Key" => "my-key"},
+    additional_query_parameters: {"my_param" => "value"}
+  }
 )
 ```
 
-### Timeouts
+- `additional_headers:` extra headers. They can replace `Api-Version-Date` and `Idempotency-Key`,
+  but not the other headers the client sets, such as `Authorization`.
+- `additional_query_parameters:` extra query parameters.
+- `base_url:` a URL for this call alone.
 
-The SDK defaults to a 60 second timeout. Use the `timeout` option to configure this behavior.
+## Verifying webhooks
+
+`WhopSDK::Helpers::VerifyWebhook.unwrap` checks the signature Whop sends with every webhook delivery
+and returns the parsed body, a Hash with symbol keys:
 
 ```ruby
-require "whop_sdk"
+event = WhopSDK::Helpers::VerifyWebhook.unwrap(
+  body,
+  headers: {
+    "webhook-id" => webhook_id,
+    "webhook-timestamp" => webhook_timestamp,
+    "webhook-signature" => webhook_signature
+  },
+  key: ENV.fetch("WHOP_WEBHOOK_SECRET")
+)
+puts event[:type]
+```
 
-response = client.access_tokens.create(
-    ...,
-    timeout: 30  # 30 second timeout
+Pass the raw request body exactly as received (a re-serialized body fails verification), a Hash of
+the request's headers (only `webhook-id`, `webhook-timestamp` and `webhook-signature` are read, in
+any case), and the endpoint's `ws_` signing secret exactly as Whop shows it. A missing or mismatched
+signature, or a timestamp outside the tolerance window, raises
+`StandardWebhooks::WebhookVerificationError`.
+
+## Verifying user tokens
+
+An app that Whop embeds receives an `x-whop-user-token` header naming the signed-in user.
+`WhopSDK::Helpers::VerifyUserToken.verify_user_token!` verifies it against Whop's public signing keys
+and returns who it is:
+
+```ruby
+payload = WhopSDK::Helpers::VerifyUserToken.verify_user_token!(
+  user_token,
+  app_id: "app_xxxxxxxxxxxxx"
+)
+puts payload.user_id
+```
+
+It takes the token itself, or a Hash of the request's headers to read `x-whop-user-token` from. It
+raises when the token is missing, invalid, or issued for another app, and caches Whop's signing keys
+in the process.
+
+## Authenticating with OIDC
+
+A workload in GitHub Actions or Google Cloud can trade its OIDC identity token for a short-lived Whop
+access token instead of holding an API key:
+
+```ruby
+token = WhopSDK::Helpers::Oidc.access_token(
+  role_id: "aurl_xxxxxxxxxxxxx",
+  identity_token: WhopSDK::Helpers::Oidc.github_actions_identity_token
+)
+client = Whop_sdk::Client.new(token: token)
+```
+
+The token lasts an hour by default (`expires_at:` sets up to three). In GitHub Actions the job needs
+`permissions: id-token: write`; on Google Cloud use `WhopSDK::Helpers::Oidc.google_cloud_identity_token`.
+A failed exchange raises `WhopSDK::Helpers::Oidc::Error`.
+
+## Live reads
+
+Some reads can be watched: their client carries `watch` and `wait_for` beside the read, taking
+exactly the read's arguments. `watch` yields the answer now and again each time it changes:
+
+```ruby
+client.stats.time_series.watch(metric: "gmv", from: "2026-11-01", to: "2026-11-30") do |series|
+  puts series.data.points.size
+end
+```
+
+Without a block it returns a stream you can iterate and `close` from any thread. `wait_for` returns
+the first answer that satisfies `until:`, or raises `Whop_sdk::Live::WaitForTimeoutError` after
+`timeout:` seconds:
+
+```ruby
+series = client.stats.time_series.wait_for(
+  metric: "gmv", from: "2026-11-01", to: "2026-11-30",
+  until: ->(series) { series.data.points.size == 30 },
+  timeout: 120
 )
 ```
 
-### Additional Headers
+A dropped connection reconnects on its own; `on_disconnect:` is called with each drop.
 
-If you would like to send additional headers as part of the request, use the `additional_headers` request option.
+## Reference
 
-```ruby
-require "whop_sdk"
-
-response = client.access_tokens.create(
-    ...,
-    request_options: {
-        additional_headers: {
-            "X-Custom-Header" => "custom-value"
-        }
-    }
-)
-```
-
-### Additional Query Parameters
-
-If you would like to send additional query parameters as part of the request, use the `additional_query_parameters` request option.
-
-```ruby
-require "whop_sdk"
-
-response = client.access_tokens.create(
-    ...,
-    request_options: {
-        additional_query_parameters: {
-            "custom_param" => "custom-value"
-        }
-    }
-)
-```
+Every method is listed in [reference.md](https://github.com/whopio/whopsdk-ruby/blob/HEAD/reference.md),
+and the API itself is documented at [docs.whop.com](https://docs.whop.com/api-reference).
 
 ## Contributing
 
-While we value open-source contributions to this SDK, this library is generated programmatically.
-Additions made directly to this library would have to be moved over to our generation code,
-otherwise they would be overwritten upon the next generated release. Feel free to open a PR as
-a proof of concept, but know that we will not be able to merge it as-is. We suggest opening
-an issue first to discuss with us!
-
-On the other hand, contributions to the README are always very welcome!
+This library is generated from the Whop API's OpenAPI document, and every release replaces this
+repository's contents, so changes made here directly cannot be merged. Open an issue to report a
+problem or ask for a change.

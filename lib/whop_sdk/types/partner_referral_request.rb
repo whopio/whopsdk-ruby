@@ -3,7 +3,7 @@
 module Whop_sdk
   module Types
     class PartnerReferralRequest < Internal::Types::Model
-      field :account, -> { Whop_sdk::Types::AccountSummary }, optional: false, nullable: true
+      field :account, -> { Whop_sdk::Types::StorefrontAccount }, optional: false, nullable: true
 
       field :authorized_user_id, -> { String }, optional: false, nullable: true
 

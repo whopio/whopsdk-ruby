@@ -3768,6 +3768,9 @@ lib/whop_sdk/types/payout_account_business_representative.rb
 lib/whop_sdk/types/payout_account_calculated_statuses.rb
 lib/whop_sdk/types/payout_account_latest_verification.rb
 lib/whop_sdk/types/payout_destination_category.rb
+lib/whop_sdk/types/payout_failure_limit.rb
+lib/whop_sdk/types/payout_failure_limit_amount.rb
+lib/whop_sdk/types/payout_failure_limit_count.rb
 lib/whop_sdk/types/payout_method.rb
 lib/whop_sdk/types/payout_method_company.rb
 lib/whop_sdk/types/payout_method_destination.rb

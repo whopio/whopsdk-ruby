@@ -2938,6 +2938,7 @@ lib/whop_sdk/types/cashback_payout.rb
 lib/whop_sdk/types/cashback_payout_status.rb
 lib/whop_sdk/types/cashback_rule.rb
 lib/whop_sdk/types/channel.rb
+lib/whop_sdk/types/channel_account.rb
 lib/whop_sdk/types/channel_kind.rb
 lib/whop_sdk/types/channel_list_item.rb
 lib/whop_sdk/types/channel_list_item_kind.rb

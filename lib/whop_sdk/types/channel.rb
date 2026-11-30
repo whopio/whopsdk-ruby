@@ -3,6 +3,8 @@
 module Whop_sdk
   module Types
     class Channel < Internal::Types::Model
+      field :account, -> { Whop_sdk::Types::ChannelAccount }, optional: false, nullable: true
+
       field :account_id, -> { String }, optional: false, nullable: true
 
       field :created_at, -> { String }, optional: false, nullable: false

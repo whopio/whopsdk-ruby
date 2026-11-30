@@ -31,6 +31,8 @@ module Whop_sdk
 
         field :place_of_incorporation, -> { String }, optional: true, nullable: false
 
+        field :quote, -> { Internal::Types::Boolean }, optional: true, nullable: false
+
         field :registration_number, -> { String }, optional: true, nullable: false
 
         field :requested_information, -> { Internal::Types::Array[Whop_sdk::Verifications::Types::UpdateVerificationsRequestBodyBusinessAddressRequestedInformationItem] }, optional: true, nullable: false

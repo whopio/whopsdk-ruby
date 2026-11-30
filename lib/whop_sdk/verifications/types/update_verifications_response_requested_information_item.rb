@@ -24,6 +24,8 @@ module Whop_sdk
 
         field :options, -> { Internal::Types::Array[String] }, optional: true, nullable: false
 
+        field :quote, -> { Whop_sdk::Verifications::Types::UpdateVerificationsResponseRequestedInformationItemQuote }, optional: true, nullable: false
+
         field :requirement, -> { String }, optional: false, nullable: false
 
         field :response_type, -> { Whop_sdk::Verifications::Types::UpdateVerificationsResponseRequestedInformationItemResponseType }, optional: true, nullable: false

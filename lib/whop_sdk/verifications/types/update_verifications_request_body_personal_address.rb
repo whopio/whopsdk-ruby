@@ -23,6 +23,8 @@ module Whop_sdk
 
         field :phone, -> { String }, optional: true, nullable: false
 
+        field :quote, -> { Internal::Types::Boolean }, optional: true, nullable: false
+
         field :requested_information, -> { Internal::Types::Array[Whop_sdk::Verifications::Types::UpdateVerificationsRequestBodyPersonalAddressRequestedInformationItem] }, optional: true, nullable: false
 
         field :tax_identification_number, -> { String }, optional: true, nullable: false

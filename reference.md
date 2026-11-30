@@ -40741,7 +40741,7 @@ client.setup_intents.retrieve_status(setup_intent_id: "setup_intent_id")
 <dl>
 <dd>
 
-Lists an account's shipments.
+Lists an account's shipments. With `user_id` set to `me`, lists the shipments of the payments the authenticated user made instead.
 </dd>
 </dl>
 </dd>
@@ -40756,7 +40756,10 @@ Lists an account's shipments.
 <dd>
 
 ```ruby
-client.shipments.list(payment_id: ["pay_xxxxxxxxxxxxxx"])
+client.shipments.list(
+  payment_id: ["pay_xxxxxxxxxxxxxx"],
+  user_id: "me"
+)
 ```
 </dd>
 </dl>
@@ -40771,7 +40774,7 @@ client.shipments.list(payment_id: ["pay_xxxxxxxxxxxxxx"])
 <dl>
 <dd>
 
-**account_id:** `String` — The account to list shipments for. Defaults to the acting account.
+**account_id:** `String` — The account to list shipments for. Defaults to the acting account. With `user_id`, only the user's shipments from this account.
     
 </dd>
 </dl>
@@ -40788,6 +40791,14 @@ client.shipments.list(payment_id: ["pay_xxxxxxxxxxxxxx"])
 <dd>
 
 **payment_id:** `String` — Only shipments fulfilling these payments, each prefixed `pay_`. Repeat the parameter to pass several, up to 100 per request — one paginated list covers all of them.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**user_id:** `String` — `me` lists the shipments of the payments the authenticated user made, across all accounts, and needs a user credential. A user ID, prefixed `user_`, narrows the account's shipments to that buyer's payments.
     
 </dd>
 </dl>

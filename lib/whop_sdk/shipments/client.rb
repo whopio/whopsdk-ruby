@@ -14,7 +14,8 @@ module Whop_sdk
         @environment = environment
       end
 
-      # Lists an account's shipments.
+      # Lists an account's shipments. With `user_id` set to `me`, lists the shipments of the payments the authenticated
+      # user made instead.
       #
       # @param request_options [Hash]
       # @param params [Hash]
@@ -26,6 +27,7 @@ module Whop_sdk
       # @option params [String, nil] :account_id
       # @option params [Whop_sdk::Shipments::Types::ListShipmentsRequestStatus, nil] :status
       # @option params [String, nil] :payment_id
+      # @option params [String, nil] :user_id
       # @option params [String, nil] :created_before
       # @option params [String, nil] :created_after
       # @option params [Whop_sdk::Shipments::Types::ListShipmentsRequestOrder, nil] :order
@@ -36,7 +38,10 @@ module Whop_sdk
       # @option params [String, nil] :before
       #
       # @example
-      #   client.shipments.list(payment_id: ["pay_xxxxxxxxxxxxxx"])
+      #   client.shipments.list(
+      #     payment_id: ["pay_xxxxxxxxxxxxxx"],
+      #     user_id: "me"
+      #   )
       #
       # @return [Whop_sdk::Shipments::Types::ListShipmentsResponse]
       def list(request_options: {}, **params)
@@ -45,6 +50,7 @@ module Whop_sdk
         query_params["account_id"] = params[:account_id] if params.key?(:account_id)
         query_params["status"] = params[:status] if params.key?(:status)
         query_params["payment_id"] = params[:payment_id] if params.key?(:payment_id)
+        query_params["user_id"] = params[:user_id] if params.key?(:user_id)
         query_params["created_before"] = params[:created_before] if params.key?(:created_before)
         query_params["created_after"] = params[:created_after] if params.key?(:created_after)
         query_params["order"] = params[:order] if params.key?(:order)

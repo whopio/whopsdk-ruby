@@ -15,6 +15,8 @@ module Whop_sdk
 
       field :payment_id, -> { String }, optional: false, nullable: false
 
+      field :product, -> { Whop_sdk::Types::ShipmentProduct }, optional: false, nullable: true
+
       field :status, -> { Whop_sdk::Types::ShipmentStatus }, optional: false, nullable: false
 
       field :tracking_number, -> { String }, optional: false, nullable: false

@@ -3964,6 +3964,7 @@ lib/whop_sdk/types/shipment_legacy_payment.rb
 lib/whop_sdk/types/shipment_list_item.rb
 lib/whop_sdk/types/shipment_list_item_payment.rb
 lib/whop_sdk/types/shipment_lookup.rb
+lib/whop_sdk/types/shipment_product.rb
 lib/whop_sdk/types/shipment_status.rb
 lib/whop_sdk/types/shipment_statuses.rb
 lib/whop_sdk/types/shipment_substatuses.rb

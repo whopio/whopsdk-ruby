@@ -139,6 +139,7 @@ module Whop_sdk
       IAP_READ = "iap:read"
       IDENTITY_READ = "identity:read"
       IDENTITY_WRITE = "identity:write"
+      IDENTITY_TOKEN_CREATE = "identity_token:create"
       INCORPORATION_READ = "incorporation:read"
       INCORPORATION_WRITE = "incorporation:write"
       INVOICE_BASIC_EXPORT = "invoice:basic:export"

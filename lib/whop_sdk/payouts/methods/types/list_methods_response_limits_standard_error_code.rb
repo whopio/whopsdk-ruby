@@ -15,6 +15,7 @@ module Whop_sdk
           RMI_CLEAR = "rmi_clear"
           IDENTITY_RFI_CLEAR = "identity_rfi_clear"
           GUARDIAN_ID_CLEAR = "guardian_id_clear"
+          PAYOUT_PROVIDERS_VERIFIED = "payout_providers_verified"
           BLOCK_MOVE_MONEY_OUT = "block_move_money_out"
           BLOCK_MOVE_MONEY_OUT_SET_BY_PARENT = "block_move_money_out_set_by_parent"
           NO_AVAILABLE_BALANCE = "no_available_balance"

@@ -70,6 +70,7 @@ module Whop_sdk
       BLOCKED_BY_CARDHOLDER = "blocked_by_cardholder"
       TEST_MODE_TEST_CARD = "test_mode_test_card"
       TRY_AGAIN_LATER = "try_again_later"
+      CARD_NOT_ACTIVATED = "card_not_activated"
       TRANSACTION_NOT_ALLOWED = "transaction_not_allowed"
       BANK_INSUFFICIENT_FUNDS = "bank_insufficient_funds"
       BANK_ACCOUNT_NOT_FOUND = "bank_account_not_found"

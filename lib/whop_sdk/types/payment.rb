@@ -51,6 +51,8 @@ module Whop_sdk
 
       field :id, -> { String }, optional: false, nullable: false
 
+      field :insured, -> { Internal::Types::Boolean }, optional: false, nullable: true
+
       field :ip_address, -> { String }, optional: false, nullable: true
 
       field :last_payment_attempt_at, -> { String }, optional: false, nullable: true

@@ -45,6 +45,8 @@ module Whop_sdk
 
       field :financing_installments_count, -> { Integer }, optional: false, nullable: true
 
+      field :financing_max_qualified_amount, -> { Whop_sdk::Types::Money }, optional: false, nullable: true
+
       field :holds, -> { Internal::Types::Array[Whop_sdk::Types::PaymentHold] }, optional: false, nullable: false
 
       field :id, -> { String }, optional: false, nullable: false

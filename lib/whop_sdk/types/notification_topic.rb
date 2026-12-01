@@ -7,6 +7,8 @@ module Whop_sdk
 
       field :description, -> { String }, optional: false, nullable: true
 
+      field :email_default_value, -> { Internal::Types::Boolean }, optional: false, nullable: false
+
       field :email_delivery, -> { Whop_sdk::Types::NotificationTopicEmailDelivery }, optional: false, nullable: false
 
       field :every_channel_covers_email, -> { Internal::Types::Boolean }, optional: false, nullable: false

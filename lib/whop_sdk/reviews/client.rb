@@ -33,6 +33,7 @@ module Whop_sdk
       # @option params [String, nil] :created_after
       # @option params [Whop_sdk::Reviews::Types::ListReviewsRequestOrder, nil] :order
       # @option params [Whop_sdk::Reviews::Types::ListReviewsRequestDirection, nil] :direction
+      # @option params [Boolean, nil] :written_first
       # @option params [Integer, nil] :first
       # @option params [String, nil] :after
       # @option params [Integer, nil] :last
@@ -57,6 +58,7 @@ module Whop_sdk
         query_params["created_after"] = params[:created_after] if params.key?(:created_after)
         query_params["order"] = params[:order] if params.key?(:order)
         query_params["direction"] = params[:direction] if params.key?(:direction)
+        query_params["written_first"] = params[:written_first] if params.key?(:written_first)
         query_params["first"] = params[:first] if params.key?(:first)
         query_params["after"] = params[:after] if params.key?(:after)
         query_params["last"] = params[:last] if params.key?(:last)

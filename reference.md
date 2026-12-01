@@ -40052,6 +40052,14 @@ client.reviews.list(
 <dl>
 <dd>
 
+**written_first:** `Internal::Types::Boolean` — Whether to list reviews with written text before star-only reviews. Each group uses the requested sort order.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **first:** `Integer` — Number of results to return from the start of the range.
     
 </dd>

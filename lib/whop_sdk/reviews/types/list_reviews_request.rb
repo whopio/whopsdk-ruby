@@ -20,6 +20,8 @@ module Whop_sdk
 
         field :direction, -> { Whop_sdk::Reviews::Types::ListReviewsRequestDirection }, optional: true, nullable: false
 
+        field :written_first, -> { Internal::Types::Boolean }, optional: true, nullable: false
+
         field :first, -> { Integer }, optional: true, nullable: false
 
         field :after, -> { String }, optional: true, nullable: false

@@ -59,7 +59,7 @@ module Whop_sdk
         # The required scope depends on which preferences you update.
         #
         # - `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`,
-        # `ads_triple_whale_integration`.
+        # `ads_triple_whale_integration`, `ads_certifications`.
         # - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `covers_subaccount_negative_balances`,
         # `merchant_of_record`.
         # - `payment:manage`: `off_session_payment_rules`.

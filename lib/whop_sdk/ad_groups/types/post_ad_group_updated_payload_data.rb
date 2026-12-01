@@ -44,6 +44,8 @@ module Whop_sdk
 
         field :learning_progress, -> { Whop_sdk::Types::AdGroupLearningProgress }, optional: false, nullable: true
 
+        field :medium, -> { Whop_sdk::AdGroups::Types::PostAdGroupUpdatedPayloadDataMedium }, optional: false, nullable: true
+
         field :regions, -> { Whop_sdk::Types::AdGroupRegions }, optional: false, nullable: false
 
         field :starts_at, -> { String }, optional: false, nullable: true

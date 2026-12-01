@@ -32,6 +32,8 @@ module Whop_sdk
 
         field :languages, -> { Internal::Types::Array[String] }, optional: true, nullable: false
 
+        field :medium, -> { Whop_sdk::AdGroups::Types::CreateAdGroupsRequestMedium }, optional: true, nullable: false
+
         field :regions, -> { Whop_sdk::Types::AdGroupRegionsBody }, optional: true, nullable: false
 
         field :starts_at, -> { String }, optional: true, nullable: false

@@ -296,6 +296,7 @@ lib/whop_sdk/ad_groups/types/create_ad_groups_request_delivery_schedule_tuesday_
 lib/whop_sdk/ad_groups/types/create_ad_groups_request_delivery_schedule_wednesday_item.rb
 lib/whop_sdk/ad_groups/types/create_ad_groups_request_keywords_item.rb
 lib/whop_sdk/ad_groups/types/create_ad_groups_request_keywords_item_match_type.rb
+lib/whop_sdk/ad_groups/types/create_ad_groups_request_medium.rb
 lib/whop_sdk/ad_groups/types/create_ad_groups_request_status.rb
 lib/whop_sdk/ad_groups/types/delete_ad_groups_request.rb
 lib/whop_sdk/ad_groups/types/delete_ad_groups_response.rb
@@ -315,6 +316,7 @@ lib/whop_sdk/ad_groups/types/post_ad_group_updated_payload_data.rb
 lib/whop_sdk/ad_groups/types/post_ad_group_updated_payload_data_bid_type.rb
 lib/whop_sdk/ad_groups/types/post_ad_group_updated_payload_data_budget_type.rb
 lib/whop_sdk/ad_groups/types/post_ad_group_updated_payload_data_delivery_status.rb
+lib/whop_sdk/ad_groups/types/post_ad_group_updated_payload_data_medium.rb
 lib/whop_sdk/ad_groups/types/post_ad_group_updated_payload_data_status.rb
 lib/whop_sdk/ad_groups/types/post_ad_group_updated_payload_type.rb
 lib/whop_sdk/ad_groups/types/retrieve_ad_groups_request.rb
@@ -333,6 +335,7 @@ lib/whop_sdk/ad_groups/types/update_ad_groups_request_delivery_schedule_tuesday_
 lib/whop_sdk/ad_groups/types/update_ad_groups_request_delivery_schedule_wednesday_item.rb
 lib/whop_sdk/ad_groups/types/update_ad_groups_request_keywords_item.rb
 lib/whop_sdk/ad_groups/types/update_ad_groups_request_keywords_item_match_type.rb
+lib/whop_sdk/ad_groups/types/update_ad_groups_request_medium.rb
 lib/whop_sdk/ad_groups/types/update_ad_groups_request_status.rb
 lib/whop_sdk/ad_pixels/client.rb
 lib/whop_sdk/ad_pixels/types/create_ad_pixels_request.rb
@@ -2776,6 +2779,7 @@ lib/whop_sdk/types/ad_group_geo_locations_body_zips_item_key.rb
 lib/whop_sdk/types/ad_group_keyword.rb
 lib/whop_sdk/types/ad_group_keyword_match_type.rb
 lib/whop_sdk/types/ad_group_learning_progress.rb
+lib/whop_sdk/types/ad_group_medium.rb
 lib/whop_sdk/types/ad_group_operating_system.rb
 lib/whop_sdk/types/ad_group_operating_system_os.rb
 lib/whop_sdk/types/ad_group_regions.rb

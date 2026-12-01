@@ -7,6 +7,7 @@ module Whop_sdk
 
       STANDARD = "standard"
       SEARCH = "search"
+      PHYSICAL = "physical"
     end
   end
 end

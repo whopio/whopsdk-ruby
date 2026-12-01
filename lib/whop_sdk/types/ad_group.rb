@@ -99,6 +99,8 @@ module Whop_sdk
 
       field :link_clicks, -> { Integer }, optional: false, nullable: false
 
+      field :medium, -> { Whop_sdk::Types::AdGroupMedium }, optional: false, nullable: true
+
       field :purchase_value, -> { Integer }, optional: false, nullable: false
 
       field :purchases, -> { Integer }, optional: false, nullable: false

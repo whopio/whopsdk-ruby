@@ -18,6 +18,8 @@ module Whop_sdk
 
         field :rows, -> { Internal::Types::Array[Whop_sdk::FinancialReports::Types::RetrieveFinancialReportsResponseRowsItem] }, optional: false, nullable: false
 
+        field :savings, -> { Whop_sdk::FinancialReports::Types::RetrieveFinancialReportsResponseSavings }, optional: true, nullable: false
+
         field :total, -> { Integer }, optional: false, nullable: false
       end
     end

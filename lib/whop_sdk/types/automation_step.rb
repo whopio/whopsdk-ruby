@@ -19,6 +19,8 @@ module Whop_sdk
 
       field :previous_step_id, -> { String }, optional: false, nullable: true
 
+      field :purpose, -> { Whop_sdk::Types::AutomationStepPurpose }, optional: false, nullable: true
+
       field :sender, -> { Whop_sdk::Types::AutomationStepSender }, optional: false, nullable: true
 
       field :source_code, -> { String }, optional: false, nullable: true

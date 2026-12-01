@@ -2889,6 +2889,7 @@ lib/whop_sdk/types/automation_step_message_config.rb
 lib/whop_sdk/types/automation_step_preview.rb
 lib/whop_sdk/types/automation_step_preview_action_type.rb
 lib/whop_sdk/types/automation_step_preview_outcome.rb
+lib/whop_sdk/types/automation_step_purpose.rb
 lib/whop_sdk/types/automation_step_sender.rb
 lib/whop_sdk/types/automation_step_user_sender.rb
 lib/whop_sdk/types/automation_step_wait_config.rb

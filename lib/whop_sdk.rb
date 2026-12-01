@@ -497,6 +497,7 @@ require_relative "whop_sdk/automation_steps/types/list_automation_steps_request_
 require_relative "whop_sdk/automation_steps/types/list_automation_steps_request_direction"
 require_relative "whop_sdk/automation_steps/types/list_automation_steps_response_page_info"
 require_relative "whop_sdk/types/automation_step_action_type"
+require_relative "whop_sdk/types/automation_step_purpose"
 require_relative "whop_sdk/types/automation_step_email_config"
 require_relative "whop_sdk/types/automation_step_message_config"
 require_relative "whop_sdk/types/automation_step_wait_config"

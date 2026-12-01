@@ -179,6 +179,7 @@ module Whop_sdk
       OAUTH_TOKEN_EXCHANGE = "oauth:token_exchange"
       OPENID = "openid"
       PARTNER_BASIC_READ = "partner:basic:read"
+      PARTNER_BUSINESS_DELETE = "partner:business:delete"
       PARTNER_COMMISSION_ADVANCE_ACCEPT = "partner:commission_advance:accept"
       PARTNER_COMMISSION_ADVANCE_UPDATE = "partner:commission_advance:update"
       PARTNER_CREATE = "partner:create"

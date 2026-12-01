@@ -142,6 +142,48 @@ module Whop_sdk
           end
         end
 
+        # Ends the authenticated partner's attribution on a referred business. The partner business stays readable with
+        # `status` `removed`. The partner earns no commission on activity after the removal. Whop cancels commissions
+        # that have not settled. When the partner is first tier, the call also removes the second-tier partner business
+        # for the same account. The call also removes the fees the partner set for the account. When the partner
+        # business came from a lead offer, the call also deletes that offer. The call fails while the partner business
+        # has an active commission advance. The call also fails while those fees apply to sales that have not settled.
+        #
+        # @param request_options [Hash]
+        # @param params [Hash]
+        # @option request_options [String] :base_url
+        # @option request_options [Hash{String => Object}] :additional_headers
+        # @option request_options [Hash{String => Object}] :additional_query_parameters
+        # @option request_options [Hash{String => Object}] :additional_body_parameters
+        # @option request_options [Integer] :timeout_in_seconds
+        # @option params [String] :id
+        #
+        # @example
+        #   client.partners.businesses.delete(id: "id")
+        #
+        # @return [Whop_sdk::Partners::Businesses::Types::DeleteBusinessesResponse]
+        def delete(request_options: {}, **params)
+          params = Whop_sdk::Internal::Types::Utils.normalize_keys(params)
+          request = Whop_sdk::Internal::JSON::Request.new(
+            base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
+            method: "DELETE",
+            path: "partners/businesses/#{URI.encode_uri_component(params[:id].to_s)}",
+            request_options: request_options
+          )
+          begin
+            response = @client.send(request)
+          rescue Net::HTTPRequestTimeout
+            raise Whop_sdk::Errors::TimeoutError
+          end
+          code = response.code.to_i
+          if code.between?(200, 299)
+            (response.body.to_s.empty? ? nil : Whop_sdk::Partners::Businesses::Types::DeleteBusinessesResponse.load(response.body))
+          else
+            error_class = Whop_sdk::Errors::ResponseError.subclass_for_code(code)
+            raise error_class.new(response.body, code: code)
+          end
+        end
+
         # Save annual payment projections for a business referred by the authenticated partner. Unaccepted projections
         # can be replaced with updated annual card and BNPL payment volume. To qualify, payment volume over the last 30
         # days must reach 5% of the annual payment projection. Ads are excluded from CPA; ordinary ad commissions

@@ -1604,6 +1604,8 @@ lib/whop_sdk/partners/businesses/earnings/types/list_earnings_response_page_info
 lib/whop_sdk/partners/businesses/types/accept_commission_advance_businesses_request.rb
 lib/whop_sdk/partners/businesses/types/accept_commission_advance_businesses_request_acknowledgments_item.rb
 lib/whop_sdk/partners/businesses/types/accept_commission_advance_businesses_response.rb
+lib/whop_sdk/partners/businesses/types/delete_businesses_request.rb
+lib/whop_sdk/partners/businesses/types/delete_businesses_response.rb
 lib/whop_sdk/partners/businesses/types/list_businesses_request.rb
 lib/whop_sdk/partners/businesses/types/list_businesses_request_advance_status.rb
 lib/whop_sdk/partners/businesses/types/list_businesses_request_direction.rb

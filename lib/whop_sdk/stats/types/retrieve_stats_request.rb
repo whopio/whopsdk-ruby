@@ -156,6 +156,14 @@ module Whop_sdk
 
         field :activity, -> { Whop_sdk::Stats::Types::RetrieveStatsRequestActivity }, optional: true, nullable: false
 
+        field :earning_partner_id, -> { String }, optional: true, nullable: false
+
+        field :first_sale_after, -> { String }, optional: true, nullable: false
+
+        field :first_sale_before, -> { String }, optional: true, nullable: false
+
+        field :income_source, -> { String }, optional: true, nullable: false
+
         field :breakdown_limit, -> { Integer }, optional: true, nullable: false
 
         field :mode, -> { Whop_sdk::Stats::Types::RetrieveStatsRequestMode }, optional: true, nullable: false

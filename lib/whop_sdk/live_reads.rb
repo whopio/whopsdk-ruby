@@ -91,6 +91,10 @@ Whop_sdk::Stats::TimeSeries::Client.class_eval do
   # @option params [String, nil] :referring_account_id
   # @option params [String, nil] :team_lead_id
   # @option params [Whop_sdk::Stats::TimeSeries::Types::RetrieveTimeSeriesRequestActivity, nil] :activity
+  # @option params [String, nil] :earning_partner_id
+  # @option params [String, nil] :first_sale_after
+  # @option params [String, nil] :first_sale_before
+  # @option params [String, nil] :income_source
   # @option params [Integer, nil] :breakdown_limit
   # @option params [Whop_sdk::Stats::TimeSeries::Types::RetrieveTimeSeriesRequestMode, nil] :mode
   # @option params [String, nil] :account_ids
@@ -196,6 +200,10 @@ Whop_sdk::Stats::TimeSeries::Client.class_eval do
   # @option params [String, nil] :referring_account_id
   # @option params [String, nil] :team_lead_id
   # @option params [Whop_sdk::Stats::TimeSeries::Types::RetrieveTimeSeriesRequestActivity, nil] :activity
+  # @option params [String, nil] :earning_partner_id
+  # @option params [String, nil] :first_sale_after
+  # @option params [String, nil] :first_sale_before
+  # @option params [String, nil] :income_source
   # @option params [Integer, nil] :breakdown_limit
   # @option params [Whop_sdk::Stats::TimeSeries::Types::RetrieveTimeSeriesRequestMode, nil] :mode
   # @option params [String, nil] :account_ids

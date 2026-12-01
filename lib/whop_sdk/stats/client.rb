@@ -136,6 +136,10 @@ module Whop_sdk
       # @option params [String, nil] :referring_account_id
       # @option params [String, nil] :team_lead_id
       # @option params [Whop_sdk::Stats::Types::RetrieveStatsRequestActivity, nil] :activity
+      # @option params [String, nil] :earning_partner_id
+      # @option params [String, nil] :first_sale_after
+      # @option params [String, nil] :first_sale_before
+      # @option params [String, nil] :income_source
       # @option params [Integer, nil] :breakdown_limit
       # @option params [Whop_sdk::Stats::Types::RetrieveStatsRequestMode, nil] :mode
       # @option params [String, nil] :account_ids
@@ -232,6 +236,10 @@ module Whop_sdk
         query_params["referring_account_id"] = params[:referring_account_id] if params.key?(:referring_account_id)
         query_params["team_lead_id"] = params[:team_lead_id] if params.key?(:team_lead_id)
         query_params["activity"] = params[:activity] if params.key?(:activity)
+        query_params["earning_partner_id"] = params[:earning_partner_id] if params.key?(:earning_partner_id)
+        query_params["first_sale_after"] = params[:first_sale_after] if params.key?(:first_sale_after)
+        query_params["first_sale_before"] = params[:first_sale_before] if params.key?(:first_sale_before)
+        query_params["income_source"] = params[:income_source] if params.key?(:income_source)
         query_params["breakdown_limit"] = params[:breakdown_limit] if params.key?(:breakdown_limit)
         query_params["mode"] = params[:mode] if params.key?(:mode)
         query_params["account_ids"] = params[:account_ids] if params.key?(:account_ids)

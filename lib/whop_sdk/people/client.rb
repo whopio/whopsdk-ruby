@@ -67,6 +67,7 @@ module Whop_sdk
       # @option params [Integer, nil] :first
       # @option params [String, nil] :after
       # @option params [String, nil] :before
+      # @option params [Boolean, nil] :include_total_count
       # @option params [Whop_sdk::People::Types::ListPeopleRequestOrder, nil] :order
       # @option params [Whop_sdk::People::Types::ListPeopleRequestDirection, nil] :direction
       #
@@ -123,6 +124,7 @@ module Whop_sdk
         query_params["first"] = params[:first] if params.key?(:first)
         query_params["after"] = params[:after] if params.key?(:after)
         query_params["before"] = params[:before] if params.key?(:before)
+        query_params["include_total_count"] = params[:include_total_count] if params.key?(:include_total_count)
         query_params["order"] = params[:order] if params.key?(:order)
         query_params["direction"] = params[:direction] if params.key?(:direction)
 

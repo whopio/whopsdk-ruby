@@ -35101,6 +35101,14 @@ client.people.list(
 <dl>
 <dd>
 
+**include_total_count:** `Internal::Types::Boolean` — Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **order:** `Whop_sdk::People::Types::ListPeopleRequestOrder` — Column to sort by. Defaults to last_seen_at.
     
 </dd>

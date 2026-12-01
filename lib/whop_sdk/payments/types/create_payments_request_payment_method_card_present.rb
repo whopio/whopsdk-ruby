@@ -6,6 +6,8 @@ module Whop_sdk
       # Required when `type` is `card_present`.
       class CreatePaymentsRequestPaymentMethodCardPresent < Internal::Types::Model
         field :platform, -> { Whop_sdk::Payments::Types::CreatePaymentsRequestPaymentMethodCardPresentPlatform }, optional: false, nullable: false
+
+        field :reader, -> { Whop_sdk::Payments::Types::CreatePaymentsRequestPaymentMethodCardPresentReader }, optional: true, nullable: false
       end
     end
   end

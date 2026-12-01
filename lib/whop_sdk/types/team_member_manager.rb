@@ -7,6 +7,8 @@ module Whop_sdk
 
       field :legal_name, -> { String }, optional: false, nullable: true
 
+      field :team_name, -> { String }, optional: false, nullable: true
+
       field :user, -> { Whop_sdk::Types::UserSummary }, optional: false, nullable: false
     end
   end

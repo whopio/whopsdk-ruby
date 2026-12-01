@@ -3,7 +3,7 @@
 module Whop_sdk
   module Verifications
     module Types
-      module UpdateVerificationsResponseRequestedInformationItemQuoteApprovalLikelihood
+      module UpdateVerificationsResponseRequestedInformationItemPrescreenApprovalLikelihood
         extend Whop_sdk::Internal::Types::Enum
 
         LOW = "low"

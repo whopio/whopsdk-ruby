@@ -31,7 +31,7 @@ module Whop_sdk
 
         field :place_of_incorporation, -> { String }, optional: true, nullable: false
 
-        field :quote, -> { Internal::Types::Boolean }, optional: true, nullable: false
+        field :prescreen, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
         field :registration_number, -> { String }, optional: true, nullable: false
 

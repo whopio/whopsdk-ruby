@@ -155,6 +155,7 @@ module Whop_sdk
       ACCOUNT_SETTLEMENT = "account_settlement"
       CURRENCY_CONVERSION_OUTGOING = "currency_conversion_outgoing"
       CURRENCY_CONVERSION_INCOMING = "currency_conversion_incoming"
+      CURRENCY_CONVERSION = "currency_conversion"
       BALANCE_RESERVATION = "balance_reservation"
       BALANCE_RESERVATION_HOLD = "balance_reservation_hold"
       BALANCE_RESERVATION_REVERSAL = "balance_reservation_reversal"

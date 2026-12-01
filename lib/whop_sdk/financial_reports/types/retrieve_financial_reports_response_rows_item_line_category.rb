@@ -81,6 +81,7 @@ module Whop_sdk
         CONNECTED_ACCOUNT_NEGATIVE_BALANCE = "connected_account_negative_balance"
         CROSS_BORDER_PERCENTAGE_FEE = "cross_border_percentage_fee"
         CRYPTO = "crypto"
+        CURRENCY_CONVERSION = "currency_conversion"
         CURRENCY_CONVERSION_INCOMING = "currency_conversion_incoming"
         CURRENCY_CONVERSION_OUTGOING = "currency_conversion_outgoing"
         DISPUTE_ALERT_FEE = "dispute_alert_fee"

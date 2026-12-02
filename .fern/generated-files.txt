@@ -2814,6 +2814,9 @@ lib/whop_sdk/types/ad_result_event.rb
 lib/whop_sdk/types/ad_stat.rb
 lib/whop_sdk/types/ad_status.rb
 lib/whop_sdk/types/ad_text.rb
+lib/whop_sdk/types/ads_certification.rb
+lib/whop_sdk/types/ads_certification_business_type.rb
+lib/whop_sdk/types/ads_certification_certification_type.rb
 lib/whop_sdk/types/affiliate.rb
 lib/whop_sdk/types/affiliate_applies_to_payments.rb
 lib/whop_sdk/types/affiliate_applies_to_products.rb

@@ -6,6 +6,8 @@ module Whop_sdk
       class PostAdCampaignUpdatedPayloadData < Internal::Types::Model
         field :account, -> { Whop_sdk::Types::StorefrontAccount }, optional: false, nullable: true
 
+        field :account_ads_certifications, -> { Internal::Types::Array[Whop_sdk::Types::AdsCertification] }, optional: false, nullable: false
+
         field :budget_amount, -> { Integer }, optional: false, nullable: true
 
         field :budget_amount_local, -> { Integer }, optional: false, nullable: true

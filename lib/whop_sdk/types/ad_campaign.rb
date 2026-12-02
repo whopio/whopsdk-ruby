@@ -5,6 +5,8 @@ module Whop_sdk
     class AdCampaign < Internal::Types::Model
       field :account, -> { Whop_sdk::Types::StorefrontAccount }, optional: false, nullable: true
 
+      field :account_ads_certifications, -> { Internal::Types::Array[Whop_sdk::Types::AdsCertification] }, optional: false, nullable: false
+
       field :added_to_cart_value, -> { Integer }, optional: false, nullable: false
 
       field :added_to_carts, -> { Integer }, optional: false, nullable: false

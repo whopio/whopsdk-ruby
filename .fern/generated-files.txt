@@ -151,6 +151,13 @@ lib/whop_sdk/accounts/preferences/types/update_preferences_request_economic_inte
 lib/whop_sdk/accounts/preferences/types/update_preferences_request_feedback_options_item.rb
 lib/whop_sdk/accounts/preferences/types/update_preferences_request_feedback_options_item_category.rb
 lib/whop_sdk/accounts/preferences/types/update_preferences_request_merchant_of_record.rb
+lib/whop_sdk/accounts/preferences/types/update_preferences_request_pos_receipt.rb
+lib/whop_sdk/accounts/preferences/types/update_preferences_request_pos_receipt_logo.rb
+lib/whop_sdk/accounts/preferences/types/update_preferences_request_pos_receipt_logo_size.rb
+lib/whop_sdk/accounts/preferences/types/update_preferences_request_pos_receipt_logo_style.rb
+lib/whop_sdk/accounts/preferences/types/update_preferences_request_pos_receipt_paper_width.rb
+lib/whop_sdk/accounts/preferences/types/update_preferences_request_pos_receipt_qr_codes_item.rb
+lib/whop_sdk/accounts/preferences/types/update_preferences_request_pos_receipt_qr_codes_item_type.rb
 lib/whop_sdk/accounts/preferences/types/update_preferences_request_preferred_settlement_currency.rb
 lib/whop_sdk/accounts/preferences/types/update_preferences_request_subscription_failure_behavior.rb
 lib/whop_sdk/accounts/preferences/types/update_preferences_response.rb
@@ -3822,6 +3829,13 @@ lib/whop_sdk/types/plan_three_ds_level.rb
 lib/whop_sdk/types/plan_three_ds_levels.rb
 lib/whop_sdk/types/plan_types.rb
 lib/whop_sdk/types/plan_visibility.rb
+lib/whop_sdk/types/pos_receipt_logo.rb
+lib/whop_sdk/types/pos_receipt_logo_size.rb
+lib/whop_sdk/types/pos_receipt_logo_style.rb
+lib/whop_sdk/types/pos_receipt_preferences.rb
+lib/whop_sdk/types/pos_receipt_preferences_paper_width.rb
+lib/whop_sdk/types/pos_receipt_qr_code.rb
+lib/whop_sdk/types/pos_receipt_qr_code_type.rb
 lib/whop_sdk/types/product.rb
 lib/whop_sdk/types/product_affiliate.rb
 lib/whop_sdk/types/product_affiliate_status.rb

@@ -57,6 +57,8 @@ module Whop_sdk
 
           field :off_session_payment_rules, -> { Internal::Types::Boolean }, optional: false, nullable: false
 
+          field :pos_receipt, -> { Whop_sdk::Types::PosReceiptPreferences }, optional: false, nullable: false
+
           field :preferred_settlement_currency, -> { Whop_sdk::Accounts::Preferences::Types::RetrievePreferencesResponsePreferredSettlementCurrency }, optional: false, nullable: true
 
           field :preferred_settlement_currency_changeable_at, -> { String }, optional: false, nullable: true

@@ -47,6 +47,8 @@ module Whop_sdk
 
           field :off_session_payment_rules, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
+          field :pos_receipt, -> { Whop_sdk::Accounts::Preferences::Types::UpdatePreferencesRequestPosReceipt }, optional: true, nullable: false
+
           field :preferred_settlement_currency, -> { Whop_sdk::Accounts::Preferences::Types::UpdatePreferencesRequestPreferredSettlementCurrency }, optional: true, nullable: false
 
           field :renewal_reminder_emails, -> { Internal::Types::Boolean }, optional: true, nullable: false

@@ -37404,10 +37404,7 @@ Creates a promo code for an account.
 client.promo_codes.create(
   account_id: "biz_xxxxxxxxxxxxxx",
   amount_off: 25,
-  base_currency: "usd",
   code: "AFFILIATE25",
-  new_users_only: true,
-  promo_duration_months: 3,
   promo_type: "percentage"
 )
 ```
@@ -37432,7 +37429,7 @@ client.promo_codes.create(
 <dl>
 <dd>
 
-**amount_off:** `Integer` — The discount. For `percentage`, a whole percent from 0.01 to 100 (25 means 25% off). Responses return it as a fraction, 0.25. For `flat_amount`, an amount in `base_currency` units, such as dollars (5 means $5.00).
+**amount_off:** `Integer` — The discount. For `percentage`, a whole percent from 1 to 100 (25 means 25% off). Responses return it as a fraction, 0.25. For `flat_amount`, an amount in `base_currency` units, such as dollars (5 means $5.00).
     
 </dd>
 </dl>
@@ -37440,7 +37437,7 @@ client.promo_codes.create(
 <dl>
 <dd>
 
-**base_currency:** `Whop_sdk::PromoCodes::Types::CreatePromoCodesRequestBaseCurrency` 
+**base_currency:** `Whop_sdk::PromoCodes::Types::CreatePromoCodesRequestBaseCurrency` — Defaults to the currency of the account's country, or `usd`.
     
 </dd>
 </dl>
@@ -37480,7 +37477,7 @@ client.promo_codes.create(
 <dl>
 <dd>
 
-**new_users_only:** `Internal::Types::Boolean` 
+**new_users_only:** `Internal::Types::Boolean` — Defaults to false.
     
 </dd>
 </dl>
@@ -37504,7 +37501,7 @@ client.promo_codes.create(
 <dl>
 <dd>
 
-**promo_duration_months:** `Integer` — How many billing cycles the discount applies to: 0 for every payment, 1 for the first payment only, N to cover the first N payments.
+**promo_duration_months:** `Integer` — How many billing cycles the discount applies to: 0 for every payment, 1 for the first payment only, N to cover the first N payments. Defaults to 0.
     
 </dd>
 </dl>

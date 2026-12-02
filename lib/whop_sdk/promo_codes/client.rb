@@ -105,10 +105,7 @@ module Whop_sdk
       #   client.promo_codes.create(
       #     account_id: "biz_xxxxxxxxxxxxxx",
       #     amount_off: 25,
-      #     base_currency: "usd",
       #     code: "AFFILIATE25",
-      #     new_users_only: true,
-      #     promo_duration_months: 3,
       #     promo_type: "percentage"
       #   )
       #

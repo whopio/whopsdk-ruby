@@ -8,7 +8,7 @@ module Whop_sdk
 
         field :amount_off, -> { Integer }, optional: false, nullable: false
 
-        field :base_currency, -> { Whop_sdk::PromoCodes::Types::CreatePromoCodesRequestBaseCurrency }, optional: false, nullable: false
+        field :base_currency, -> { Whop_sdk::PromoCodes::Types::CreatePromoCodesRequestBaseCurrency }, optional: true, nullable: false
 
         field :churned_users_only, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
@@ -18,13 +18,13 @@ module Whop_sdk
 
         field :expires_at, -> { String }, optional: true, nullable: false
 
-        field :new_users_only, -> { Internal::Types::Boolean }, optional: false, nullable: false
+        field :new_users_only, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
         field :one_per_customer, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
         field :product_id, -> { String }, optional: true, nullable: false
 
-        field :promo_duration_months, -> { Integer }, optional: false, nullable: false
+        field :promo_duration_months, -> { Integer }, optional: true, nullable: false
 
         field :promo_type, -> { Whop_sdk::PromoCodes::Types::CreatePromoCodesRequestPromoType }, optional: false, nullable: false
 

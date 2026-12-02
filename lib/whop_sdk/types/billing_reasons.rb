@@ -11,6 +11,7 @@ module Whop_sdk
       ONE_TIME = "one_time"
       MANUAL = "manual"
       SUBSCRIPTION = "subscription"
+      ADD_ON = "add_on"
     end
   end
 end

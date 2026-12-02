@@ -28,6 +28,8 @@ module Whop_sdk
 
         field :member_id, -> { String }, optional: true, nullable: false
 
+        field :membership_id, -> { String }, optional: true, nullable: false
+
         field :metadata, -> { Internal::Types::Hash[String, String] }, optional: true, nullable: false
 
         field :off_session, -> { Internal::Types::Boolean }, optional: true, nullable: false

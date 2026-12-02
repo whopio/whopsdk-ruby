@@ -6,8 +6,11 @@ module Whop_sdk
       module CreateAdGroupsRequestMedium
         extend Whop_sdk::Internal::Types::Enum
 
-        BLIMP = "blimp"
         BILLBOARD = "billboard"
+        SCREEN = "screen"
+        POSTER = "poster"
+        BUS = "bus"
+        TRUCK = "truck"
       end
     end
   end

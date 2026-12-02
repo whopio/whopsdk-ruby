@@ -33,6 +33,8 @@ module Whop_sdk
 
       field :customers_l30d, -> { Integer }, optional: false, nullable: true
 
+      field :deleted_at, -> { String }, optional: false, nullable: true
+
       field :description, -> { String }, optional: false, nullable: true
 
       field :direct_reports_count, -> { Integer }, optional: true, nullable: false

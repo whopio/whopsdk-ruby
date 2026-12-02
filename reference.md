@@ -315,7 +315,7 @@ client.accounts.list
 <dl>
 <dd>
 
-**order:** `Whop_sdk::Accounts::Types::ListAccountsRequestOrder` — The field to sort accounts by. `volume` requires `stats:read` on the parent account.
+**order:** `Whop_sdk::Accounts::Types::ListAccountsRequestOrder` — The field to sort accounts by. `volume` and `dispute_rate` require `stats:read` on the parent account, and `dispute_rate` requires `parent_account_id`.
     
 </dd>
 </dl>

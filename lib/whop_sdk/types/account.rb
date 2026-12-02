@@ -41,6 +41,8 @@ module Whop_sdk
 
       field :dispute_fighter_enabled, -> { Internal::Types::Boolean }, optional: false, nullable: false
 
+      field :dispute_rate, -> { Integer }, optional: false, nullable: true
+
       field :economic_intelligence, -> { Internal::Types::Boolean }, optional: false, nullable: false
 
       field :email, -> { String }, optional: false, nullable: true

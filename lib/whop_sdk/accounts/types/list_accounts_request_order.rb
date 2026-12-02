@@ -8,6 +8,7 @@ module Whop_sdk
 
         CREATED_AT = "created_at"
         VOLUME = "volume"
+        DISPUTE_RATE = "dispute_rate"
       end
     end
   end

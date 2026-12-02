@@ -8,6 +8,8 @@ module Whop_sdk
 
         field :affiliate_code, -> { String }, optional: true, nullable: false
 
+        field :checkout_styling, -> { Whop_sdk::CheckoutConfigurations::Types::CreateCheckoutConfigurationsRequestCheckoutStyling }, optional: true, nullable: false
+
         field :currency, -> { String }, optional: true, nullable: false
 
         field :metadata, -> { Internal::Types::Hash[String, Object] }, optional: true, nullable: false

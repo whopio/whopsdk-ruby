@@ -10,6 +10,7 @@ module Whop_sdk
       IMPROVE_LANDING_PAGE = "improve_landing_page"
       FIX_BROKEN_WEBSITE = "fix_broken_website"
       CLONE_AND_AB_TEST_SITE = "clone_and_ab_test_site"
+      OPTIMIZE_CHECKOUT = "optimize_checkout"
     end
   end
 end

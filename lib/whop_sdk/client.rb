@@ -358,6 +358,11 @@ module Whop_sdk
       @payment_method_domains ||= Whop_sdk::PaymentMethodDomains::Client.new(client: @raw_client, base_url: @base_url, environment: @environment)
     end
 
+    # @return [Whop_sdk::PaymentMethodTypes::Client]
+    def payment_method_types
+      @payment_method_types ||= Whop_sdk::PaymentMethodTypes::Client.new(client: @raw_client, base_url: @base_url, environment: @environment)
+    end
+
     # @return [Whop_sdk::PaymentMethods::Client]
     def payment_methods
       @payment_methods ||= Whop_sdk::PaymentMethods::Client.new(client: @raw_client, base_url: @base_url, environment: @environment)

@@ -836,6 +836,8 @@ lib/whop_sdk/channels/types/update_channels_request_moderation_who_can_post.rb
 lib/whop_sdk/channels/types/update_channels_request_moderation_who_can_react.rb
 lib/whop_sdk/checkout_configurations/client.rb
 lib/whop_sdk/checkout_configurations/types/create_checkout_configurations_request.rb
+lib/whop_sdk/checkout_configurations/types/create_checkout_configurations_request_checkout_styling.rb
+lib/whop_sdk/checkout_configurations/types/create_checkout_configurations_request_checkout_styling_border_style.rb
 lib/whop_sdk/checkout_configurations/types/create_checkout_configurations_request_mode.rb
 lib/whop_sdk/checkout_configurations/types/create_checkout_configurations_request_payment_method_configuration.rb
 lib/whop_sdk/checkout_configurations/types/create_checkout_configurations_request_three_ds_level.rb
@@ -1727,6 +1729,14 @@ lib/whop_sdk/payment_method_domains/types/list_payment_method_domains_response.r
 lib/whop_sdk/payment_method_domains/types/list_payment_method_domains_response_page_info.rb
 lib/whop_sdk/payment_method_domains/types/retrieve_payment_method_domains_request.rb
 lib/whop_sdk/payment_method_domains/types/verify_payment_method_domains_request.rb
+lib/whop_sdk/payment_method_types/client.rb
+lib/whop_sdk/payment_method_types/types/create_card_present_session_payment_method_types_request.rb
+lib/whop_sdk/payment_method_types/types/create_card_present_session_payment_method_types_request_platform.rb
+lib/whop_sdk/payment_method_types/types/create_card_present_session_payment_method_types_response.rb
+lib/whop_sdk/payment_method_types/types/create_card_present_session_payment_method_types_response_object.rb
+lib/whop_sdk/payment_method_types/types/create_card_present_session_payment_method_types_response_type.rb
+lib/whop_sdk/payment_method_types/types/retrieve_card_present_onboarding_payment_method_types_request.rb
+lib/whop_sdk/payment_method_types/types/retrieve_card_present_onboarding_payment_method_types_request_platform.rb
 lib/whop_sdk/payment_methods/client.rb
 lib/whop_sdk/payment_methods/types/delete_payment_method_request.rb
 lib/whop_sdk/payment_methods/types/list_payment_methods_request.rb
@@ -1789,6 +1799,7 @@ lib/whop_sdk/payments/direct/types/create_direct_request_plan_visibility.rb
 lib/whop_sdk/payments/direct/types/create_direct_request_setup_future_usage.rb
 lib/whop_sdk/payments/levels_rebate/client.rb
 lib/whop_sdk/payments/levels_rebate/types/retrieve_levels_rebate_request.rb
+lib/whop_sdk/payments/types/attach_buyer_payments_request.rb
 lib/whop_sdk/payments/types/capture_payments_request.rb
 lib/whop_sdk/payments/types/create_payments_request.rb
 lib/whop_sdk/payments/types/create_payments_request_billing_address.rb
@@ -2962,6 +2973,13 @@ lib/whop_sdk/types/capture_spec_video_stabilization_mode.rb
 lib/whop_sdk/types/card_brands.rb
 lib/whop_sdk/types/card_funding_types.rb
 lib/whop_sdk/types/card_issuing_transaction_status.rb
+lib/whop_sdk/types/card_present_onboarding.rb
+lib/whop_sdk/types/card_present_onboarding_android.rb
+lib/whop_sdk/types/card_present_onboarding_android_object.rb
+lib/whop_sdk/types/card_present_onboarding_android_status.rb
+lib/whop_sdk/types/card_present_onboarding_ios.rb
+lib/whop_sdk/types/card_present_onboarding_ios_object.rb
+lib/whop_sdk/types/card_present_onboarding_ios_status.rb
 lib/whop_sdk/types/card_surcharge_preferences.rb
 lib/whop_sdk/types/card_transaction.rb
 lib/whop_sdk/types/card_transaction_legacy.rb
@@ -3004,6 +3022,9 @@ lib/whop_sdk/types/checkout_configuration_variant_three_ds_level.rb
 lib/whop_sdk/types/checkout_configuration_variant_visibility.rb
 lib/whop_sdk/types/checkout_fonts.rb
 lib/whop_sdk/types/checkout_modes.rb
+lib/whop_sdk/types/checkout_session_branding.rb
+lib/whop_sdk/types/checkout_session_branding_border_style.rb
+lib/whop_sdk/types/checkout_session_branding_font_family.rb
 lib/whop_sdk/types/checkout_session_payment_method_configuration.rb
 lib/whop_sdk/types/checkout_shapes.rb
 lib/whop_sdk/types/company_token_transaction.rb
@@ -3732,6 +3753,9 @@ lib/whop_sdk/types/payment_method_sepa_debit_payment_method_icons_square.rb
 lib/whop_sdk/types/payment_method_sepa_debit_payment_method_icons_square_dark.rb
 lib/whop_sdk/types/payment_method_sepa_debit_payment_method_icons_square_light.rb
 lib/whop_sdk/types/payment_method_sepa_debit_payment_method_sepa_debit.rb
+lib/whop_sdk/types/payment_method_type_session_card_present.rb
+lib/whop_sdk/types/payment_method_type_session_card_present_reader.rb
+lib/whop_sdk/types/payment_method_type_session_card_present_reader_platform.rb
 lib/whop_sdk/types/payment_method_types.rb
 lib/whop_sdk/types/payment_method_us_bank_account_payment_method.rb
 lib/whop_sdk/types/payment_method_us_bank_account_payment_method_icons.rb
@@ -3890,6 +3914,8 @@ lib/whop_sdk/types/receipt_v2order.rb
 lib/whop_sdk/types/recommended_action.rb
 lib/whop_sdk/types/recommended_action_changed_resource.rb
 lib/whop_sdk/types/recommended_action_changed_resource_resource_type.rb
+lib/whop_sdk/types/recommended_action_checkout_change_preview.rb
+lib/whop_sdk/types/recommended_action_checkout_preview_side.rb
 lib/whop_sdk/types/recommended_action_preview.rb
 lib/whop_sdk/types/recommended_action_stat.rb
 lib/whop_sdk/types/recommended_action_stat_direction.rb

@@ -359,6 +359,53 @@ module Whop_sdk
         end
       end
 
+      # Attaches the buyer's email address to an in-person payment after the card was tapped. When the payment is
+      # `paid`, Whop sends its order confirmation email to the buyer. When the email belongs to a Whop account, the
+      # payment and any membership move to that account. Otherwise the anonymous in-person customer takes the email, and
+      # a membership sends its `membership.activated` webhook again. The request is refused for a payment taken online,
+      # and for a payment that the buyer's card already linked to their Whop account. A retry with the same
+      # `Idempotency-Key` returns the first response. A retry with a new key sends the email again.
+      #
+      # @param request_options [Hash]
+      # @param params [Whop_sdk::Payments::Types::AttachBuyerPaymentsRequest]
+      # @option request_options [String] :base_url
+      # @option request_options [Hash{String => Object}] :additional_headers
+      # @option request_options [Hash{String => Object}] :additional_query_parameters
+      # @option request_options [Hash{String => Object}] :additional_body_parameters
+      # @option request_options [Integer] :timeout_in_seconds
+      # @option params [String] :id
+      #
+      # @example
+      #   client.payments.attach_buyer(id: "id")
+      #
+      # @return [Whop_sdk::Types::PaymentStatus]
+      def attach_buyer(request_options: {}, **params)
+        params = Whop_sdk::Internal::Types::Utils.normalize_keys(params)
+        request_data = Whop_sdk::Payments::Types::AttachBuyerPaymentsRequest.new(params).to_h
+        non_body_param_names = %w[id]
+        body = request_data.except(*non_body_param_names)
+
+        request = Whop_sdk::Internal::JSON::Request.new(
+          base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
+          method: "POST",
+          path: "payments/#{URI.encode_uri_component(params[:id].to_s)}/attach_buyer",
+          body: body,
+          request_options: request_options
+        )
+        begin
+          response = @client.send(request)
+        rescue Net::HTTPRequestTimeout
+          raise Whop_sdk::Errors::TimeoutError
+        end
+        code = response.code.to_i
+        if code.between?(200, 299)
+          (response.body.to_s.empty? ? nil : Whop_sdk::Types::PaymentStatus.load(response.body))
+        else
+          error_class = Whop_sdk::Errors::ResponseError.subclass_for_code(code)
+          raise error_class.new(response.body, code: code)
+        end
+      end
+
       # Captures a card payment created with `capture: false` for its `total`. The payment must still be in
       # `requires_capture` before `capture_expires_at`. An in-person payment's total can move away from its authorized
       # amount when its line items change after the card was authorized. Above it, Whop captures the difference where

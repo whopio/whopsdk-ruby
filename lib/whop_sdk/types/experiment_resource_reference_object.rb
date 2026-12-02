@@ -9,6 +9,8 @@ module Whop_sdk
       APP_BUILD = "app_build"
       PRODUCT = "product"
       PLAN = "plan"
+      ACCOUNT = "account"
+      CHECKOUT_CONFIGURATION = "checkout_configuration"
     end
   end
 end

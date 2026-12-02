@@ -1409,6 +1409,7 @@ lib/whop_sdk/invoices/types/post_invoice_voided_payload_type.rb
 lib/whop_sdk/invoices/types/retrieve_invoices_request.rb
 lib/whop_sdk/invoices/types/send_invoices_request.rb
 lib/whop_sdk/invoices/types/send_invoices_request_collection_method.rb
+lib/whop_sdk/invoices/types/send_invoices_request_quote.rb
 lib/whop_sdk/invoices/types/send_invoices_request_send_as.rb
 lib/whop_sdk/invoices/types/unschedule_invoices_request.rb
 lib/whop_sdk/invoices/types/update_invoices_request.rb
@@ -3309,6 +3310,7 @@ lib/whop_sdk/types/invoice_legacy_user.rb
 lib/whop_sdk/types/invoice_line_item.rb
 lib/whop_sdk/types/invoice_object.rb
 lib/whop_sdk/types/invoice_pdf.rb
+lib/whop_sdk/types/invoice_quote.rb
 lib/whop_sdk/types/invoice_scheduled_collection_method.rb
 lib/whop_sdk/types/invoice_send.rb
 lib/whop_sdk/types/invoice_send_kind.rb

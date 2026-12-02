@@ -59,27 +59,7 @@ module Whop_sdk
 
       field :payment_method_id, -> { String }, optional: false, nullable: true
 
-      field :quote_accepted_at, -> { String }, optional: false, nullable: true
-
-      field :quote_amount_paid, -> { Whop_sdk::Types::Money }, optional: false, nullable: true
-
-      field :quote_amount_remaining, -> { Whop_sdk::Types::Money }, optional: false, nullable: true
-
-      field :quote_deposit_amount, -> { Whop_sdk::Types::Money }, optional: false, nullable: true
-
-      field :quote_deposit_percentage, -> { Integer }, optional: false, nullable: true
-
-      field :quote_invoice_ids, -> { Internal::Types::Array[String] }, optional: false, nullable: false
-
-      field :quote_payment_url, -> { String }, optional: false, nullable: true
-
-      field :quote_sent_at, -> { String }, optional: false, nullable: true
-
-      field :quote_signature_url, -> { String }, optional: false, nullable: true
-
-      field :quote_signer_email, -> { String }, optional: false, nullable: true
-
-      field :quote_signer_name, -> { String }, optional: false, nullable: true
+      field :quote, -> { Whop_sdk::Types::InvoiceQuote }, optional: false, nullable: true
 
       field :recipient_emails, -> { Internal::Types::Array[String] }, optional: false, nullable: false
 

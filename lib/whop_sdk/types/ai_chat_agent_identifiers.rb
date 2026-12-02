@@ -7,6 +7,7 @@ module Whop_sdk
 
       GENERAL = "general"
       SUPPORT = "support"
+      AUTOMATION_EDITOR = "automation_editor"
     end
   end
 end

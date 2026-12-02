@@ -59,6 +59,8 @@ module Whop_sdk
 
       field :marketplace_status, -> { Whop_sdk::Types::AppMarketplaceStatus }, optional: false, nullable: true
 
+      field :migrated_from_website, -> { Whop_sdk::Types::AppMigratedFromWebsite }, optional: false, nullable: true
+
       field :name, -> { String }, optional: false, nullable: false
 
       field :oauth_client_type, -> { Whop_sdk::Types::AppOauthClientType }, optional: false, nullable: false

@@ -2875,6 +2875,8 @@ lib/whop_sdk/types/app_list_item.rb
 lib/whop_sdk/types/app_list_item_app_type.rb
 lib/whop_sdk/types/app_list_item_status.rb
 lib/whop_sdk/types/app_marketplace_status.rb
+lib/whop_sdk/types/app_migrated_from_website.rb
+lib/whop_sdk/types/app_migrated_from_website_status.rb
 lib/whop_sdk/types/app_oauth_client_type.rb
 lib/whop_sdk/types/app_oauth_client_types.rb
 lib/whop_sdk/types/app_order.rb

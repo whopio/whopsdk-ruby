@@ -45,6 +45,7 @@ module Whop_sdk
         # @option params [Whop_sdk::Partners::Businesses::Types::ListBusinessesRequestTier, nil] :tier
         # @option params [String, nil] :business_prefix_query
         # @option params [String, nil] :earning_partner_id
+        # @option params [String, nil] :earning_partner_ids
         #
         # @example
         #   client.partners.businesses.list
@@ -74,6 +75,7 @@ module Whop_sdk
           query_params["tier"] = params[:tier] if params.key?(:tier)
           query_params["business_prefix_query"] = params[:business_prefix_query] if params.key?(:business_prefix_query)
           query_params["earning_partner_id"] = params[:earning_partner_id] if params.key?(:earning_partner_id)
+          query_params["earning_partner_ids"] = params[:earning_partner_ids] if params.key?(:earning_partner_ids)
 
           Whop_sdk::Internal::CursorItemIterator.new(
             cursor_field: :end_cursor,

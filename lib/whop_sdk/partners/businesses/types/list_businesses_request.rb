@@ -46,6 +46,8 @@ module Whop_sdk
           field :business_prefix_query, -> { String }, optional: true, nullable: false
 
           field :earning_partner_id, -> { String }, optional: true, nullable: false
+
+          field :earning_partner_ids, -> { String }, optional: true, nullable: false
         end
       end
     end

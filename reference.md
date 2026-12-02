@@ -50624,6 +50624,14 @@ client.partners.businesses.list
 <dl>
 <dd>
 
+**earning_partner_ids:** `String` — Only the referrals these team members made, plus the ones they were added to as deal participants. User IDs, prefixed `user_`. Repeat the parameter for each one. Combines with `earning_partner_id`, up to 20 in all. With more than one, each referral's earnings read at the caller's own share, not a team member's cut. Requires `referring_account_id`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **request_options:** `Whop_sdk::Partners::Businesses::RequestOptions` 
     
 </dd>

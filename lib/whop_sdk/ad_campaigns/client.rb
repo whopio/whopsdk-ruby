@@ -386,7 +386,8 @@ module Whop_sdk
         end
       end
 
-      # Resumes a paused ad campaign. Requires an ads payment method on the account.
+      # Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment
+      # method on the account.
       #
       # @param request_options [Hash]
       # @param params [Hash]

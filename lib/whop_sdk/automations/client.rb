@@ -240,7 +240,8 @@ module Whop_sdk
       # step, the member moves to the step that now follows the nearest earlier step the draft kept. The draft is then
       # copied into the next draft version, whose steps get new IDs and keep their `key`. Every draft step's `issues`
       # must be empty. When the draft has no edits since the last publish, no new version is made. Publishing then only
-      # makes a `closed` or `stopped` automation `active` again. The account must have Economic Intelligence turned on.
+      # makes a `closed` or `stopped` automation `active` again. Publishing requires Economic Intelligence unless this
+      # is the account's copy of a Whop default.
       #
       # @param request_options [Hash]
       # @param params [Hash]

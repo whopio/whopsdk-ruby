@@ -10,6 +10,8 @@ module Whop_sdk
 
         field :description, -> { String }, optional: true, nullable: false
 
+        field :dimensions, -> { Whop_sdk::Products::Types::UpdateProductsRequestDimensions }, optional: true, nullable: false
+
         field :gallery_images, -> { Internal::Types::Array[Whop_sdk::Products::Types::UpdateProductsRequestGalleryImagesItem] }, optional: true, nullable: false
 
         field :headline, -> { String }, optional: true, nullable: false
@@ -25,6 +27,8 @@ module Whop_sdk
         field :title, -> { String }, optional: true, nullable: false
 
         field :visibility, -> { String }, optional: true, nullable: false
+
+        field :weight, -> { Whop_sdk::Products::Types::UpdateProductsRequestWeight }, optional: true, nullable: false
       end
     end
   end

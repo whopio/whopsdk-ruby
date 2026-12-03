@@ -113,7 +113,19 @@ module Whop_sdk
       # @option request_options [Integer] :timeout_in_seconds
       #
       # @example
-      #   client.products.create(title: "Interior Deep Clean")
+      #   client.products.create(
+      #     dimensions: {
+      #       height: 2,
+      #       length: 6.5,
+      #       unit: "in",
+      #       width: 4
+      #     },
+      #     title: "Detailing brush",
+      #     weight: {
+      #       unit: "oz",
+      #       value: 8
+      #     }
+      #   )
       #
       # @return [Whop_sdk::Types::Product]
       def create(request_options: {}, **params)
@@ -225,7 +237,13 @@ module Whop_sdk
       # @option params [String] :id
       #
       # @example
-      #   client.products.update(id: "id")
+      #   client.products.update(
+      #     id: "id",
+      #     weight: {
+      #       unit: "kg",
+      #       value: 0.25
+      #     }
+      #   )
       #
       # @return [Whop_sdk::Types::Product]
       def update(request_options: {}, **params)

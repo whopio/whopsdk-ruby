@@ -16,6 +16,8 @@ module Whop_sdk
 
         field :description, -> { String }, optional: true, nullable: false
 
+        field :dimensions, -> { Whop_sdk::Products::Types::CreateProductsRequestDimensions }, optional: true, nullable: false
+
         field :gallery_images, -> { Internal::Types::Array[Whop_sdk::Products::Types::CreateProductsRequestGalleryImagesItem] }, optional: true, nullable: false
 
         field :global_affiliate_percentage, -> { Integer }, optional: true, nullable: false
@@ -43,6 +45,8 @@ module Whop_sdk
         field :title, -> { String }, optional: false, nullable: false
 
         field :visibility, -> { String }, optional: true, nullable: false
+
+        field :weight, -> { Whop_sdk::Products::Types::CreateProductsRequestWeight }, optional: true, nullable: false
       end
     end
   end

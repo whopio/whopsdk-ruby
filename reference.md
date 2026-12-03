@@ -37148,7 +37148,19 @@ Creates a new product for an account.
 <dd>
 
 ```ruby
-client.products.create(title: "Interior Deep Clean")
+client.products.create(
+  dimensions: {
+    height: 2,
+    length: 6.5,
+    unit: "in",
+    width: 4
+  },
+  title: "Detailing brush",
+  weight: {
+    unit: "oz",
+    value: 8
+  }
+)
 ```
 </dd>
 </dl>
@@ -37204,6 +37216,14 @@ client.products.create(title: "Interior Deep Clean")
 <dd>
 
 **description:** `String` — A written description displayed on the product page. Maximum 1,500 characters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**dimensions:** `Whop_sdk::Products::Types::CreateProductsRequestDimensions` — Dimensions of one item, excluding packaging. Replaces all dimensions. Send `null` to clear them.
     
 </dd>
 </dl>
@@ -37316,6 +37336,14 @@ client.products.create(title: "Interior Deep Clean")
 <dd>
 
 **visibility:** `String` — Whether the product is visible to customers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**weight:** `Whop_sdk::Products::Types::CreateProductsRequestWeight` — Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it.
     
 </dd>
 </dl>
@@ -37486,7 +37514,13 @@ Updates an existing product.
 <dd>
 
 ```ruby
-client.products.update(id: "id")
+client.products.update(
+  id: "id",
+  weight: {
+    unit: "kg",
+    value: 0.25
+  }
+)
 ```
 </dd>
 </dl>
@@ -37518,6 +37552,14 @@ client.products.update(id: "id")
 <dd>
 
 **description:** `String` — A written description displayed on the product page. Maximum 1,500 characters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**dimensions:** `Whop_sdk::Products::Types::UpdateProductsRequestDimensions` — Dimensions of one item, excluding packaging. Replaces all dimensions. Send `null` to clear them.
     
 </dd>
 </dl>
@@ -37582,6 +37624,14 @@ client.products.update(id: "id")
 <dd>
 
 **visibility:** `String` — Whether the product is visible to customers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**weight:** `Whop_sdk::Products::Types::UpdateProductsRequestWeight` — Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it.
     
 </dd>
 </dl>

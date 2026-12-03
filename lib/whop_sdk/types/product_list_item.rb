@@ -7,11 +7,15 @@ module Whop_sdk
 
       field :average_review_rating, -> { Integer }, optional: false, nullable: false
 
+      field :collect_shipping_address, -> { Internal::Types::Boolean }, optional: false, nullable: false
+
       field :created_at, -> { String }, optional: false, nullable: false
 
       field :default_variant, -> { Whop_sdk::Types::ProductPublicVariant }, optional: false, nullable: true
 
       field :description, -> { String }, optional: false, nullable: true
+
+      field :dimensions, -> { Whop_sdk::Types::ProductDimensions }, optional: false, nullable: true
 
       field :experiences, -> { Internal::Types::Array[Whop_sdk::Types::ProductExperience] }, optional: false, nullable: false
 
@@ -44,6 +48,8 @@ module Whop_sdk
       field :verified, -> { Internal::Types::Boolean }, optional: false, nullable: false
 
       field :visibility, -> { String }, optional: false, nullable: true
+
+      field :weight, -> { Whop_sdk::Types::ProductWeight }, optional: false, nullable: true
     end
   end
 end

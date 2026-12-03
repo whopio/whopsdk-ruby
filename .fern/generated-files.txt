@@ -2212,9 +2212,13 @@ lib/whop_sdk/product_affiliates/types/list_product_affiliates_response_page_info
 lib/whop_sdk/products/client.rb
 lib/whop_sdk/products/types/create_products_request.rb
 lib/whop_sdk/products/types/create_products_request_custom_cta.rb
+lib/whop_sdk/products/types/create_products_request_dimensions.rb
+lib/whop_sdk/products/types/create_products_request_dimensions_unit.rb
 lib/whop_sdk/products/types/create_products_request_gallery_images_item.rb
 lib/whop_sdk/products/types/create_products_request_global_affiliate_status.rb
 lib/whop_sdk/products/types/create_products_request_member_affiliate_status.rb
+lib/whop_sdk/products/types/create_products_request_weight.rb
+lib/whop_sdk/products/types/create_products_request_weight_unit.rb
 lib/whop_sdk/products/types/delete_products_request.rb
 lib/whop_sdk/products/types/delete_products_response.rb
 lib/whop_sdk/products/types/list_products_request.rb
@@ -2243,7 +2247,11 @@ lib/whop_sdk/products/types/retrieve_products_request.rb
 lib/whop_sdk/products/types/unpublish_products_request.rb
 lib/whop_sdk/products/types/update_products_request.rb
 lib/whop_sdk/products/types/update_products_request_banner_image.rb
+lib/whop_sdk/products/types/update_products_request_dimensions.rb
+lib/whop_sdk/products/types/update_products_request_dimensions_unit.rb
 lib/whop_sdk/products/types/update_products_request_gallery_images_item.rb
+lib/whop_sdk/products/types/update_products_request_weight.rb
+lib/whop_sdk/products/types/update_products_request_weight_unit.rb
 lib/whop_sdk/promo_codes/client.rb
 lib/whop_sdk/promo_codes/types/activate_promo_codes_request.rb
 lib/whop_sdk/promo_codes/types/create_promo_codes_request.rb
@@ -3887,6 +3895,8 @@ lib/whop_sdk/types/product_affiliate.rb
 lib/whop_sdk/types/product_affiliate_status.rb
 lib/whop_sdk/types/product_affiliate_user.rb
 lib/whop_sdk/types/product_custom_cta.rb
+lib/whop_sdk/types/product_dimensions.rb
+lib/whop_sdk/types/product_dimensions_unit.rb
 lib/whop_sdk/types/product_experience.rb
 lib/whop_sdk/types/product_experience_app.rb
 lib/whop_sdk/types/product_gallery_image.rb
@@ -3903,6 +3913,8 @@ lib/whop_sdk/types/product_public_variant.rb
 lib/whop_sdk/types/product_public_variant_billing_type.rb
 lib/whop_sdk/types/product_public_variant_visibility.rb
 lib/whop_sdk/types/product_tax_code_product_types.rb
+lib/whop_sdk/types/product_weight.rb
+lib/whop_sdk/types/product_weight_unit.rb
 lib/whop_sdk/types/promo_code.rb
 lib/whop_sdk/types/promo_code_affiliate.rb
 lib/whop_sdk/types/promo_code_affiliate_user.rb

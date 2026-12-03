@@ -20752,7 +20752,7 @@ client.experiments.list
 <dl>
 <dd>
 
-**order:** `Whop_sdk::Experiments::Types::ListExperimentsRequestOrder` — The field to sort experiments by. `lift` puts the experiment whose primary measure moved the most first. With `account_id=global` it is the only order allowed.
+**order:** `Whop_sdk::Experiments::Types::ListExperimentsRequestOrder` — The field to sort experiments by. `lift` puts the experiment whose primary measure moved the most first. With `account_id=global` only `lift` and `created_at` are allowed.
     
 </dd>
 </dl>

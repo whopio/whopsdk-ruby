@@ -28,6 +28,8 @@ module Whop_sdk
         BALANCE_RESERVATION_REVERSAL = "balance_reservation_reversal"
         BILLING_PERCENTAGE_FEE = "billing_percentage_fee"
         BUYER_FEE = "buyer_fee"
+        CAPITAL_FUNDING = "capital_funding"
+        CAPITAL_FUNDING_REVERSAL = "capital_funding_reversal"
         CAPITAL_WITHHOLDING = "capital_withholding"
         CAPITAL_WITHHOLDING_REVERSAL = "capital_withholding_reversal"
         CARD_INTERCHANGE = "card_interchange"

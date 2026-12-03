@@ -1549,6 +1549,14 @@ lib/whop_sdk/messages/types/post_chat_message_created_payload_data_channel_type.
 lib/whop_sdk/messages/types/post_chat_message_created_payload_type.rb
 lib/whop_sdk/messages/types/react_messages_request.rb
 lib/whop_sdk/messages/types/retrieve_messages_request.rb
+lib/whop_sdk/messages/types/search_messages_request.rb
+lib/whop_sdk/messages/types/search_messages_request_content_types_item.rb
+lib/whop_sdk/messages/types/search_messages_request_direction.rb
+lib/whop_sdk/messages/types/search_messages_request_kind_item.rb
+lib/whop_sdk/messages/types/search_messages_request_message_type.rb
+lib/whop_sdk/messages/types/search_messages_request_order.rb
+lib/whop_sdk/messages/types/search_messages_response.rb
+lib/whop_sdk/messages/types/search_messages_response_page_info.rb
 lib/whop_sdk/messages/types/unpin_messages_request.rb
 lib/whop_sdk/messages/types/unreact_messages_request.rb
 lib/whop_sdk/messages/types/update_messages_request.rb

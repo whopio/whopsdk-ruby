@@ -153,6 +153,91 @@ module Whop_sdk
         end
       end
 
+      # Search messages in chats and direct messages accessible to the authenticated user. Select the channel kinds to
+      # search with the kind filter. Results use the same message fields as channel history. An account filter includes
+      # only chat messages and direct messages belonging to that account. Use a channel filter to search within one
+      # chat. Support chats are not included. Search indexes can take time to reflect changes. Changes to chat
+      # membership can take up to 60 seconds to affect search access. Pages can contain fewer than `first` messages, or
+      # no messages, even when `has_next_page` is `true`. Continue with `end_cursor` and the same filters while
+      # `has_next_page` is `true`.
+      #
+      # @param request_options [Hash]
+      # @param params [Hash]
+      # @option request_options [String] :base_url
+      # @option request_options [Hash{String => Object}] :additional_headers
+      # @option request_options [Hash{String => Object}] :additional_query_parameters
+      # @option request_options [Hash{String => Object}] :additional_body_parameters
+      # @option request_options [Integer] :timeout_in_seconds
+      # @option params [Whop_sdk::Messages::Types::SearchMessagesRequestKindItem, nil] :kind
+      # @option params [String, nil] :query
+      # @option params [String, nil] :account_id
+      # @option params [String, nil] :experience_id
+      # @option params [String, nil] :channel_id
+      # @option params [String, nil] :author_user_id
+      # @option params [String, nil] :mentioned_user_ids
+      # @option params [Whop_sdk::Messages::Types::SearchMessagesRequestContentTypesItem, nil] :content_types
+      # @option params [Boolean, nil] :pinned
+      # @option params [Whop_sdk::Messages::Types::SearchMessagesRequestMessageType, nil] :message_type
+      # @option params [String, nil] :created_after
+      # @option params [String, nil] :created_before
+      # @option params [Whop_sdk::Messages::Types::SearchMessagesRequestOrder, nil] :order
+      # @option params [Whop_sdk::Messages::Types::SearchMessagesRequestDirection, nil] :direction
+      # @option params [Integer, nil] :first
+      # @option params [String, nil] :after
+      #
+      # @example
+      #   client.messages.search
+      #
+      # @return [Whop_sdk::Messages::Types::SearchMessagesResponse]
+      def search(request_options: {}, **params)
+        params = Whop_sdk::Internal::Types::Utils.normalize_keys(params)
+        query_params = {}
+        query_params["kind"] = params[:kind] if params.key?(:kind)
+        query_params["query"] = params[:query] if params.key?(:query)
+        query_params["account_id"] = params[:account_id] if params.key?(:account_id)
+        query_params["experience_id"] = params[:experience_id] if params.key?(:experience_id)
+        query_params["channel_id"] = params[:channel_id] if params.key?(:channel_id)
+        query_params["author_user_id"] = params[:author_user_id] if params.key?(:author_user_id)
+        query_params["mentioned_user_ids"] = params[:mentioned_user_ids] if params.key?(:mentioned_user_ids)
+        query_params["content_types"] = params[:content_types] if params.key?(:content_types)
+        query_params["pinned"] = params[:pinned] if params.key?(:pinned)
+        query_params["message_type"] = params[:message_type] if params.key?(:message_type)
+        query_params["created_after"] = params[:created_after] if params.key?(:created_after)
+        query_params["created_before"] = params[:created_before] if params.key?(:created_before)
+        query_params["order"] = params[:order] if params.key?(:order)
+        query_params["direction"] = params[:direction] if params.key?(:direction)
+        query_params["first"] = params[:first] if params.key?(:first)
+        query_params["after"] = params[:after] if params.key?(:after)
+
+        Whop_sdk::Internal::CursorItemIterator.new(
+          cursor_field: :end_cursor,
+          item_field: :data,
+          initial_cursor: query_params["after"]
+        ) do |next_cursor|
+          query_params["after"] = next_cursor
+          request = Whop_sdk::Internal::JSON::Request.new(
+            base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
+            method: "GET",
+            path: "messages/search",
+            query: query_params,
+            request_options: request_options
+          )
+          begin
+            response = @client.send(request)
+          rescue Net::HTTPRequestTimeout
+            raise Whop_sdk::Errors::TimeoutError
+          end
+          code = response.code.to_i
+          if code.between?(200, 299)
+            parsed_response = (response.body.to_s.empty? ? nil : Whop_sdk::Messages::Types::SearchMessagesResponse.load(response.body))
+            [parsed_response, response]
+          else
+            error_class = Whop_sdk::Errors::ResponseError.subclass_for_code(code)
+            raise error_class.new(response.body, code: code)
+          end
+        end
+      end
+
       # Retrieves a live message from an accessible channel. Use list synchronization to retrieve deletion entries.
       #
       # @param request_options [Hash]

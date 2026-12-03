@@ -4,11 +4,11 @@ module Whop_sdk
   module Stats
     module Reports
       module Types
-        module ListReportsResponseDataItemWindowKind
+        module BuildReportsRequestCompareTo
           extend Whop_sdk::Internal::Types::Enum
 
-          RANGE = "range"
-          AS_OF = "as_of"
+          PREVIOUS_PERIOD = "previous_period"
+          PREVIOUS_YEAR = "previous_year"
         end
       end
     end

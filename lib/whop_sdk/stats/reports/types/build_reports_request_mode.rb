@@ -4,14 +4,14 @@ module Whop_sdk
   module Stats
     module Reports
       module Types
-        module ListReportsResponseDataItemColumnsItemUnit
+        module BuildReportsRequestMode
           extend Whop_sdk::Internal::Types::Enum
 
-          MONEY = "money"
-          COUNT = "count"
-          RATE = "rate"
-          MONTHS = "months"
-          YEARS = "years"
+          GLOBAL = "global"
+          OWNER = "owner"
+          PARTNERS = "partners"
+          PLATFORMS = "platforms"
+          PUBLIC = "public"
         end
       end
     end

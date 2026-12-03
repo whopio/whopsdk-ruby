@@ -13,6 +13,8 @@ module Whop_sdk
 
       field :experience_id, -> { String }, optional: false, nullable: true
 
+      field :external_id, -> { String }, optional: false, nullable: true
+
       field :icon, -> { Whop_sdk::Types::File }, optional: false, nullable: true
 
       field :id, -> { String }, optional: false, nullable: false

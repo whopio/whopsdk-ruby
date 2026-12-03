@@ -4,11 +4,11 @@ module Whop_sdk
   module Stats
     module Reports
       module Types
-        module ListReportsResponseDataItemColumnsItemType
+        module BuildReportsRequestDirection
           extend Whop_sdk::Internal::Types::Enum
 
-          PROPERTY = "property"
-          METRIC = "metric"
+          DESC = "desc"
+          ASC = "asc"
         end
       end
     end

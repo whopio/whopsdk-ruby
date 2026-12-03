@@ -15,27 +15,65 @@ module Whop_sdk
           @environment = environment
         end
 
-        # Lists every report: the aggregates that are not bucketed over time, with the breakdowns and columns each one
-        # accepts. Use it to discover what a report can return before you retrieve it. For a bucketed series, use `GET
-        # /stats/time_series`.
+        # Builds a report of the metrics you name, with one value for each metric over the period. With `breakdown_by`,
+        # each period has one row for each value of the property, ranked by `order`. To get a value for each interval,
+        # use `GET /stats/time_series`.
         #
         # @param request_options [Hash]
-        # @param _params [Hash]
+        # @param params [Hash]
         # @option request_options [String] :base_url
         # @option request_options [Hash{String => Object}] :additional_headers
         # @option request_options [Hash{String => Object}] :additional_query_parameters
         # @option request_options [Hash{String => Object}] :additional_body_parameters
         # @option request_options [Integer] :timeout_in_seconds
+        # @option params [String] :metrics
+        # @option params [Whop_sdk::Stats::Reports::Types::BuildReportsRequestMode, nil] :mode
+        # @option params [String, nil] :account_id
+        # @option params [String, nil] :account_ids
+        # @option params [String, nil] :user_id
+        # @option params [String, nil] :period
+        # @option params [String, nil] :from
+        # @option params [String, nil] :to
+        # @option params [Whop_sdk::Stats::Reports::Types::BuildReportsRequestCompareTo, nil] :compare_to
+        # @option params [String, nil] :breakdown_by
+        # @option params [String, nil] :window
+        # @option params [Whop_sdk::Stats::Reports::Types::BuildReportsRequestAggregation, nil] :aggregation
+        # @option params [String, nil] :interval
+        # @option params [String, nil] :order
+        # @option params [Whop_sdk::Stats::Reports::Types::BuildReportsRequestDirection, nil] :direction
+        # @option params [Integer, nil] :first
+        # @option params [String, nil] :after
         #
         # @example
-        #   client.stats.reports.list
+        #   client.stats.reports.build(metrics: "metrics")
         #
-        # @return [Whop_sdk::Stats::Reports::Types::ListReportsResponse]
-        def list(request_options: {}, **_params)
+        # @return [Whop_sdk::Stats::Reports::Types::BuildReportsResponse]
+        def build(request_options: {}, **params)
+          params = Whop_sdk::Internal::Types::Utils.normalize_keys(params)
+          query_params = {}
+          query_params["metrics"] = params[:metrics] if params.key?(:metrics)
+          query_params["mode"] = params[:mode] if params.key?(:mode)
+          query_params["account_id"] = params[:account_id] if params.key?(:account_id)
+          query_params["account_ids"] = params[:account_ids] if params.key?(:account_ids)
+          query_params["user_id"] = params[:user_id] if params.key?(:user_id)
+          query_params["period"] = params[:period] if params.key?(:period)
+          query_params["from"] = params[:from] if params.key?(:from)
+          query_params["to"] = params[:to] if params.key?(:to)
+          query_params["compare_to"] = params[:compare_to] if params.key?(:compare_to)
+          query_params["breakdown_by"] = params[:breakdown_by] if params.key?(:breakdown_by)
+          query_params["window"] = params[:window] if params.key?(:window)
+          query_params["aggregation"] = params[:aggregation] if params.key?(:aggregation)
+          query_params["interval"] = params[:interval] if params.key?(:interval)
+          query_params["order"] = params[:order] if params.key?(:order)
+          query_params["direction"] = params[:direction] if params.key?(:direction)
+          query_params["first"] = params[:first] if params.key?(:first)
+          query_params["after"] = params[:after] if params.key?(:after)
+
           request = Whop_sdk::Internal::JSON::Request.new(
             base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
             method: "GET",
             path: "stats/reports",
+            query: query_params,
             request_options: request_options
           )
           begin
@@ -45,7 +83,7 @@ module Whop_sdk
           end
           code = response.code.to_i
           if code.between?(200, 299)
-            (response.body.to_s.empty? ? nil : Whop_sdk::Stats::Reports::Types::ListReportsResponse.load(response.body))
+            (response.body.to_s.empty? ? nil : Whop_sdk::Stats::Reports::Types::BuildReportsResponse.load(response.body))
           else
             error_class = Whop_sdk::Errors::ResponseError.subclass_for_code(code)
             raise error_class.new(response.body, code: code)

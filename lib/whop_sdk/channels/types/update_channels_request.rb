@@ -6,6 +6,8 @@ module Whop_sdk
       class UpdateChannelsRequest < Internal::Types::Model
         field :id, -> { String }, optional: false, nullable: false
 
+        field :external_id, -> { String }, optional: true, nullable: false
+
         field :icon, -> { Whop_sdk::Channels::Types::UpdateChannelsRequestIcon }, optional: true, nullable: false
 
         field :moderation, -> { Whop_sdk::Channels::Types::UpdateChannelsRequestModeration }, optional: true, nullable: false

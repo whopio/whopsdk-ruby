@@ -31,6 +31,7 @@ module Whop_sdk
       # @option params [Whop_sdk::Channels::Types::ListChannelsRequestKindItem, nil] :kind
       # @option params [Whop_sdk::Channels::Types::ListChannelsRequestSupportRole, nil] :support_role
       # @option params [String, nil] :account_id
+      # @option params [String, nil] :external_id
       # @option params [String, nil] :query
       # @option params [Whop_sdk::Channels::Types::ListChannelsRequestStatus, nil] :status
       # @option params [Boolean, nil] :awaiting_reply
@@ -62,6 +63,7 @@ module Whop_sdk
         query_params["kind"] = params[:kind] if params.key?(:kind)
         query_params["support_role"] = params[:support_role] if params.key?(:support_role)
         query_params["account_id"] = params[:account_id] if params.key?(:account_id)
+        query_params["external_id"] = params[:external_id] if params.key?(:external_id)
         query_params["query"] = params[:query] if params.key?(:query)
         query_params["status"] = params[:status] if params.key?(:status)
         query_params["awaiting_reply"] = params[:awaiting_reply] if params.key?(:awaiting_reply)

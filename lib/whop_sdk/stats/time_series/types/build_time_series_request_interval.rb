@@ -4,12 +4,14 @@ module Whop_sdk
   module Stats
     module TimeSeries
       module Types
-        module ListTimeSeriesResponseDataItemUnit
+        module BuildTimeSeriesRequestInterval
           extend Whop_sdk::Internal::Types::Enum
 
-          COUNT = "count"
-          CURRENCY = "currency"
-          PERCENT = "percent"
+          HOUR = "hour"
+          DAY = "day"
+          WEEK = "week"
+          MONTH = "month"
+          YEAR = "year"
         end
       end
     end

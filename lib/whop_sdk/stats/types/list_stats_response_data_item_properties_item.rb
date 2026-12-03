@@ -1,0 +1,13 @@
+# frozen_string_literal: true
+
+module Whop_sdk
+  module Stats
+    module Types
+      class ListStatsResponseDataItemPropertiesItem < Internal::Types::Model
+        field :description, -> { String }, optional: false, nullable: true
+
+        field :key, -> { String }, optional: false, nullable: false
+      end
+    end
+  end
+end

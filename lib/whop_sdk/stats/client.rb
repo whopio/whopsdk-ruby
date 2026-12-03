@@ -14,8 +14,8 @@ module Whop_sdk
         @environment = environment
       end
 
-      # Deprecated. Lists every metric without saying which ones you can chart. List chartable metrics with `GET
-      # /stats/time_series`, and aggregates that are not bucketed over time with `GET /stats/reports`.
+      # Lists the metrics that `GET /stats/time_series` and `GET /stats/reports` read, with the unit, intervals,
+      # aggregations, properties and modes of each.
       #
       # @param request_options [Hash]
       # @param _params [Hash]

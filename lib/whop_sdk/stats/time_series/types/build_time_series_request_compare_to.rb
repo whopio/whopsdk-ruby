@@ -2,13 +2,13 @@
 
 module Whop_sdk
   module Stats
-    module Reports
+    module TimeSeries
       module Types
-        module ListReportsResponseDataItemColumnsItemSet
+        module BuildTimeSeriesRequestCompareTo
           extend Whop_sdk::Internal::Types::Enum
 
-          FIXED = "fixed"
-          OPEN = "open"
+          PREVIOUS_PERIOD = "previous_period"
+          PREVIOUS_YEAR = "previous_year"
         end
       end
     end

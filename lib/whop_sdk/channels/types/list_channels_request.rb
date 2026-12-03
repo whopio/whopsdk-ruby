@@ -20,6 +20,8 @@ module Whop_sdk
 
         field :account_id, -> { String }, optional: true, nullable: false
 
+        field :external_id, -> { String }, optional: true, nullable: false
+
         field :query, -> { String }, optional: true, nullable: false
 
         field :status, -> { Whop_sdk::Channels::Types::ListChannelsRequestStatus }, optional: true, nullable: false

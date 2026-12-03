@@ -6,9 +6,13 @@ module Whop_sdk
       class CreatePaymentQuotesRequest < Internal::Types::Model
         field :address, -> { Whop_sdk::PaymentQuotes::Types::CreatePaymentQuotesRequestAddress }, optional: true, nullable: false
 
+        field :discount, -> { Whop_sdk::Types::PaymentRegisterDiscount }, optional: true, nullable: false
+
         field :ip_address, -> { String }, optional: true, nullable: false
 
         field :line_items, -> { Internal::Types::Array[Whop_sdk::PaymentQuotes::Types::CreatePaymentQuotesRequestLineItemsItem] }, optional: true, nullable: false
+
+        field :payment_method, -> { Whop_sdk::PaymentQuotes::Types::CreatePaymentQuotesRequestPaymentMethod }, optional: true, nullable: false
 
         field :presentment_country, -> { String }, optional: true, nullable: false
 

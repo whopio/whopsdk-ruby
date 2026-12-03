@@ -9,6 +9,7 @@ module Whop_sdk
       ADDRESS = "address"
       PRESENTMENT_COUNTRY = "presentment_country"
       IP_ADDRESS = "ip_address"
+      SELLER_ADDRESS = "seller_address"
     end
   end
 end

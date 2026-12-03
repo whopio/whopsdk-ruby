@@ -1752,6 +1752,8 @@ lib/whop_sdk/payment_quotes/client.rb
 lib/whop_sdk/payment_quotes/types/create_payment_quotes_request.rb
 lib/whop_sdk/payment_quotes/types/create_payment_quotes_request_address.rb
 lib/whop_sdk/payment_quotes/types/create_payment_quotes_request_line_items_item.rb
+lib/whop_sdk/payment_quotes/types/create_payment_quotes_request_payment_method.rb
+lib/whop_sdk/payment_quotes/types/create_payment_quotes_request_payment_method_type.rb
 lib/whop_sdk/payment_quotes/types/create_payment_quotes_request_shipping_address.rb
 lib/whop_sdk/payment_quotes/types/create_payment_quotes_request_tax_ids_item.rb
 lib/whop_sdk/payment_quotes/types/create_payment_quotes_request_tax_ids_item_type.rb

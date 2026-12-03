@@ -4103,6 +4103,7 @@ lib/whop_sdk/types/team_member_authorized_role.rb
 lib/whop_sdk/types/team_member_manager.rb
 lib/whop_sdk/types/team_member_role.rb
 lib/whop_sdk/types/team_member_status.rb
+lib/whop_sdk/types/team_reports.rb
 lib/whop_sdk/types/too_many_requests_error_body.rb
 lib/whop_sdk/types/too_many_requests_error_body_error.rb
 lib/whop_sdk/types/trade.rb

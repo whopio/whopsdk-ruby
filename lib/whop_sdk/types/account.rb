@@ -37,8 +37,6 @@ module Whop_sdk
 
       field :description, -> { String }, optional: false, nullable: true
 
-      field :direct_reports_count, -> { Integer }, optional: true, nullable: false
-
       field :dispute_fighter_enabled, -> { Internal::Types::Boolean }, optional: false, nullable: false
 
       field :dispute_rate, -> { Integer }, optional: false, nullable: true
@@ -100,6 +98,8 @@ module Whop_sdk
       field :product_tax_code, -> { Internal::Types::Hash[String, Object] }, optional: false, nullable: true
 
       field :recommended_actions, -> { Internal::Types::Array[Whop_sdk::Types::AccountRecommendedAction] }, optional: false, nullable: true
+
+      field :reports, -> { Whop_sdk::Types::TeamReports }, optional: true, nullable: false
 
       field :require2fa, -> { Internal::Types::Boolean }, optional: false, nullable: false, api_name: "require_2fa"
 

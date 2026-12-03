@@ -9,8 +9,6 @@ module Whop_sdk
 
       field :created_at, -> { String }, optional: false, nullable: false
 
-      field :direct_reports_count, -> { Integer }, optional: false, nullable: true
-
       field :email, -> { String }, optional: false, nullable: true
 
       field :id, -> { String }, optional: false, nullable: false
@@ -20,6 +18,8 @@ module Whop_sdk
       field :is_partner, -> { Internal::Types::Boolean }, optional: false, nullable: false
 
       field :legal_name, -> { String }, optional: false, nullable: true
+
+      field :reports, -> { Whop_sdk::Types::TeamReports }, optional: false, nullable: true
 
       field :reports_to_chain, -> { Internal::Types::Array[Whop_sdk::Types::TeamMemberManager] }, optional: false, nullable: true
 

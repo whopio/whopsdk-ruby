@@ -43,6 +43,10 @@ module Whop_sdk
 
       field :is_whop_app, -> { Internal::Types::Boolean }, optional: false, nullable: false
 
+      field :localized_description, -> { String }, optional: false, nullable: true
+
+      field :localized_name, -> { String }, optional: false, nullable: false
+
       field :migrated_from_website, -> { Whop_sdk::Types::AppMigratedFromWebsite }, optional: false, nullable: true
 
       field :name, -> { String }, optional: false, nullable: false

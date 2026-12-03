@@ -60,6 +60,48 @@ module Whop_sdk
         end
       end
 
+      # Requests in-person payments with Tap to Pay for the account, and returns the onboarding state. Whop checks the
+      # payment account that the account collects on before it records the request. When the account is eligible, the
+      # request enables Tap to Pay, so the returned state moves past `needs_onboarding`. A repeated request returns the
+      # current state. Requires the `payout:account:update` scope, because the request changes how the account takes
+      # money. A retry with the same `Idempotency-Key` returns the first response, including a refusal. After you fix
+      # the cause of a refusal, send the request again with a new key.
+      #
+      # @param request_options [Hash]
+      # @param params [Whop_sdk::PaymentMethodTypes::Types::RequestCardPresentOnboardingPaymentMethodTypesRequest]
+      # @option request_options [String] :base_url
+      # @option request_options [Hash{String => Object}] :additional_headers
+      # @option request_options [Hash{String => Object}] :additional_query_parameters
+      # @option request_options [Hash{String => Object}] :additional_body_parameters
+      # @option request_options [Integer] :timeout_in_seconds
+      #
+      # @example
+      #   client.payment_method_types.request_card_present_onboarding(platform: "ios")
+      #
+      # @return [Whop_sdk::Types::CardPresentOnboarding]
+      def request_card_present_onboarding(request_options: {}, **params)
+        params = Whop_sdk::Internal::Types::Utils.normalize_keys(params)
+        request = Whop_sdk::Internal::JSON::Request.new(
+          base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
+          method: "POST",
+          path: "payment_method_types/card_present/onboarding",
+          body: Whop_sdk::PaymentMethodTypes::Types::RequestCardPresentOnboardingPaymentMethodTypesRequest.new(params).to_h,
+          request_options: request_options
+        )
+        begin
+          response = @client.send(request)
+        rescue Net::HTTPRequestTimeout
+          raise Whop_sdk::Errors::TimeoutError
+        end
+        code = response.code.to_i
+        if code.between?(200, 299)
+          (response.body.to_s.empty? ? nil : Whop_sdk::Types::CardPresentOnboarding.load(response.body))
+        else
+          error_class = Whop_sdk::Errors::ResponseError.subclass_for_code(code)
+          raise error_class.new(response.body, code: code)
+        end
+      end
+
       # Creates the short-lived credentials a device needs to collect in-person payments for the account. The
       # credentials let a device collect payments for the account, so the caller must hold `payment:charge` on it.
       # Create a new session for each reader connection.

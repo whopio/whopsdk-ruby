@@ -4,6 +4,8 @@ module Whop_sdk
   module FinancialReports
     module Types
       class RetrieveFinancialReportsResponse < Internal::Types::Model
+        field :balances, -> { Internal::Types::Array[Whop_sdk::FinancialReports::Types::RetrieveFinancialReportsResponseBalancesItem] }, optional: true, nullable: false
+
         field :beginning_balance, -> { Integer }, optional: true, nullable: false
 
         field :currencies, -> { Internal::Types::Array[String] }, optional: true, nullable: false

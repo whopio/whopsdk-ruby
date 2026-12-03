@@ -17,6 +17,8 @@ module Whop_sdk
 
         field :audience, -> { Whop_sdk::Events::Types::ListEventsResponseDataItemRelatedAudience }, optional: true, nullable: false
 
+        field :line_items, -> { Internal::Types::Array[Whop_sdk::Types::ReceiptLineItem] }, optional: true, nullable: false
+
         field :payment, -> { Whop_sdk::Events::Types::ListEventsResponseDataItemRelatedPayment }, optional: true, nullable: false
 
         field :product, -> { Whop_sdk::Events::Types::ListEventsResponseDataItemRelatedProduct }, optional: true, nullable: false

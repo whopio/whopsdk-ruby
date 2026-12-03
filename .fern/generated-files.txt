@@ -1152,6 +1152,7 @@ lib/whop_sdk/events/types/post_events_created_payload_api_version.rb
 lib/whop_sdk/events/types/post_events_created_payload_data.rb
 lib/whop_sdk/events/types/post_events_created_payload_data_events_item.rb
 lib/whop_sdk/events/types/post_events_created_payload_data_events_item_context.rb
+lib/whop_sdk/events/types/post_events_created_payload_data_events_item_related.rb
 lib/whop_sdk/events/types/post_events_created_payload_data_events_item_user.rb
 lib/whop_sdk/events/types/post_events_created_payload_type.rb
 lib/whop_sdk/events/types/pulse_events_request.rb

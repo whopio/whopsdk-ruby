@@ -18,6 +18,8 @@ module Whop_sdk
 
         field :referrer_url, -> { String }, optional: true, nullable: false
 
+        field :related, -> { Whop_sdk::Events::Types::PostEventsCreatedPayloadDataEventsItemRelated }, optional: true, nullable: false
+
         field :title, -> { String }, optional: true, nullable: false
 
         field :url, -> { String }, optional: true, nullable: false

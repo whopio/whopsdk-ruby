@@ -19,6 +19,7 @@ module Whop_sdk
       RESOLUTION_CENTER_CASE_CREATED = "resolution_center_case.created"
       RESOLUTION_CENTER_CASE_DECIDED = "resolution_center_case.decided"
       COURSE_LESSON_INTERACTION_COMPLETED = "course_lesson_interaction.completed"
+      EVENTS_CREATED = "events.created"
     end
   end
 end

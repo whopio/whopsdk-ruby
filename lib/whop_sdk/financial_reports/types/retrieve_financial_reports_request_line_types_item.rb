@@ -49,6 +49,7 @@ module Whop_sdk
         CURRENCY_CONVERSION_OUTGOING = "currency_conversion_outgoing"
         DISPUTE_ALERT_FEE = "dispute_alert_fee"
         DISPUTE_HOLD_ADJUSTMENT = "dispute_hold_adjustment"
+        DISPUTE_INSURANCE_FEE = "dispute_insurance_fee"
         DISPUTE_REPRESENTMENT_FEE = "dispute_representment_fee"
         ECONOMIC_INTELLIGENCE_PERCENTAGE_FEE = "economic_intelligence_percentage_fee"
         EXTERNAL_CARD_LOAD_DEPOSIT = "external_card_load_deposit"

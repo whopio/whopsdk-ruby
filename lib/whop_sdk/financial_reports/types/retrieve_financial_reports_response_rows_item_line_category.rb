@@ -92,6 +92,7 @@ module Whop_sdk
         DISPUTE_HOLD = "dispute_hold"
         DISPUTE_HOLD_ADJUSTMENT = "dispute_hold_adjustment"
         DISPUTE_HOLD_BLOCKED = "dispute_hold_blocked"
+        DISPUTE_INSURANCE_FEE = "dispute_insurance_fee"
         DISPUTE_MANAGEMENT_FEE = "dispute_management_fee"
         DISPUTE_PAYABLE_CLEARING = "dispute_payable_clearing"
         DISPUTE_PAYABLE_REVERSAL = "dispute_payable_reversal"

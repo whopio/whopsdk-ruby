@@ -330,6 +330,8 @@ module Whop_sdk
         SOFTWARE_RENTAL_TRANSACTION = "software_rental_transaction"
         STRIPE_DOMESTIC_PROCESSING_FEE = "stripe_domestic_processing_fee"
         STRIPE_INTERNATIONAL_PROCESSING_FEE = "stripe_international_processing_fee"
+        SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_INCOMING = "subaccount_negative_balance_settlement_incoming"
+        SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_OUTGOING = "subaccount_negative_balance_settlement_outgoing"
         SWAP_FEE = "swap_fee"
         TAX_FILING_FEE = "tax_filing_fee"
         THREE_DS_FIXED_FEE = "three_ds_fixed_fee"

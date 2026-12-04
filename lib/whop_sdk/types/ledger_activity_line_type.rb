@@ -180,6 +180,8 @@ module Whop_sdk
       LEVELS_REBATE = "levels_rebate"
       MARKETING_EXPENSE = "marketing_expense"
       PLATFORM_BALANCE_TRANSFER_OUTGOING = "platform_balance_transfer_outgoing"
+      SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_OUTGOING = "subaccount_negative_balance_settlement_outgoing"
+      SUBACCOUNT_NEGATIVE_BALANCE_SETTLEMENT_INCOMING = "subaccount_negative_balance_settlement_incoming"
       PLATFORM_BALANCE_TRANSFER_INCOMING = "platform_balance_transfer_incoming"
       INTERNAL_BALANCE_TRANSFER_OUTGOING = "internal_balance_transfer_outgoing"
       INTERNAL_BALANCE_TRANSFER_INCOMING = "internal_balance_transfer_incoming"

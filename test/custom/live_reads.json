@@ -2,6 +2,16 @@
   {
     "resource": [
       "stats",
+      "cohorts"
+    ],
+    "read": "build",
+    "watch": "watch_build",
+    "wait_for": "wait_for_build",
+    "answer": "Whop_sdk::Stats::Cohorts::Types::BuildCohortsResponse"
+  },
+  {
+    "resource": [
+      "stats",
       "reports"
     ],
     "read": "build",

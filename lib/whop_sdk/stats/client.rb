@@ -14,8 +14,8 @@ module Whop_sdk
         @environment = environment
       end
 
-      # Lists the metrics that `GET /stats/time_series` and `GET /stats/reports` read, with the unit, intervals,
-      # aggregations, properties and modes of each.
+      # Lists the metrics that `GET /stats/time_series`, `GET /stats/reports` and `GET /stats/cohorts` read, with the
+      # unit, intervals, aggregations, properties, modes and cohort anchors of each.
       #
       # @param request_options [Hash]
       # @param _params [Hash]
@@ -264,6 +264,11 @@ module Whop_sdk
           error_class = Whop_sdk::Errors::ResponseError.subclass_for_code(code)
           raise error_class.new(response.body, code: code)
         end
+      end
+
+      # @return [Whop_sdk::Cohorts::Client]
+      def cohorts
+        @cohorts ||= Whop_sdk::Stats::Cohorts::Client.new(client: @client, base_url: @base_url, environment: @environment)
       end
 
       # @return [Whop_sdk::Reports::Client]

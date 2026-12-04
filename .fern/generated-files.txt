@@ -1478,6 +1478,7 @@ lib/whop_sdk/members/types/list_members_request_membership_status.rb
 lib/whop_sdk/members/types/list_members_request_most_recent_actions_item.rb
 lib/whop_sdk/members/types/list_members_request_order.rb
 lib/whop_sdk/members/types/list_members_request_status.rb
+lib/whop_sdk/members/types/list_members_request_support_status.rb
 lib/whop_sdk/members/types/list_members_response.rb
 lib/whop_sdk/members/types/list_members_response_page_info.rb
 lib/whop_sdk/members/types/post_member_created_payload.rb
@@ -2445,6 +2446,11 @@ lib/whop_sdk/social_accounts/types/list_social_accounts_response.rb
 lib/whop_sdk/social_accounts/types/list_social_accounts_response_page_info.rb
 lib/whop_sdk/social_accounts/types/refresh_social_accounts_request.rb
 lib/whop_sdk/stats/client.rb
+lib/whop_sdk/stats/cohorts/client.rb
+lib/whop_sdk/stats/cohorts/types/build_cohorts_request.rb
+lib/whop_sdk/stats/cohorts/types/build_cohorts_request_interval.rb
+lib/whop_sdk/stats/cohorts/types/build_cohorts_request_mode.rb
+lib/whop_sdk/stats/cohorts/types/build_cohorts_response.rb
 lib/whop_sdk/stats/reports/client.rb
 lib/whop_sdk/stats/reports/types/build_reports_request.rb
 lib/whop_sdk/stats/reports/types/build_reports_request_aggregation.rb
@@ -2512,6 +2518,8 @@ lib/whop_sdk/stats/time_series/types/retrieve_time_series_response_data_totals_i
 lib/whop_sdk/stats/types/list_stats_response.rb
 lib/whop_sdk/stats/types/list_stats_response_data_item.rb
 lib/whop_sdk/stats/types/list_stats_response_data_item_aggregations_item.rb
+lib/whop_sdk/stats/types/list_stats_response_data_item_cohort_anchors_item.rb
+lib/whop_sdk/stats/types/list_stats_response_data_item_cohort_anchors_item_mode.rb
 lib/whop_sdk/stats/types/list_stats_response_data_item_properties_item.rb
 lib/whop_sdk/stats/types/list_stats_response_data_item_unit.rb
 lib/whop_sdk/stats/types/retrieve_stats_request.rb
@@ -4081,6 +4089,9 @@ lib/whop_sdk/types/social_account_parent.rb
 lib/whop_sdk/types/social_account_parent_platform.rb
 lib/whop_sdk/types/social_account_platform.rb
 lib/whop_sdk/types/specific_fee_origins.rb
+lib/whop_sdk/types/stats_cohorts.rb
+lib/whop_sdk/types/stats_cohorts_cohorts_item.rb
+lib/whop_sdk/types/stats_cohorts_cohorts_item_points_item.rb
 lib/whop_sdk/types/stats_column.rb
 lib/whop_sdk/types/stats_column_aggregation.rb
 lib/whop_sdk/types/stats_column_type.rb

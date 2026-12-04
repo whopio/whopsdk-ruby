@@ -2,6 +2,77 @@
 
 require_relative "live"
 
+Whop_sdk::Stats::Cohorts::Client.class_eval do
+  # The answer of {#build} now and each time it changes, until the stream closes for good
+  # (see {Whop_sdk::Live}). Takes exactly what {#build} takes, then its own options.
+  #
+  # @param request_options [Hash]
+  # @param max_backoff [Float] The most seconds to wait between reconnects.
+  # @param on_disconnect [Proc, nil] Called with each drop, before its reconnect.
+  # @param params [Hash]
+  # @option request_options [String] :base_url
+  # @option request_options [Hash{String => Object}] :additional_headers
+  # @option request_options [Hash{String => Object}] :additional_query_parameters
+  # @option request_options [Hash{String => Object}] :additional_body_parameters
+  # @option request_options [Integer] :timeout_in_seconds
+  # @option params [String] :metrics
+  # @option params [Whop_sdk::Stats::Cohorts::Types::BuildCohortsRequestMode, nil] :mode
+  # @option params [String, nil] :account_id
+  # @option params [String, nil] :user_id
+  # @option params [String, nil] :period
+  # @option params [String, nil] :from
+  # @option params [String, nil] :to
+  # @option params [String] :anchor
+  # @option params [Whop_sdk::Stats::Cohorts::Types::BuildCohortsRequestInterval] :interval
+  # @option params [String, nil] :ages
+  #
+  # @yieldparam answer [Whop_sdk::Stats::Cohorts::Types::BuildCohortsResponse]
+  # @return [Whop_sdk::Live::Stream, nil] The answers, without a block; with one, nil once the stream ends.
+  def watch_build(request_options: {}, max_backoff: Whop_sdk::Live::DEFAULT_MAX_BACKOFF, on_disconnect: nil, **params, &)
+    Whop_sdk::Live.watch(
+      self, :build, Whop_sdk::Stats::Cohorts::Types::BuildCohortsResponse, params,
+      request_options:, max_backoff:, on_disconnect:, &
+    )
+  end
+
+  # The first answer of {#build} that `until` accepts, the current one included. Takes
+  # exactly what {#build} takes, then its own options.
+  #
+  # @param until [Proc] Accepts the answer to return.
+  # @param request_options [Hash]
+  # @param fail_when [Proc, nil] Raises {Whop_sdk::Live::WaitForFailedError} on the first answer it accepts.
+  # @param timeout [Float, nil] Raises {Whop_sdk::Live::WaitForTimeoutError} after this many seconds; nil waits indefinitely.
+  # @param max_backoff [Float] The most seconds to wait between reconnects.
+  # @param on_disconnect [Proc, nil] Called with each drop, before its reconnect, on the thread reading the stream.
+  # @param params [Hash]
+  # @option request_options [String] :base_url
+  # @option request_options [Hash{String => Object}] :additional_headers
+  # @option request_options [Hash{String => Object}] :additional_query_parameters
+  # @option request_options [Hash{String => Object}] :additional_body_parameters
+  # @option request_options [Integer] :timeout_in_seconds
+  # @option params [String] :metrics
+  # @option params [Whop_sdk::Stats::Cohorts::Types::BuildCohortsRequestMode, nil] :mode
+  # @option params [String, nil] :account_id
+  # @option params [String, nil] :user_id
+  # @option params [String, nil] :period
+  # @option params [String, nil] :from
+  # @option params [String, nil] :to
+  # @option params [String] :anchor
+  # @option params [Whop_sdk::Stats::Cohorts::Types::BuildCohortsRequestInterval] :interval
+  # @option params [String, nil] :ages
+  #
+  # @return [Whop_sdk::Stats::Cohorts::Types::BuildCohortsResponse]
+  def wait_for_build(
+    until:, request_options: {}, fail_when: nil, timeout: Whop_sdk::Live::DEFAULT_WAIT_FOR_TIMEOUT,
+    max_backoff: Whop_sdk::Live::DEFAULT_MAX_BACKOFF, on_disconnect: nil, **params
+  )
+    Whop_sdk::Live.wait_for(
+      self, :build, Whop_sdk::Stats::Cohorts::Types::BuildCohortsResponse, params,
+      request_options:, until: binding.local_variable_get(:until), fail_when:, timeout:, max_backoff:, on_disconnect:
+    )
+  end
+end
+
 Whop_sdk::Stats::Reports::Client.class_eval do
   # The answer of {#build} now and each time it changes, until the stream closes for good
   # (see {Whop_sdk::Live}). Takes exactly what {#build} takes, then its own options.

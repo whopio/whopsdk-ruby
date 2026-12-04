@@ -28,6 +28,8 @@ module Whop_sdk
 
         field :metadata, -> { String }, optional: true, nullable: false
 
+        field :support_status, -> { Whop_sdk::Members::Types::ListMembersRequestSupportStatus }, optional: true, nullable: false
+
         field :query, -> { String }, optional: true, nullable: false
 
         field :created_after, -> { String }, optional: true, nullable: false

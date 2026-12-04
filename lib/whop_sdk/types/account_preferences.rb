@@ -31,6 +31,12 @@ module Whop_sdk
 
       field :customer_tracking, -> { Whop_sdk::Types::CustomerTrackingPreferences }, optional: false, nullable: true
 
+      field :dispute_alert_auto_refund_locked, -> { Internal::Types::Boolean }, optional: false, nullable: false
+
+      field :dispute_alert_auto_refund_minimum_usd, -> { Integer }, optional: false, nullable: false
+
+      field :dispute_alert_auto_refund_threshold_usd, -> { Integer }, optional: false, nullable: false
+
       field :dispute_fighter_enabled, -> { Internal::Types::Boolean }, optional: false, nullable: false
 
       field :economic_intelligence, -> { Internal::Types::Boolean }, optional: false, nullable: false

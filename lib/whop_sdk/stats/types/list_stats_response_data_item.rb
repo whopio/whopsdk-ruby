@@ -14,9 +14,9 @@ module Whop_sdk
 
         field :intervals, -> { Internal::Types::Array[String] }, optional: false, nullable: false
 
-        field :key, -> { String }, optional: false, nullable: false
+        field :is_live, -> { Internal::Types::Boolean }, optional: false, nullable: false
 
-        field :live, -> { Internal::Types::Boolean }, optional: false, nullable: false
+        field :key, -> { String }, optional: false, nullable: false
 
         field :mode_params, -> { Internal::Types::Array[Whop_sdk::Stats::Types::ListStatsResponseDataItemModeParamsItem] }, optional: false, nullable: false
 

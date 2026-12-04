@@ -16,6 +16,10 @@ module Whop_sdk
 
         field :key, -> { String }, optional: false, nullable: false
 
+        field :live, -> { Internal::Types::Boolean }, optional: false, nullable: false
+
+        field :mode_params, -> { Internal::Types::Array[Whop_sdk::Stats::Types::ListStatsResponseDataItemModeParamsItem] }, optional: false, nullable: false
+
         field :modes, -> { Internal::Types::Array[String] }, optional: false, nullable: false
 
         field :properties, -> { Internal::Types::Array[Whop_sdk::Stats::Types::ListStatsResponseDataItemPropertiesItem] }, optional: false, nullable: false

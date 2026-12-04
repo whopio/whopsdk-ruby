@@ -2536,6 +2536,9 @@ lib/whop_sdk/stats/types/list_stats_response_data_item.rb
 lib/whop_sdk/stats/types/list_stats_response_data_item_aggregations_item.rb
 lib/whop_sdk/stats/types/list_stats_response_data_item_cohort_anchors_item.rb
 lib/whop_sdk/stats/types/list_stats_response_data_item_cohort_anchors_item_mode.rb
+lib/whop_sdk/stats/types/list_stats_response_data_item_mode_params_item.rb
+lib/whop_sdk/stats/types/list_stats_response_data_item_mode_params_item_mode.rb
+lib/whop_sdk/stats/types/list_stats_response_data_item_mode_params_item_params_item.rb
 lib/whop_sdk/stats/types/list_stats_response_data_item_properties_item.rb
 lib/whop_sdk/stats/types/list_stats_response_data_item_unit.rb
 lib/whop_sdk/stats/types/retrieve_stats_request.rb

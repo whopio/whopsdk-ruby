@@ -1198,6 +1198,11 @@ lib/whop_sdk/experiments/types/create_experiments_request_bucket_by.rb
 lib/whop_sdk/experiments/types/create_experiments_request_control.rb
 lib/whop_sdk/experiments/types/create_experiments_request_decision_mode.rb
 lib/whop_sdk/experiments/types/create_experiments_request_kind.rb
+lib/whop_sdk/experiments/types/create_experiments_request_targeting_rules_item.rb
+lib/whop_sdk/experiments/types/create_experiments_request_targeting_rules_item_conditions_item.rb
+lib/whop_sdk/experiments/types/create_experiments_request_targeting_rules_item_conditions_item_operator.rb
+lib/whop_sdk/experiments/types/create_experiments_request_targeting_rules_item_conditions_item_type.rb
+lib/whop_sdk/experiments/types/create_experiments_request_targeting_rules_item_type.rb
 lib/whop_sdk/experiments/types/create_experiments_request_variants_item.rb
 lib/whop_sdk/experiments/types/end_experiments_request.rb
 lib/whop_sdk/experiments/types/exposures_experiments_request.rb
@@ -1216,6 +1221,11 @@ lib/whop_sdk/experiments/types/retrieve_experiments_request.rb
 lib/whop_sdk/experiments/types/update_experiments_request.rb
 lib/whop_sdk/experiments/types/update_experiments_request_control.rb
 lib/whop_sdk/experiments/types/update_experiments_request_decision_mode.rb
+lib/whop_sdk/experiments/types/update_experiments_request_targeting_rules_item.rb
+lib/whop_sdk/experiments/types/update_experiments_request_targeting_rules_item_conditions_item.rb
+lib/whop_sdk/experiments/types/update_experiments_request_targeting_rules_item_conditions_item_operator.rb
+lib/whop_sdk/experiments/types/update_experiments_request_targeting_rules_item_conditions_item_type.rb
+lib/whop_sdk/experiments/types/update_experiments_request_targeting_rules_item_type.rb
 lib/whop_sdk/experiments/types/update_experiments_request_variants_item.rb
 lib/whop_sdk/exports/client.rb
 lib/whop_sdk/exports/types/create_exports_request.rb
@@ -3287,6 +3297,11 @@ lib/whop_sdk/types/experiment_resource_reference_object.rb
 lib/whop_sdk/types/experiment_stat.rb
 lib/whop_sdk/types/experiment_stat_direction.rb
 lib/whop_sdk/types/experiment_status.rb
+lib/whop_sdk/types/experiment_targeting_rules_item.rb
+lib/whop_sdk/types/experiment_targeting_rules_item_conditions_item.rb
+lib/whop_sdk/types/experiment_targeting_rules_item_conditions_item_operator.rb
+lib/whop_sdk/types/experiment_targeting_rules_item_conditions_item_type.rb
+lib/whop_sdk/types/experiment_targeting_rules_item_type.rb
 lib/whop_sdk/types/experiment_variants_item.rb
 lib/whop_sdk/types/export.rb
 lib/whop_sdk/types/export_resource.rb

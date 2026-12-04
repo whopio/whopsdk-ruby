@@ -156,6 +156,87 @@ Whop_sdk::Stats::Reports::Client.class_eval do
       request_options:, until: binding.local_variable_get(:until), fail_when:, timeout:, max_backoff:, on_disconnect:
     )
   end
+
+  # The answer of {#platform_trends} now and each time it changes, until the stream closes for good
+  # (see {Whop_sdk::Live}). Takes exactly what {#platform_trends} takes, then its own options.
+  #
+  # @param request_options [Hash]
+  # @param max_backoff [Float] The most seconds to wait between reconnects.
+  # @param on_disconnect [Proc, nil] Called with each drop, before its reconnect.
+  # @param params [Hash]
+  # @option request_options [String] :base_url
+  # @option request_options [Hash{String => Object}] :additional_headers
+  # @option request_options [Hash{String => Object}] :additional_query_parameters
+  # @option request_options [Hash{String => Object}] :additional_body_parameters
+  # @option request_options [Integer] :timeout_in_seconds
+  # @option params [Whop_sdk::Stats::Reports::Types::PlatformTrendsReportsRequestBreakdownBy, nil] :breakdown_by
+  # @option params [String, nil] :columns
+  # @option params [String, nil] :windows
+  # @option params [String, nil] :time_zone
+  # @option params [Whop_sdk::Stats::Reports::Types::PlatformTrendsReportsRequestOrder, nil] :order
+  # @option params [Whop_sdk::Stats::Reports::Types::PlatformTrendsReportsRequestDirection, nil] :direction
+  # @option params [String, nil] :convert_to
+  # @option params [String, nil] :business_type
+  # @option params [String, nil] :industry_type
+  # @option params [String, nil] :product_category
+  # @option params [String, nil] :account_country
+  # @option params [String, nil] :customer_country
+  # @option params [String, nil] :blueprint
+  # @option params [Integer, nil] :first
+  # @option params [String, nil] :after
+  # @option params [Whop_sdk::Stats::Reports::Types::PlatformTrendsReportsRequestMode, nil] :mode
+  #
+  # @yieldparam answer [Whop_sdk::Stats::Reports::Types::PlatformTrendsReportsResponse]
+  # @return [Whop_sdk::Live::Stream, nil] The answers, without a block; with one, nil once the stream ends.
+  def watch_platform_trends(request_options: {}, max_backoff: Whop_sdk::Live::DEFAULT_MAX_BACKOFF, on_disconnect: nil, **params, &)
+    Whop_sdk::Live.watch(
+      self, :platform_trends, Whop_sdk::Stats::Reports::Types::PlatformTrendsReportsResponse, params,
+      request_options:, max_backoff:, on_disconnect:, &
+    )
+  end
+
+  # The first answer of {#platform_trends} that `until` accepts, the current one included. Takes
+  # exactly what {#platform_trends} takes, then its own options.
+  #
+  # @param until [Proc] Accepts the answer to return.
+  # @param request_options [Hash]
+  # @param fail_when [Proc, nil] Raises {Whop_sdk::Live::WaitForFailedError} on the first answer it accepts.
+  # @param timeout [Float, nil] Raises {Whop_sdk::Live::WaitForTimeoutError} after this many seconds; nil waits indefinitely.
+  # @param max_backoff [Float] The most seconds to wait between reconnects.
+  # @param on_disconnect [Proc, nil] Called with each drop, before its reconnect, on the thread reading the stream.
+  # @param params [Hash]
+  # @option request_options [String] :base_url
+  # @option request_options [Hash{String => Object}] :additional_headers
+  # @option request_options [Hash{String => Object}] :additional_query_parameters
+  # @option request_options [Hash{String => Object}] :additional_body_parameters
+  # @option request_options [Integer] :timeout_in_seconds
+  # @option params [Whop_sdk::Stats::Reports::Types::PlatformTrendsReportsRequestBreakdownBy, nil] :breakdown_by
+  # @option params [String, nil] :columns
+  # @option params [String, nil] :windows
+  # @option params [String, nil] :time_zone
+  # @option params [Whop_sdk::Stats::Reports::Types::PlatformTrendsReportsRequestOrder, nil] :order
+  # @option params [Whop_sdk::Stats::Reports::Types::PlatformTrendsReportsRequestDirection, nil] :direction
+  # @option params [String, nil] :convert_to
+  # @option params [String, nil] :business_type
+  # @option params [String, nil] :industry_type
+  # @option params [String, nil] :product_category
+  # @option params [String, nil] :account_country
+  # @option params [String, nil] :customer_country
+  # @option params [String, nil] :blueprint
+  # @option params [Integer, nil] :first
+  # @option params [String, nil] :after
+  # @option params [Whop_sdk::Stats::Reports::Types::PlatformTrendsReportsRequestMode, nil] :mode
+  #
+  # @return [Whop_sdk::Stats::Reports::Types::PlatformTrendsReportsResponse]
+  def wait_for_platform_trends(
+    until:, request_options: {}, fail_when: nil, timeout: Whop_sdk::Live::DEFAULT_WAIT_FOR_TIMEOUT,
+    max_backoff: Whop_sdk::Live::DEFAULT_MAX_BACKOFF, on_disconnect: nil, **params
+  )
+    Whop_sdk::Live.wait_for(
+      self, :platform_trends, Whop_sdk::Stats::Reports::Types::PlatformTrendsReportsResponse, params,
+      request_options:, until: binding.local_variable_get(:until), fail_when:, timeout:, max_backoff:, on_disconnect:
+    )
+  end
 end
 
 Whop_sdk::Stats::TimeSeries::Client.class_eval do

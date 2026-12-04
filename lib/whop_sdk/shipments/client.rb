@@ -89,7 +89,7 @@ module Whop_sdk
         end
       end
 
-      # Attaches a carrier tracking number to a payment and begins tracking it.
+      # Attaches a carrier tracking number to a payment and begins tracking it, up to 50 orders per tracking number.
       #
       # @param request_options [Hash]
       # @param params [Whop_sdk::Shipments::Types::CreateShipmentsRequest]
@@ -213,7 +213,7 @@ module Whop_sdk
         end
       end
 
-      # Updates a shipment's tracking number and re-tracks it with the carrier.
+      # Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number.
       #
       # @param request_options [Hash]
       # @param params [Whop_sdk::Shipments::Types::UpdateShipmentsRequest]

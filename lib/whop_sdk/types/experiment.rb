@@ -43,6 +43,8 @@ module Whop_sdk
 
       field :target_stats, -> { Internal::Types::Array[Whop_sdk::Types::ExperimentStat] }, optional: true, nullable: false
 
+      field :targeting_rules, -> { Internal::Types::Array[Whop_sdk::Types::ExperimentTargetingRulesItem] }, optional: false, nullable: false
+
       field :updated_at, -> { String }, optional: false, nullable: true
 
       field :variants, -> { Internal::Types::Array[Whop_sdk::Types::ExperimentVariantsItem] }, optional: false, nullable: false

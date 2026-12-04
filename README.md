@@ -237,6 +237,9 @@ series = client.stats.time_series.wait_for(
 
 A dropped connection reconnects on its own; `on_disconnect:` is called with each drop.
 
+`watch` asks the API to send only what changed and applies it, so each answer is still the whole
+answer, a value of its own.
+
 ## Reference
 
 Every method is listed in [reference.md](https://github.com/whopio/whopsdk-ruby/blob/HEAD/reference.md),

@@ -25,6 +25,10 @@ class LiveServer
     "id: #{timestamp}\nevent: stream.snapshot\ndata: #{JSON.generate(answer(timestamp))}\n\n"
   end
 
+  def self.patch(id, operations)
+    "id: #{id}\nevent: stream.patch\ndata: #{JSON.generate(operations)}\n\n"
+  end
+
   def self.closed(reason, status = nil)
     "event: stream.closed\ndata: #{JSON.generate({ reason:, status: })}\n\n"
   end
@@ -35,6 +39,13 @@ class LiveServer
 
   def self.events(*frames, after: :end, keep_alive: nil)
     Answer.new(status: 200, headers: { "Content-Type" => "text/event-stream" }, frames:, after:, keep_alive:)
+  end
+
+  # `events`, answered as a server that honors the patch preference answers.
+  def self.negotiated(*frames, **)
+    answer = events(*frames, **)
+    answer.headers = answer.headers.merge("Preference-Applied" => Whop_sdk::Live::PATCH_PREFERENCE, "Vary" => "Prefer")
+    answer
   end
 
   def self.json(status, body = { error: { message: "HTTP #{status}" } })

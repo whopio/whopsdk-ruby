@@ -16,12 +16,18 @@ module Whop_sdk
     end
 
     def snapshot(timestamp) = LiveServer.snapshot(timestamp)
+    def patch(id, operations) = LiveServer.patch(id, operations)
     def closed(reason, status = nil) = LiveServer.closed(reason, status)
     def events(*frames, **) = LiveServer.events(*frames, **)
+    def negotiated(*frames, **) = LiveServer.negotiated(*frames, **)
     def status(code) = LiveServer.json(code)
 
     def timestamps(answers)
       answers.map { |answer| answer.data.points.first.timestamp }
+    end
+
+    def points(answers)
+      answers.map { |answer| answer.data.points.map { |point| [point.timestamp, point.value] } }
     end
 
     def watch(server, **, &)
@@ -64,6 +70,7 @@ module Whop_sdk
         assert_equal "/api/v1/stats/time_series/gmv", request.path
         assert_equal [%w[account_id biz_1], ["from", FROM], ["to", TO]], request.query.sort
         assert_equal "text/event-stream", request.headers["accept"]
+        assert_equal 'stream-patch="application/json-patch+json"', request.headers["prefer"]
         assert_equal "Bearer sk_test", request.headers["authorization"]
         assert_equal LiveServer::API_VERSION, request.headers["api-version-date"]
       end
@@ -437,6 +444,123 @@ module Whop_sdk
           server.client.stats.time_series.wait_for(metric: "gmv", from: FROM, to: TO, until: ->(_answer) { true }, timeout: 0.2)
         end
         assert_operator elapsed_since(started), :<, 1
+      end
+    end
+
+    def test_asks_every_connection_for_patches_and_keeps_any_preference_the_read_sends
+      LiveServer.new(events(snapshot(1), closed("reconnect")), events(snapshot(2), closed("not_live"))) do |server|
+        options = { additional_headers: { "Prefer" => "respond-async" } }
+
+        assert_equal [1, 2], timestamps(watch(server, request_options: options, max_backoff: 0).to_a)
+        assert_equal(
+          ["respond-async, #{Whop_sdk::Live::PATCH_PREFERENCE}"] * 2,
+          server.requests.map { |request| request.headers["prefer"] }
+        )
+      end
+    end
+
+    def test_yields_each_patchs_whole_answer_as_a_snapshot_would_and_leaves_the_answers_before_it_as_they_were
+      frames = [
+        snapshot(1),
+        patch(2, [{ op: "replace", path: "/data/points/0/value", value: 2.5 }]),
+        LiveServer::KEEP_ALIVE,
+        patch(3, [{ op: "add", path: "/data/points/-", value: { timestamp: 3, value: 4 } }]),
+        closed("not_live", 200)
+      ]
+      LiveServer.new(negotiated(*frames)) do |server|
+        answers = watch(server).to_a
+
+        assert(answers.all?(Answer))
+        assert_equal [[[1, 1.5]], [[1, 2.5]], [[1, 2.5], [3, 4]]], points(answers)
+        assert_equal 1, server.requests.size
+      end
+    end
+
+    def test_applies_every_operation_add_remove_replace_move_copy_and_test
+      operations = [
+        { op: "test", path: "/data/points/0/timestamp", value: 1 },
+        { op: "copy", from: "/data/points/0", path: "/data/points/-" },
+        { op: "replace", path: "/data/points/1/timestamp", value: 2 },
+        { op: "add", path: "/data/total", value: 3 },
+        { op: "move", from: "/data/total", path: "/data/sum" },
+        { op: "remove", path: "/data/points/0" }
+      ]
+      LiveServer.new(negotiated(snapshot(1), patch(2, operations), closed("not_live", 200))) do |server|
+        answer = watch(server).to_a.last
+
+        assert_equal({ "data" => { "points" => [{ "timestamp" => 2, "value" => 1.5 }], "sum" => 3 } }, answer.to_h)
+      end
+    end
+
+    def test_takes_a_snapshot_mid_stream_as_the_whole_answer_and_applies_the_patches_after_it_to_it
+      frames = [
+        snapshot(1),
+        patch(2, [{ op: "replace", path: "/data/points/0/value", value: 2 }]),
+        snapshot(3),
+        patch(4, [{ op: "replace", path: "/data/points/0/value", value: 9 }]),
+        closed("not_live", 200)
+      ]
+
+      LiveServer.new(negotiated(*frames)) do |server|
+        assert_equal [[[1, 1.5]], [[1, 2]], [[3, 1.5]], [[3, 9]]], points(watch(server).to_a)
+      end
+    end
+
+    {
+      "skips_an_id" => [LiveServer.snapshot(1), LiveServer.patch(3, [{ op: "replace", path: "/data/points/0/value", value: 2 }])],
+      "repeats_an_id" => [LiveServer.snapshot(1), LiveServer.patch(1, [{ op: "replace", path: "/data/points/0/value", value: 2 }])],
+      "has_no_id" => [LiveServer.snapshot(1), "event: stream.patch\ndata: #{JSON.generate([{ op: "remove", path: "/data" }])}\n\n"],
+      "comes_before_any_snapshot" => [LiveServer.patch(1, [{ op: "replace", path: "/data/points/0/value", value: 2 }])],
+      "is_not_json" => [LiveServer.snapshot(1), "id: 2\nevent: stream.patch\ndata: [{\n\n"]
+    }.each do |name, frames|
+      define_method(:"test_reconnects_for_a_fresh_snapshot_when_a_patch_#{name}") do
+        drops = []
+        LiveServer.new(negotiated(*frames, after: :hold), negotiated(snapshot(5), closed("not_live", 200))) do |server|
+          answers = watch(server, max_backoff: 0, on_disconnect: drops.method(:push)).to_a
+
+          assert_equal [[5, 1.5]], points(answers).last
+          refute_includes points(answers), [[1, 2]]
+          assert_equal [Whop_sdk::Live::StreamOutOfSyncError], drops.map(&:class)
+          assert_equal 2, server.requests.size
+          assert server.wait_for_departures(1)
+        end
+      end
+    end
+
+    {
+      "a_path_that_does_not_exist" => [{ op: "remove", path: "/data/missing" }],
+      "a_test_that_fails" => [{ op: "test", path: "/data/points/0/timestamp", value: 2 }],
+      "data_that_is_not_an_array_of_operations" => { op: "remove", path: "/data" }
+    }.each do |name, operations|
+      define_method(:"test_reconnects_for_a_fresh_snapshot_when_a_patch_does_not_apply_#{name}") do
+        drops = []
+        first = negotiated(snapshot(1), "id: 2\nevent: stream.patch\ndata: #{JSON.generate(operations)}\n\n", after: :hold)
+        LiveServer.new(first, negotiated(snapshot(5), closed("not_live", 200))) do |server|
+          answers = watch(server, max_backoff: 0, on_disconnect: drops.method(:push)).to_a
+
+          assert_equal [[[1, 1.5]], [[5, 1.5]]], points(answers)
+          assert_equal [Whop_sdk::Live::StreamOutOfSyncError], drops.map(&:class)
+          assert_instance_of Whop_sdk::Live::PatchError, drops.first.error
+        end
+      end
+    end
+
+    def test_keeps_working_with_a_server_that_never_honors_the_preference_whatever_its_snapshots_ids
+      drops = []
+      LiveServer.new(events(snapshot(100), snapshot(250), LiveServer::KEEP_ALIVE, snapshot(240), closed("not_live", 200))) do |server|
+        assert_equal [100, 250, 240], timestamps(watch(server, max_backoff: 0, on_disconnect: drops.method(:push)).to_a)
+        assert_empty drops
+        assert_equal 1, server.requests.size
+      end
+    end
+
+    def test_wait_for_matches_a_patched_answer
+      frames = [snapshot(1), patch(2, [{ op: "replace", path: "/data/points/0/value", value: 7 }])]
+      LiveServer.new(negotiated(*frames, after: :hold)) do |server|
+        found = wait_for(server, until: ->(answer) { answer.data.points.first.value == 7 })
+
+        assert_equal [[[1, 7]]], points([found])
+        assert server.wait_for_departures(1)
       end
     end
 

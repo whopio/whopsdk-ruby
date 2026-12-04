@@ -7,6 +7,7 @@ require "openssl"
 require "socket"
 require "stringio"
 require "timeout"
+require_relative "live/patch"
 
 module Whop_sdk
   # Live reads: a read's answer now, then again each time it changes.
@@ -56,6 +57,15 @@ module Whop_sdk
   # - a success that is not an event stream is the read's one answer: it is yielded, then the
   #   iteration ends.
   #
+  # Each connection asks for changes as JSON Patch (`Prefer: stream-patch="application/json-patch+json"`,
+  # added to any `Prefer` the read sends). A server that honors it sends the answer as a
+  # `stream.snapshot`, then each change as a `stream.patch`: an RFC 6902 operations array that applies
+  # to the answer the event before it built, its SSE `id` one past that event's. `watch` applies each
+  # one ({Patch}) and yields the whole patched answer, decoded as a snapshot's is; a snapshot may still
+  # come at any time and replaces the answer. A server that does not honor the preference sends
+  # snapshots alone. A patch whose id does not follow the event before it, whose data is not JSON, or
+  # that cannot be applied is a drop ({StreamOutOfSyncError}): `watch` reconnects for a fresh snapshot.
+  #
   # Reconnects back off: the first waits a random 0 to 1 second (at most `max_backoff`), each after
   # it 1 second doubling up to `max_backoff`, plus up to 25% jitter. The count starts over only after
   # a connection that stayed open at least 30 seconds, not after an answer, since every connection
@@ -63,6 +73,9 @@ module Whop_sdk
   module Live
     SNAPSHOT_EVENT = "stream.snapshot"
     CLOSED_EVENT = "stream.closed"
+    PATCH_EVENT = "stream.patch"
+    # The preference each connection sends: updates as JSON Patch where the server supports them.
+    PATCH_PREFERENCE = 'stream-patch="application/json-patch+json"'
     EVENT_STREAM = "text/event-stream"
     DEFAULT_MAX_BACKOFF = 30.0
     DEFAULT_WAIT_FOR_TIMEOUT = 30.0
@@ -92,6 +105,18 @@ module Whop_sdk
     class StreamEndedError < StandardError
       def initialize
         super("The stream ended without a stream.closed event")
+      end
+    end
+
+    # What `on_disconnect` gets when a `stream.patch` event does not follow the event before it or
+    # cannot be applied to its answer: `watch` reconnects for a fresh snapshot. `error` is the
+    # {PatchError} of a patch that does not apply, or the JSON::ParserError of data that is not JSON.
+    class StreamOutOfSyncError < StandardError
+      attr_reader :error
+
+      def initialize(message, error = nil)
+        @error = error
+        super(message)
       end
     end
 
@@ -188,7 +213,7 @@ module Whop_sdk
       def drop?(error)
         case error
         when OpenSSL::SSL::SSLError then !error.message.include?("certificate verify failed")
-        when StreamEndedError, *DROPS then true
+        when StreamEndedError, StreamOutOfSyncError, *DROPS then true
         when Whop_sdk::Errors::ResponseError then reconnects_after?(error.code)
         else false
         end
@@ -330,6 +355,8 @@ module Whop_sdk
       def connect(session, answers)
         connection, request = capture
         request["Accept"] = EVENT_STREAM
+        prefer = request["Prefer"]
+        request["Prefer"] = prefer.to_s.empty? ? PATCH_PREFERENCE : "#{prefer}, #{PATCH_PREFERENCE}"
         # The generated client sends on a connection Net::HTTP#request starts itself, which asks the
         # server to close it; this one is started first, so it can be closed from another thread.
         request["Connection"] ||= "close"
@@ -442,13 +469,18 @@ module Whop_sdk
       def events(session, response, answers)
         session.stream_opened
         parser = EventParser.new
-        on_event = proc do |name, data|
+        # The answer the connection's events built so far, and the id of the event that built it.
+        built = nil
+        on_event = proc do |name, data, id|
           return :end if session.stopped?
 
           case name
           when CLOSED_EVENT then return closed(data)
-          when SNAPSHOT_EVENT then session.emit(answers, snapshot(data))
+          when SNAPSHOT_EVENT then built = [snapshot(data), id]
+          when PATCH_EVENT then built = [patched(built, data, id), id]
+          else next
           end
+          session.emit(answers, @answer.load(JSON.generate(built.first)))
         end
         response.read_body do |chunk|
           parser.feed(chunk, &on_event)
@@ -461,7 +493,33 @@ module Whop_sdk
       def snapshot(data)
         body = JSON.parse(data)
         body.delete("event") if body.is_a?(Hash)
-        @answer.load(JSON.generate(body))
+        body
+      end
+
+      # The answer a `stream.patch` makes of the one before it, whose event's id its own must follow by one.
+      def patched(built, data, id)
+        operations = begin
+          JSON.parse(data)
+        rescue JSON::ParserError => e
+          raise StreamOutOfSyncError.new("The stream sent a stream.patch whose data is not JSON", e)
+        end
+        raise StreamOutOfSyncError, "The stream sent a stream.patch before any answer" if built.nil?
+
+        answer, previous = built
+        unless follows?(id, previous)
+          raise StreamOutOfSyncError,
+                "The stream sent a stream.patch with id #{id || "(none)"} after the event with id #{previous || "(none)"}"
+        end
+
+        begin
+          Patch.apply(answer, operations)
+        rescue StandardError => e
+          raise StreamOutOfSyncError.new("The stream sent a stream.patch that does not apply to its answer", e)
+        end
+      end
+
+      def follows?(id, previous)
+        [id, previous].all? { |each| each&.match?(/\A[0-9]+\z/) } && Integer(id, 10) == Integer(previous, 10) + 1
       end
 
       def closed(data)
@@ -581,7 +639,7 @@ module Whop_sdk
       end
     end
 
-    # Server-sent events, from the chunks of a response body: yields each event's name and data.
+    # Server-sent events, from the chunks of a response body: yields each event's name, data and id.
     class EventParser
       LINE_END = /\r\n|\n|\r(?=.)/m
 
@@ -589,6 +647,8 @@ module Whop_sdk
         @buffer = String.new(encoding: Encoding::BINARY)
         @name = nil
         @data = []
+        # The last event id: an event without an id field keeps the one before it.
+        @id = nil
       end
 
       def feed(chunk, &)
@@ -620,6 +680,7 @@ module Whop_sdk
         case name
         when "event" then @name = value
         when "data" then @data << value
+        when "id" then @id = value unless value.include?("\0")
         end
       end
 
@@ -628,7 +689,7 @@ module Whop_sdk
         data = @data
         @name = nil
         @data = []
-        yield name, data.join("\n") unless data.empty?
+        yield name, data.join("\n"), @id unless data.empty?
       end
     end
 

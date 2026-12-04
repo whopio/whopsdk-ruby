@@ -2302,6 +2302,7 @@ lib/whop_sdk/reactions/types/retrieve_reactions_request.rb
 lib/whop_sdk/recommended_actions/client.rb
 lib/whop_sdk/recommended_actions/types/dismiss_recommended_actions_request.rb
 lib/whop_sdk/recommended_actions/types/execute_recommended_actions_request.rb
+lib/whop_sdk/recommended_actions/types/generate_recommended_actions_request.rb
 lib/whop_sdk/recommended_actions/types/list_recommended_actions_request.rb
 lib/whop_sdk/recommended_actions/types/list_recommended_actions_request_direction.rb
 lib/whop_sdk/recommended_actions/types/list_recommended_actions_request_order.rb

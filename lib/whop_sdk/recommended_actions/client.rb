@@ -77,6 +77,42 @@ module Whop_sdk
         end
       end
 
+      # Dismisses all of the account's ready actions and generates new ones considering the prompt. Refused while the
+      # account has no ready action.
+      #
+      # @param request_options [Hash]
+      # @param params [Whop_sdk::RecommendedActions::Types::GenerateRecommendedActionsRequest]
+      # @option request_options [String] :base_url
+      # @option request_options [Hash{String => Object}] :additional_headers
+      # @option request_options [Hash{String => Object}] :additional_query_parameters
+      # @option request_options [Hash{String => Object}] :additional_body_parameters
+      # @option request_options [Integer] :timeout_in_seconds
+      #
+      # @example
+      #   client.recommended_actions.generate(account_id: "biz_xxxxxxxxxxxxxx")
+      #
+      # @return [untyped]
+      def generate(request_options: {}, **params)
+        params = Whop_sdk::Internal::Types::Utils.normalize_keys(params)
+        request = Whop_sdk::Internal::JSON::Request.new(
+          base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
+          method: "POST",
+          path: "recommended_actions/generate",
+          body: Whop_sdk::RecommendedActions::Types::GenerateRecommendedActionsRequest.new(params).to_h,
+          request_options: request_options
+        )
+        begin
+          response = @client.send(request)
+        rescue Net::HTTPRequestTimeout
+          raise Whop_sdk::Errors::TimeoutError
+        end
+        code = response.code.to_i
+        return if code.between?(200, 299)
+
+        error_class = Whop_sdk::Errors::ResponseError.subclass_for_code(code)
+        raise error_class.new(response.body, code: code)
+      end
+
       # Retrieves one recommended action.
       #
       # @param request_options [Hash]

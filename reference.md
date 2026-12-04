@@ -38845,6 +38845,76 @@ client.recommended_actions.list
 </dl>
 </details>
 
+<details><summary><code>client.recommended_actions.<a href="/lib/whop_sdk/recommended_actions/client.rb">generate</a>(request) -> </code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Dismisses all of the account's ready actions and generates new ones considering the prompt. Refused while the account has no ready action.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.recommended_actions.generate(account_id: "biz_xxxxxxxxxxxxxx")
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**account_id:** `String` — The account to generate new actions for, prefixed `biz_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**prompt:** `String` — Why the account wants new actions, at most 500 characters. The new ones are generated considering it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Whop_sdk::RecommendedActions::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.recommended_actions.<a href="/lib/whop_sdk/recommended_actions/client.rb">retrieve</a>(id:) -> Whop_sdk::Types::RecommendedAction</code></summary>
 <dl>
 <dd>

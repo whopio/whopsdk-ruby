@@ -18,6 +18,7 @@ module Whop_sdk
             PARTNER_REWARD = "partner_reward"
             VERIFIED_PARTNER_REFERRAL_PAYBACK = "verified_partner_referral_payback"
             COMMISSION_ADVANCE = "commission_advance"
+            INVEST = "invest"
           end
         end
       end

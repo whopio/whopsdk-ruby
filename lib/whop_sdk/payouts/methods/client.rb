@@ -85,7 +85,9 @@ module Whop_sdk
         end
 
         # Saves a bank account, wallet, or crypto address an account or user can pay out to, from a method listed by
-        # `GET /payouts/supported_methods`. Sensitive details are vaulted in transit and never stored raw.
+        # `GET /payouts/supported_methods`. Sensitive details are vaulted in transit and never stored raw. Without
+        # `recipient`, the destination must belong to the verified payout account holder. Withdrawing to a third-party
+        # account can trigger a compliance hold. Pass `recipient` to save a bank method for a third party.
         #
         # @param request_options [Hash]
         # @param params [Whop_sdk::Payouts::Methods::Types::CreateMethodsRequest]

@@ -8,6 +8,7 @@ module Whop_sdk
       GENERAL = "general"
       SUPPORT = "support"
       AUTOMATION_EDITOR = "automation_editor"
+      CUSTOMER_AGENT = "customer_agent"
     end
   end
 end

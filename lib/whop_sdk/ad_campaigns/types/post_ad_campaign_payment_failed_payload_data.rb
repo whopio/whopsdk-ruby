@@ -22,6 +22,8 @@ module Whop_sdk
 
         field :created_at, -> { String }, optional: false, nullable: false
 
+        field :delivery_schedule, -> { Whop_sdk::Types::AdGroupDeliverySchedule }, optional: false, nullable: true
+
         field :delivery_status, -> { Whop_sdk::AdCampaigns::Types::PostAdCampaignPaymentFailedPayloadDataDeliveryStatus }, optional: false, nullable: false
 
         field :desired_cost_per_result, -> { Integer }, optional: true, nullable: false
@@ -31,6 +33,8 @@ module Whop_sdk
         field :id, -> { String }, optional: false, nullable: false
 
         field :issues, -> { Internal::Types::Array[Whop_sdk::Types::AdPlatformIssue] }, optional: false, nullable: false
+
+        field :next_schedule_change_at, -> { String }, optional: false, nullable: true
 
         field :objective, -> { Whop_sdk::AdCampaigns::Types::PostAdCampaignPaymentFailedPayloadDataObjective }, optional: false, nullable: true
 

@@ -101,6 +101,8 @@ module Whop_sdk
 
       field :medium, -> { Whop_sdk::Types::AdGroupMedium }, optional: false, nullable: true
 
+      field :next_schedule_change_at, -> { String }, optional: false, nullable: true
+
       field :purchase_value, -> { Integer }, optional: false, nullable: false
 
       field :purchases, -> { Integer }, optional: false, nullable: false

@@ -14,6 +14,7 @@ module Whop_sdk
         REVISE_CONTENT = "revise_content"
         ISSUES = "issues"
         SCHEDULED = "scheduled"
+        OFF_SCHEDULE = "off_schedule"
         LEARNING = "learning"
         ACTIVE = "active"
       end

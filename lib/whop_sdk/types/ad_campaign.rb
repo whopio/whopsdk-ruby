@@ -67,6 +67,8 @@ module Whop_sdk
 
       field :custom_event_values, -> { Internal::Types::Hash[String, Object] }, optional: false, nullable: false
 
+      field :delivery_schedule, -> { Whop_sdk::Types::AdGroupDeliverySchedule }, optional: false, nullable: true
+
       field :delivery_status, -> { Whop_sdk::Types::AdCampaignDeliveryStatus }, optional: false, nullable: false
 
       field :desired_cost_per_result, -> { Integer }, optional: true, nullable: false
@@ -86,6 +88,8 @@ module Whop_sdk
       field :leads, -> { Integer }, optional: false, nullable: false
 
       field :link_clicks, -> { Integer }, optional: false, nullable: false
+
+      field :next_schedule_change_at, -> { String }, optional: false, nullable: true
 
       field :objective, -> { Whop_sdk::Types::AdCampaignObjective }, optional: false, nullable: true
 

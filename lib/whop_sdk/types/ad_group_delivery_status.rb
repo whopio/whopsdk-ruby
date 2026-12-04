@@ -14,6 +14,7 @@ module Whop_sdk
       ISSUES = "issues"
       SCHEDULED = "scheduled"
       COMPLETED = "completed"
+      OFF_SCHEDULE = "off_schedule"
       LEARNING = "learning"
       ACTIVE = "active"
     end

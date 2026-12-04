@@ -16,6 +16,8 @@ module Whop_sdk
 
         field :campaign_type, -> { Whop_sdk::AdCampaigns::Types::CreateAdCampaignsRequestCampaignType }, optional: true, nullable: false
 
+        field :delivery_schedule, -> { Whop_sdk::AdCampaigns::Types::CreateAdCampaignsRequestDeliverySchedule }, optional: true, nullable: false
+
         field :desired_cost_per_result, -> { Integer }, optional: true, nullable: false
 
         field :ends_at, -> { String }, optional: true, nullable: false

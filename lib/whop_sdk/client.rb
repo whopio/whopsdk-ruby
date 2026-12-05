@@ -303,6 +303,11 @@ module Whop_sdk
       @identity_profiles ||= Whop_sdk::IdentityProfiles::Client.new(client: @raw_client, base_url: @base_url, environment: @environment)
     end
 
+    # @return [Whop_sdk::Imports::Client]
+    def imports
+      @imports ||= Whop_sdk::Imports::Client.new(client: @raw_client, base_url: @base_url, environment: @environment)
+    end
+
     # @return [Whop_sdk::Invoices::Client]
     def invoices
       @invoices ||= Whop_sdk::Invoices::Client.new(client: @raw_client, base_url: @base_url, environment: @environment)

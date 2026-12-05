@@ -24870,6 +24870,362 @@ client.identity_profiles.list_verifications_identity_profile(
 </dl>
 </details>
 
+## Imports
+<details><summary><code>client.imports.<a href="/lib/whop_sdk/imports/client.rb">list</a>() -> Whop_sdk::Imports::Types::ListImportsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the account's imports, newest first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.imports.list(account_id: "account_id")
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**account_id:** `String` — Account ID, prefixed `biz_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**first:** `Integer` — Number of results to return from the start of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**after:** `String` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**last:** `Integer` — Number of results to return from the end of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**before:** `String` — Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**order:** `Whop_sdk::Imports::Types::ListImportsRequestOrder` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**direction:** `Whop_sdk::Imports::Types::ListImportsRequestDirection` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Whop_sdk::Imports::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.imports.<a href="/lib/whop_sdk/imports/client.rb">create</a>(request) -> Whop_sdk::Types::Import</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates an import and reads the source for a preview. Poll the import until `status` is `ready`, then confirm it. Imports never email or charge customers: quotes and invoices arrive as unsent drafts.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.imports.create(
+  account_id: "biz_xxxxxxxxxxxxxx",
+  source: "jobber"
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**account_id:** `String` — The account to import into, prefixed `biz_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**file_ids:** `Internal::Types::Array[String]` — The uploaded export files: the IDs of files uploaded through the files API. Required for file sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**products_visible:** `Internal::Types::Boolean` — Whether imported products are visible on the storefront.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**source:** `Whop_sdk::Imports::Types::CreateImportsRequestSource` — Where to import from. File sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`) take `file_ids`, store sources like `shopify` take `url`, and `stripe` takes neither.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**types:** `Internal::Types::Array[Whop_sdk::Imports::Types::CreateImportsRequestTypesItem]` — Which data types to preview. Defaults to all the source has.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**url:** `String` — The store or creator page address. Required for store sources (every source except the file sources and `stripe`).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Whop_sdk::Imports::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.imports.<a href="/lib/whop_sdk/imports/client.rb">retrieve</a>(id:) -> Whop_sdk::Types::Import</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns an import: its preview counts, its progress per data type and the first 100 records that failed. Poll it while `status` is `previewing` or `running`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.imports.retrieve(id: "id")
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Import ID, prefixed `imp_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Whop_sdk::Imports::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.imports.<a href="/lib/whop_sdk/imports/client.rb">confirm</a>(id:, request) -> Whop_sdk::Types::Import</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Starts writing a `ready` import. Only one import per source runs at a time for an account.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.imports.confirm(id: "id")
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Import ID, prefixed `imp_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**products_visible:** `Internal::Types::Boolean` — Whether imported products are visible on the storefront. Defaults to the value set when the import was created.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**types:** `Internal::Types::Array[Whop_sdk::Imports::Types::ConfirmImportsRequestTypesItem]` — Which of the import's data types to write. Defaults to all of them.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Whop_sdk::Imports::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Invoices
 <details><summary><code>client.invoices.<a href="/lib/whop_sdk/invoices/client.rb">list</a>() -> Whop_sdk::Invoices::Types::ListInvoicesResponse</code></summary>
 <dl>

@@ -4017,8 +4017,7 @@ lib/whop_sdk/types/recommended_action_stat.rb
 lib/whop_sdk/types/recommended_action_stat_direction.rb
 lib/whop_sdk/types/recommended_action_status.rb
 lib/whop_sdk/types/recommended_action_type.rb
-lib/whop_sdk/types/recommended_action_website_ab_test_preview.rb
-lib/whop_sdk/types/recommended_action_website_change_preview.rb
+lib/whop_sdk/types/recommended_action_website_preview.rb
 lib/whop_sdk/types/recommended_action_workflow.rb
 lib/whop_sdk/types/recommended_action_workflow_step.rb
 lib/whop_sdk/types/recommended_action_workflow_step_status.rb

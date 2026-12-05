@@ -2,7 +2,7 @@
 
 module Whop_sdk
   module Types
-    class RecommendedActionWebsiteChangePreview < Internal::Types::Model
+    class RecommendedActionWebsitePreview < Internal::Types::Model
       field :app_id, -> { String }, optional: false, nullable: false
 
       field :base_build_id, -> { String }, optional: false, nullable: true
@@ -12,6 +12,8 @@ module Whop_sdk
       field :draft_build_id, -> { String }, optional: false, nullable: false
 
       field :page_paths, -> { Internal::Types::Array[String] }, optional: false, nullable: false
+
+      field :traffic_percent, -> { Integer }, optional: false, nullable: true
     end
   end
 end

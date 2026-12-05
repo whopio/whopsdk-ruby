@@ -4,6 +4,16 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-bundle install
+# BUNDLE_TIMEOUT bounds Bundler's compact index requests only. The full index it falls back to and
+# every .gem come through RubyGems, which waits 60 seconds a read and retries beneath Bundler's own
+# retries, so one stalled download holds the install for 16 minutes. It takes seconds, so it stops
+# after 5 minutes, wherever there is a `timeout` (a Mac may have none).
+echo "bin/ci: installing the bundle at $(date -u +%T)"
+if command -v timeout >/dev/null; then
+  timeout 300 bundle install
+else
+  bundle install
+fi
+echo "bin/ci: installed the bundle at $(date -u +%T)"
 bundle exec rubocop
 bundle exec rake test

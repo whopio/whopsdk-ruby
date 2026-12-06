@@ -13,6 +13,8 @@ module Whop_sdk
         field :status, -> { Whop_sdk::Automations::Types::UpdateAutomationsRequestStatus }, optional: true, nullable: false
 
         field :trigger_event, -> { Whop_sdk::Automations::Types::UpdateAutomationsRequestTriggerEvent }, optional: true, nullable: false
+
+        field :trigger_filter, -> { Internal::Types::Hash[String, Whop_sdk::Automations::Types::UpdateAutomationsRequestTriggerFilterValue] }, optional: true, nullable: false
       end
     end
   end

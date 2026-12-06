@@ -33,6 +33,8 @@ module Whop_sdk
 
       field :trigger_event, -> { Whop_sdk::Types::AutomationTriggerEvent }, optional: false, nullable: true
 
+      field :trigger_filter, -> { Internal::Types::Hash[String, Object] }, optional: false, nullable: true
+
       field :updated_at, -> { String }, optional: false, nullable: false
     end
   end

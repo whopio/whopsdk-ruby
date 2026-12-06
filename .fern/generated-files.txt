@@ -603,6 +603,8 @@ lib/whop_sdk/automation_steps/types/update_automation_steps_request_action_type.
 lib/whop_sdk/automations/client.rb
 lib/whop_sdk/automations/types/create_automations_request.rb
 lib/whop_sdk/automations/types/create_automations_request_trigger_event.rb
+lib/whop_sdk/automations/types/create_automations_request_trigger_filter_value.rb
+lib/whop_sdk/automations/types/create_automations_request_trigger_filter_value_three_item.rb
 lib/whop_sdk/automations/types/delete_automations_request.rb
 lib/whop_sdk/automations/types/list_automations_request.rb
 lib/whop_sdk/automations/types/list_automations_request_direction.rb
@@ -618,6 +620,8 @@ lib/whop_sdk/automations/types/trigger_automations_request_members.rb
 lib/whop_sdk/automations/types/update_automations_request.rb
 lib/whop_sdk/automations/types/update_automations_request_status.rb
 lib/whop_sdk/automations/types/update_automations_request_trigger_event.rb
+lib/whop_sdk/automations/types/update_automations_request_trigger_filter_value.rb
+lib/whop_sdk/automations/types/update_automations_request_trigger_filter_value_three_item.rb
 lib/whop_sdk/bounties/client.rb
 lib/whop_sdk/bounties/submissions/client.rb
 lib/whop_sdk/bounties/submissions/types/list_submissions_request.rb

@@ -10137,6 +10137,14 @@ client.automations.create(name: "Welcome")
 <dl>
 <dd>
 
+**trigger_filter:** `Internal::Types::Hash[String, Whop_sdk::Automations::Types::CreateAutomationsRequestTriggerFilterValue]` — Webhook body fields the triggering event must match to enroll its member. `null` for every event. Each key is a dotted path into the trigger event's webhook `data`, such as `product.id`, and takes a value or a list of values. An event must match one value of every path. For `events.created`, paths go into one entry of the webhook's `events`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **request_options:** `Whop_sdk::Automations::RequestOptions` 
     
 </dd>
@@ -10348,6 +10356,14 @@ client.automations.update(id: "id")
 <dd>
 
 **trigger_event:** `Whop_sdk::Automations::Types::UpdateAutomationsRequestTriggerEvent` — The webhook event that enrolls the member it's about, such as `payment.succeeded`. `null` for an automation that only `POST /automations/{id}/trigger` enrolls into. Fixed once the automation has been published.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**trigger_filter:** `Internal::Types::Hash[String, Whop_sdk::Automations::Types::UpdateAutomationsRequestTriggerFilterValue]` — Webhook body fields the triggering event must match to enroll its member. `null` for every event. Each key is a dotted path into the trigger event's webhook `data`, such as `product.id`, and takes a value or a list of values. An event must match one value of every path. For `events.created`, paths go into one entry of the webhook's `events`.
     
 </dd>
 </dl>

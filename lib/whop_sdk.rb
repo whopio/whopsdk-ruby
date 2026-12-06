@@ -3098,6 +3098,8 @@ require_relative "whop_sdk/payouts/methods/types/list_methods_response_data_item
 require_relative "whop_sdk/payouts/methods/types/list_methods_response_data_item_type"
 require_relative "whop_sdk/payouts/methods/types/list_methods_response_data_item_unavailable_reason"
 require_relative "whop_sdk/payouts/methods/types/list_methods_response_data_item"
+require_relative "whop_sdk/payouts/methods/types/list_methods_response_limits_card_deposit_error_code"
+require_relative "whop_sdk/payouts/methods/types/list_methods_response_limits_card_deposit"
 require_relative "whop_sdk/payouts/methods/types/list_methods_response_limits_instant_error_code"
 require_relative "whop_sdk/payouts/methods/types/list_methods_response_limits_instant"
 require_relative "whop_sdk/payouts/methods/types/list_methods_response_limits_object"

@@ -1988,6 +1988,8 @@ lib/whop_sdk/payouts/methods/types/list_methods_response_data_item_supported_pay
 lib/whop_sdk/payouts/methods/types/list_methods_response_data_item_type.rb
 lib/whop_sdk/payouts/methods/types/list_methods_response_data_item_unavailable_reason.rb
 lib/whop_sdk/payouts/methods/types/list_methods_response_limits.rb
+lib/whop_sdk/payouts/methods/types/list_methods_response_limits_card_deposit.rb
+lib/whop_sdk/payouts/methods/types/list_methods_response_limits_card_deposit_error_code.rb
 lib/whop_sdk/payouts/methods/types/list_methods_response_limits_instant.rb
 lib/whop_sdk/payouts/methods/types/list_methods_response_limits_instant_error_code.rb
 lib/whop_sdk/payouts/methods/types/list_methods_response_limits_object.rb

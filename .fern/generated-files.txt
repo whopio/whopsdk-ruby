@@ -3171,6 +3171,7 @@ lib/whop_sdk/types/courses_assessment_question_types.rb
 lib/whop_sdk/types/create_aimerce_external_account.rb
 lib/whop_sdk/types/create_facebook_external_account.rb
 lib/whop_sdk/types/create_klaviyo_external_account.rb
+lib/whop_sdk/types/create_shopify_external_account.rb
 lib/whop_sdk/types/create_tiktok_external_account.rb
 lib/whop_sdk/types/currencies.rb
 lib/whop_sdk/types/custom_ctas.rb

@@ -19,6 +19,7 @@ module Whop_sdk
         QUICKBOOKS = "quickbooks"
         AIMERCE = "aimerce"
         STRIPE = "stripe"
+        SHOPIFY = "shopify"
       end
     end
   end

@@ -1234,6 +1234,7 @@ require_relative "whop_sdk/external_accounts/types/list_external_accounts_respon
 require_relative "whop_sdk/types/create_aimerce_external_account"
 require_relative "whop_sdk/types/create_facebook_external_account"
 require_relative "whop_sdk/types/create_klaviyo_external_account"
+require_relative "whop_sdk/types/create_shopify_external_account"
 require_relative "whop_sdk/types/create_tiktok_external_account"
 require_relative "whop_sdk/external_accounts/types/create_external_accounts_request_body"
 require_relative "whop_sdk/external_accounts/types/connect_external_accounts_request_platform"

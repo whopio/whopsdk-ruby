@@ -14,6 +14,8 @@ module Whop_sdk
 
         member -> { Whop_sdk::Types::CreateKlaviyoExternalAccount }, key: "KLAVIYO"
 
+        member -> { Whop_sdk::Types::CreateShopifyExternalAccount }, key: "SHOPIFY"
+
         member -> { Whop_sdk::Types::CreateTiktokExternalAccount }, key: "TIKTOK"
       end
     end

@@ -15,6 +15,12 @@ module Whop_sdk
 
       field :quantity, -> { Integer }, optional: false, nullable: false
 
+      field :refunded_quantity, -> { Integer }, optional: false, nullable: false
+
+      field :shippable_quantity, -> { Integer }, optional: false, nullable: false
+
+      field :shipped_quantity, -> { Integer }, optional: false, nullable: false
+
       field :sku, -> { String }, optional: false, nullable: true
 
       field :subtotal, -> { Whop_sdk::Types::Money }, optional: false, nullable: true

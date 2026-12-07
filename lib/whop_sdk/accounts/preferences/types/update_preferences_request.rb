@@ -35,6 +35,8 @@ module Whop_sdk
 
           field :dispute_fighter_enabled, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
+          field :dispute_insurance_status, -> { Whop_sdk::Accounts::Preferences::Types::UpdatePreferencesRequestDisputeInsuranceStatus }, optional: true, nullable: false
+
           field :economic_intelligence_auto_renew, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
           field :economic_intelligence_duration_key, -> { Whop_sdk::Accounts::Preferences::Types::UpdatePreferencesRequestEconomicIntelligenceDurationKey }, optional: true, nullable: false

@@ -1644,6 +1644,7 @@ lib/whop_sdk/partner_referral_requests/types/list_partner_referral_requests_requ
 lib/whop_sdk/partner_referral_requests/types/list_partner_referral_requests_response.rb
 lib/whop_sdk/partner_referral_requests/types/list_partner_referral_requests_response_page_info.rb
 lib/whop_sdk/partner_referral_requests/types/retrieve_partner_referral_requests_request.rb
+lib/whop_sdk/partner_referral_requests/types/update_partner_referral_requests_request.rb
 lib/whop_sdk/partners/businesses/client.rb
 lib/whop_sdk/partners/businesses/earnings/client.rb
 lib/whop_sdk/partners/businesses/earnings/types/list_earnings_request.rb

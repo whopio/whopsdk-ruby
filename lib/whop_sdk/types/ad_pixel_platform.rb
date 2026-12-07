@@ -9,6 +9,9 @@ module Whop_sdk
       TIKTOK = "tiktok"
       GOOGLE = "google"
       THRAD = "thrad"
+      APPLOVIN = "applovin"
+      TABOOLA = "taboola"
+      NEWSBREAK = "newsbreak"
     end
   end
 end

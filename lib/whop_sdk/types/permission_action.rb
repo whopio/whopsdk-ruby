@@ -192,6 +192,7 @@ module Whop_sdk
       PARTNER_REFERRAL_REQUEST_CREATE = "partner:referral_request:create"
       PARTNER_REFERRAL_REQUEST_DECLINE = "partner:referral_request:decline"
       PARTNER_REFERRAL_REQUEST_READ = "partner:referral_request:read"
+      PARTNER_REFERRAL_REQUEST_UPDATE = "partner:referral_request:update"
       PAYMENT_BASIC_EXPORT = "payment:basic:export"
       PAYMENT_BASIC_READ = "payment:basic:read"
       PAYMENT_CHARGE = "payment:charge"

@@ -11,6 +11,10 @@ module Whop_sdk
 
         field :ad_set_id, -> { String }, optional: true, nullable: false
 
+        field :alart, -> { String }, optional: true, nullable: false
+
+        field :aleid, -> { String }, optional: true, nullable: false
+
         field :fbclid, -> { String }, optional: true, nullable: false
 
         field :gbraid, -> { String }, optional: true, nullable: false
@@ -23,9 +27,13 @@ module Whop_sdk
 
         field :msclkid, -> { String }, optional: true, nullable: false
 
+        field :newsbreak_cid, -> { String }, optional: true, nullable: false
+
         field :rdt_cid, -> { String }, optional: true, nullable: false
 
         field :sccid, -> { String }, optional: true, nullable: false
+
+        field :tblci, -> { String }, optional: true, nullable: false
 
         field :ttclid, -> { String }, optional: true, nullable: false
 

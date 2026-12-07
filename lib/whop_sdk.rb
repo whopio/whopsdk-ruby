@@ -2141,6 +2141,7 @@ require_relative "whop_sdk/types/recommended_action_changed_resource_resource_ty
 require_relative "whop_sdk/types/recommended_action_changed_resource"
 require_relative "whop_sdk/types/recommended_action_checkout_preview_side"
 require_relative "whop_sdk/types/recommended_action_checkout_change_preview"
+require_relative "whop_sdk/types/recommended_action_email_preview"
 require_relative "whop_sdk/types/recommended_action_website_preview"
 require_relative "whop_sdk/types/recommended_action_preview"
 require_relative "whop_sdk/types/recommended_action_stat_direction"

@@ -31782,7 +31782,7 @@ client.payment_method_domains.verify(id: "id")
 </dl>
 </details>
 
-## Payment Method Types
+## PaymentMethodTypes
 <details><summary><code>client.payment_method_types.<a href="/lib/whop_sdk/payment_method_types/client.rb">retrieve_card_present_onboarding</a>() -> Whop_sdk::Types::CardPresentOnboarding</code></summary>
 <dl>
 <dd>

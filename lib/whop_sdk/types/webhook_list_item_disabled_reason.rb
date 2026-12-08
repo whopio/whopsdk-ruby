@@ -6,6 +6,7 @@ module Whop_sdk
       extend Whop_sdk::Internal::Types::Enum
 
       DELIVERY_FAILURES = "delivery_failures"
+      BLOCKED_DESTINATION = "blocked_destination"
     end
   end
 end

@@ -34,6 +34,8 @@ module Whop_sdk
       THREE_DS_FIXED_FEE = "three_ds_fixed_fee"
       WHOP_PROCESSING_FEE = "whop_processing_fee"
       ECONOMIC_INTELLIGENCE_PERCENTAGE_FEE = "economic_intelligence_percentage_fee"
+      ECONOMIC_INTELLIGENCE_INCOME_EXPENSE = "economic_intelligence_income_expense"
+      ECONOMIC_INTELLIGENCE_INCOME_RECEIPT = "economic_intelligence_income_receipt"
       HIGH_RISK_MERCHANT_FEE = "high_risk_merchant_fee"
       DISPUTE_INSURANCE_FEE = "dispute_insurance_fee"
       FRAUD_PREVENTION_FEE = "fraud_prevention_fee"

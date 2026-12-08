@@ -10,6 +10,8 @@ module Whop_sdk
 
         field :payment_id, -> { String }, optional: true, nullable: false
 
+        field :membership_id, -> { String }, optional: true, nullable: false
+
         field :user_id, -> { String }, optional: true, nullable: false
 
         field :created_before, -> { String }, optional: true, nullable: false

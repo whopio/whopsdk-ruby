@@ -2467,6 +2467,7 @@ lib/whop_sdk/setup_intents/types/retrieve_status_setup_intents_request.rb
 lib/whop_sdk/setup_intents/types/update_return_url_setup_intents_request.rb
 lib/whop_sdk/shipments/client.rb
 lib/whop_sdk/shipments/types/create_shipments_request.rb
+lib/whop_sdk/shipments/types/create_shipments_request_line_items_item.rb
 lib/whop_sdk/shipments/types/list_shipments_request.rb
 lib/whop_sdk/shipments/types/list_shipments_request_direction.rb
 lib/whop_sdk/shipments/types/list_shipments_request_order.rb
@@ -2482,6 +2483,7 @@ lib/whop_sdk/shipments/types/post_shipment_updated_payload_api_version.rb
 lib/whop_sdk/shipments/types/post_shipment_updated_payload_type.rb
 lib/whop_sdk/shipments/types/retrieve_shipments_request.rb
 lib/whop_sdk/shipments/types/update_shipments_request.rb
+lib/whop_sdk/shipments/types/update_shipments_request_line_items_item.rb
 lib/whop_sdk/social_accounts/client.rb
 lib/whop_sdk/social_accounts/types/connect_social_accounts_request.rb
 lib/whop_sdk/social_accounts/types/connect_social_accounts_request_platform.rb
@@ -4148,6 +4150,7 @@ lib/whop_sdk/types/shipment_checkpoint.rb
 lib/whop_sdk/types/shipment_checkpoint_status.rb
 lib/whop_sdk/types/shipment_legacy.rb
 lib/whop_sdk/types/shipment_legacy_payment.rb
+lib/whop_sdk/types/shipment_line_item.rb
 lib/whop_sdk/types/shipment_list_item.rb
 lib/whop_sdk/types/shipment_list_item_payment.rb
 lib/whop_sdk/types/shipment_lookup.rb

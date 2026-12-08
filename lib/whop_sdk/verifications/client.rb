@@ -171,6 +171,49 @@ module Whop_sdk
         end
       end
 
+      # Unlinks a verification from the accounts where you have write access. The verification and its provider records
+      # stay on file. You can unlink a verification when its `available_actions` include `unlink`.
+      #
+      # @param request_options [Hash]
+      # @param params [Hash]
+      # @option request_options [String] :base_url
+      # @option request_options [Hash{String => Object}] :additional_headers
+      # @option request_options [Hash{String => Object}] :additional_query_parameters
+      # @option request_options [Hash{String => Object}] :additional_body_parameters
+      # @option request_options [Integer] :timeout_in_seconds
+      # @option params [String] :id
+      # @option params [String, nil] :account_id
+      #
+      # @example
+      #   client.verifications.delete(id: "id")
+      #
+      # @return [Whop_sdk::Verifications::Types::DeleteVerificationsResponse]
+      def delete(request_options: {}, **params)
+        params = Whop_sdk::Internal::Types::Utils.normalize_keys(params)
+        query_params = {}
+        query_params["account_id"] = params[:account_id] if params.key?(:account_id)
+
+        request = Whop_sdk::Internal::JSON::Request.new(
+          base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
+          method: "DELETE",
+          path: "verifications/#{URI.encode_uri_component(params[:id].to_s)}",
+          query: query_params,
+          request_options: request_options
+        )
+        begin
+          response = @client.send(request)
+        rescue Net::HTTPRequestTimeout
+          raise Whop_sdk::Errors::TimeoutError
+        end
+        code = response.code.to_i
+        if code.between?(200, 299)
+          (response.body.to_s.empty? ? nil : Whop_sdk::Verifications::Types::DeleteVerificationsResponse.load(response.body))
+        else
+          error_class = Whop_sdk::Errors::ResponseError.subclass_for_code(code)
+          raise error_class.new(response.body, code: code)
+        end
+      end
+
       # Updates profile details or submits answers for items returned in `requested_information`. Approved verifications
       # from a supported provider can update names, birth date, phone, country, address, business name, business
       # structure, and tax IDs. The verification returns to review without creating a new verification. Owners,

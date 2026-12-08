@@ -8,6 +8,8 @@ module Whop_sdk
 
         field :address, -> { Whop_sdk::Verifications::Types::ListVerificationsResponseDataItemAddress }, optional: true, nullable: false
 
+        field :available_actions, -> { Internal::Types::Array[Whop_sdk::Verifications::Types::ListVerificationsResponseDataItemAvailableActionsItem] }, optional: false, nullable: false
+
         field :business_name, -> { String }, optional: true, nullable: false
 
         field :business_structure, -> { String }, optional: true, nullable: false

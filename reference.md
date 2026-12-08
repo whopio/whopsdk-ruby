@@ -47546,6 +47546,76 @@ client.verifications.retrieve(id: "id")
 </dl>
 </details>
 
+<details><summary><code>client.verifications.<a href="/lib/whop_sdk/verifications/client.rb">delete</a>(id:) -> Whop_sdk::Verifications::Types::DeleteVerificationsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Unlinks a verification from the accounts where you have write access. The verification and its provider records stay on file. You can unlink a verification when its `available_actions` include `unlink`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.verifications.delete(id: "id")
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Verification profile ID, prefixed `idpf_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**account_id:** `String` — Account ID, prefixed `biz_`. Pass it to unlink the verification from this account only.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Whop_sdk::Verifications::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.verifications.<a href="/lib/whop_sdk/verifications/client.rb">update</a>(id:, request) -> Whop_sdk::Verifications::Types::UpdateVerificationsResponse</code></summary>
 <dl>
 <dd>

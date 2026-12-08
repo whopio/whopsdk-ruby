@@ -465,6 +465,7 @@ lib/whop_sdk/ai_chats/types/create_ai_chats_request_message_attachments_item.rb
 lib/whop_sdk/ai_chats/types/delete_ai_chats_request.rb
 lib/whop_sdk/ai_chats/types/list_ai_chats_request.rb
 lib/whop_sdk/ai_chats/types/list_ai_chats_response.rb
+lib/whop_sdk/ai_chats/types/list_ai_chats_response_page_info.rb
 lib/whop_sdk/ai_chats/types/retrieve_ai_chats_request.rb
 lib/whop_sdk/ai_chats/types/update_ai_chats_request.rb
 lib/whop_sdk/api_keys/client.rb

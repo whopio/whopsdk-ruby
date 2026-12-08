@@ -5533,9 +5533,6 @@ client.affiliates.unarchive(id: "aff_xxxxxxxxxxxxxx")
 <dd>
 
 Returns a paginated list of AI chat threads for the current authenticated user.
-
-Required permissions:
- - `ai_chat:read`
 </dd>
 </dl>
 </dd>
@@ -5550,10 +5547,7 @@ Required permissions:
 <dd>
 
 ```ruby
-client.ai_chats.list(
-  first: 42,
-  last: 42
-)
+client.ai_chats.list
 ```
 </dd>
 </dl>
@@ -5568,7 +5562,7 @@ client.ai_chats.list(
 <dl>
 <dd>
 
-**after:** `String` — Returns the elements in the list that come after the specified cursor.
+**first:** `Integer` — Number of results to return from the start of the range.
     
 </dd>
 </dl>
@@ -5576,7 +5570,7 @@ client.ai_chats.list(
 <dl>
 <dd>
 
-**before:** `String` — Returns the elements in the list that come before the specified cursor.
+**after:** `String` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
     
 </dd>
 </dl>
@@ -5584,7 +5578,7 @@ client.ai_chats.list(
 <dl>
 <dd>
 
-**first:** `Integer` — Returns the first _n_ elements from the list.
+**last:** `Integer` — Number of results to return from the end of the range.
     
 </dd>
 </dl>
@@ -5592,7 +5586,7 @@ client.ai_chats.list(
 <dl>
 <dd>
 
-**last:** `Integer` — Returns the last _n_ elements from the list.
+**before:** `String` — Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
     
 </dd>
 </dl>
@@ -5600,7 +5594,7 @@ client.ai_chats.list(
 <dl>
 <dd>
 
-**agent_identifier:** `Whop_sdk::Types::AiChatAgentIdentifiers` 
+**agent_identifier:** `Whop_sdk::Types::AiChatAgentIdentifiers` — Only return chats handled by this agent.
     
 </dd>
 </dl>

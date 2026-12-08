@@ -16,9 +16,6 @@ module Whop_sdk
 
       # Returns a paginated list of AI chat threads for the current authenticated user.
       #
-      # Required permissions:
-      #  - `ai_chat:read`
-      #
       # @param request_options [Hash]
       # @param params [Hash]
       # @option request_options [String] :base_url
@@ -26,28 +23,25 @@ module Whop_sdk
       # @option request_options [Hash{String => Object}] :additional_query_parameters
       # @option request_options [Hash{String => Object}] :additional_body_parameters
       # @option request_options [Integer] :timeout_in_seconds
-      # @option params [String, nil] :after
-      # @option params [String, nil] :before
       # @option params [Integer, nil] :first
+      # @option params [String, nil] :after
       # @option params [Integer, nil] :last
+      # @option params [String, nil] :before
       # @option params [Whop_sdk::Types::AiChatAgentIdentifiers, nil] :agent_identifier
       # @option params [String, nil] :account_id
       # @option params [Boolean, nil] :only_active_crons
       #
       # @example
-      #   client.ai_chats.list(
-      #     first: 42,
-      #     last: 42
-      #   )
+      #   client.ai_chats.list
       #
       # @return [Whop_sdk::AiChats::Types::ListAiChatsResponse]
       def list(request_options: {}, **params)
         params = Whop_sdk::Internal::Types::Utils.normalize_keys(params)
         query_params = {}
-        query_params["after"] = params[:after] if params.key?(:after)
-        query_params["before"] = params[:before] if params.key?(:before)
         query_params["first"] = params[:first] if params.key?(:first)
+        query_params["after"] = params[:after] if params.key?(:after)
         query_params["last"] = params[:last] if params.key?(:last)
+        query_params["before"] = params[:before] if params.key?(:before)
         query_params["agent_identifier"] = params[:agent_identifier] if params.key?(:agent_identifier)
         query_params["account_id"] = params[:account_id] if params.key?(:account_id)
         query_params["only_active_crons"] = params[:only_active_crons] if params.key?(:only_active_crons)

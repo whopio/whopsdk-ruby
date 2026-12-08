@@ -17,6 +17,8 @@ module Whop_sdk
 
       field :cancellation_reason, -> { String }, optional: false, nullable: true
 
+      field :cancels_at, -> { String }, optional: false, nullable: true
+
       field :collection_method, -> { Whop_sdk::Types::MembershipCollectionMethod }, optional: false, nullable: true
 
       field :created_at, -> { String }, optional: false, nullable: false

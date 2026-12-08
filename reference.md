@@ -3719,7 +3719,7 @@ client.ads.report_issues(issues: [{
 <dl>
 <dd>
 
-Records a runner's stats for one of their ads in one hour, and pays them for the spend. Send the ad's totals so far for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. Hours before the runner's first report on the campaign can be reported too. The spend is recorded and paid as sent, with no markup added. Send it with the runner's markup already applied. A day's spend can reach its budget plus 25%. That budget is the ad group's daily budget, or the campaign's when the campaign sets the budget. A report that would go past it is refused, and the error names the most the ad's hour can hold. Takes the runner's Whop session, a user API key, or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403, and anyone not holding the ad's campaign gets a 404.
+Records a runner's stats for one of their ads in one hour, and pays them for the spend. Send the ad's totals so far for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. Hours before the runner's first report on the campaign can be reported too. breakdowns can split the hour by audience or placement. They show how the hour spent and are never paid on their own. The spend is recorded and paid as sent, with no markup added. Send it with the runner's markup already applied. A day's spend can reach its budget plus 25%. That budget is the ad group's daily budget, or the campaign's when the campaign sets the budget. A report that would go past it is refused, and the error names the most the ad's hour can hold. Takes the runner's Whop session, a user API key, or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403, and anyone not holding the ad's campaign gets a 404.
 </dd>
 </dl>
 </dd>
@@ -3754,6 +3754,14 @@ client.ads.report_stats(
 <dd>
 
 **ad_id:** `String` — The ad's ID, prefixed `ad_`: the campaign's ad or the runner's copy of it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**breakdowns:** `Internal::Types::Array[Whop_sdk::Ads::Types::ReportStatsAdsRequestBreakdownsItem]` — The ad's hour split by audience or placement, such as by gender or age. Each entry is one value of one dimension, with its spend and impressions so far. A dimension sent replaces what the hour held for it, and a value left out of it drops to zero. A dimension not sent keeps what it held. A dimension's values can add up to less than the hour's totals, but not more.
     
 </dd>
 </dl>

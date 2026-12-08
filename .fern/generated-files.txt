@@ -421,6 +421,10 @@ lib/whop_sdk/ads/types/report_issues_ads_request_issues_item_policy.rb
 lib/whop_sdk/ads/types/report_issues_ads_request_issues_item_reason.rb
 lib/whop_sdk/ads/types/report_issues_ads_response.rb
 lib/whop_sdk/ads/types/report_stats_ads_request.rb
+lib/whop_sdk/ads/types/report_stats_ads_request_breakdowns_item.rb
+lib/whop_sdk/ads/types/report_stats_ads_request_breakdowns_item_dimension.rb
+lib/whop_sdk/ads/types/report_stats_ads_request_breakdowns_item_impressions.rb
+lib/whop_sdk/ads/types/report_stats_ads_request_breakdowns_item_spend.rb
 lib/whop_sdk/ads/types/report_stats_ads_request_impressions.rb
 lib/whop_sdk/ads/types/report_stats_ads_request_spend.rb
 lib/whop_sdk/ads/types/retrieve_ads_request.rb
@@ -2919,6 +2923,8 @@ lib/whop_sdk/types/ad_platform_issue_category.rb
 lib/whop_sdk/types/ad_platform_issue_resource_type.rb
 lib/whop_sdk/types/ad_result_event.rb
 lib/whop_sdk/types/ad_stat.rb
+lib/whop_sdk/types/ad_stat_breakdown.rb
+lib/whop_sdk/types/ad_stat_breakdown_dimension.rb
 lib/whop_sdk/types/ad_status.rb
 lib/whop_sdk/types/ad_text.rb
 lib/whop_sdk/types/ads_certification.rb

@@ -9,6 +9,8 @@ module Whop_sdk
 
       field :ad_id, -> { String }, optional: false, nullable: false
 
+      field :breakdowns, -> { Internal::Types::Array[Whop_sdk::Types::AdStatBreakdown] }, optional: false, nullable: false
+
       field :clicks, -> { Integer }, optional: false, nullable: false
 
       field :hour_started_at, -> { String }, optional: false, nullable: false

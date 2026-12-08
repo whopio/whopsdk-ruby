@@ -2754,6 +2754,7 @@ lib/whop_sdk/types/account_capabilities.rb
 lib/whop_sdk/types/account_capabilities_accept_bank_payments.rb
 lib/whop_sdk/types/account_capabilities_accept_bnpl_payments.rb
 lib/whop_sdk/types/account_capabilities_accept_card_payments.rb
+lib/whop_sdk/types/account_capabilities_accept_card_present_payments.rb
 lib/whop_sdk/types/account_capabilities_bank_deposit.rb
 lib/whop_sdk/types/account_capabilities_card_deposit.rb
 lib/whop_sdk/types/account_capabilities_card_issuing.rb

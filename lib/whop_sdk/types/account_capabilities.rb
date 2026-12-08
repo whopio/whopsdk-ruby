@@ -9,6 +9,8 @@ module Whop_sdk
 
       field :accept_card_payments, -> { Whop_sdk::Types::AccountCapabilitiesAcceptCardPayments }, optional: false, nullable: false
 
+      field :accept_card_present_payments, -> { Whop_sdk::Types::AccountCapabilitiesAcceptCardPresentPayments }, optional: false, nullable: false
+
       field :bank_deposit, -> { Whop_sdk::Types::AccountCapabilitiesBankDeposit }, optional: false, nullable: false
 
       field :card_deposit, -> { Whop_sdk::Types::AccountCapabilitiesCardDeposit }, optional: false, nullable: false

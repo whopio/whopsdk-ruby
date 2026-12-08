@@ -60,6 +60,7 @@ module Whop_sdk
         end
       end
 
+      # Deprecated. Set `card_present_enabled` to `true` with `PATCH /accounts/{account_id}/preferences` instead.
       # Requests in-person payments with Tap to Pay for the account, and returns the onboarding state. Whop checks the
       # payment account that the account collects on before it records the request. When the account is eligible, the
       # request enables Tap to Pay, so the returned state moves past `needs_onboarding`. A repeated request returns the

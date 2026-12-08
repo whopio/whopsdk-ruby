@@ -2,11 +2,10 @@
 
 module Whop_sdk
   module Types
-    module AccountPreferencesDisputeInsuranceStatus
+    module AccountDisputeInsuranceStatus
       extend Whop_sdk::Internal::Types::Enum
 
-      INACTIVE = "inactive"
-      TRAINING = "training"
+      CALIBRATING = "calibrating"
       ACTIVE = "active"
     end
   end

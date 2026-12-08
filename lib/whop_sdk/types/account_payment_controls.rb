@@ -7,6 +7,8 @@ module Whop_sdk
 
       field :dispute_alert_fee_usd, -> { Integer }, optional: false, nullable: true
 
+      field :dispute_insurance, -> { Whop_sdk::Types::AccountDisputeInsurance }, optional: false, nullable: true
+
       field :enforce3ds, -> { Internal::Types::Boolean }, optional: false, nullable: false, api_name: "enforce_3ds"
 
       field :financing_disabled, -> { Internal::Types::Boolean }, optional: false, nullable: false

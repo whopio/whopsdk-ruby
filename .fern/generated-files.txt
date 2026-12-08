@@ -1671,15 +1671,17 @@ lib/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item
 lib/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_alternative_payment_method.rb
 lib/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_alternative_payment_method_alternative_payment_method.rb
 lib/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_alternative_payment_method_object.rb
-lib/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_created_at.rb
-lib/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_created_at_income_source.rb
-lib/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_created_at_object.rb
-lib/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_five.rb
-lib/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_five_object.rb
+lib/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_four.rb
+lib/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_four_object.rb
+lib/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_income_source.rb
+lib/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_income_source_income_source.rb
+lib/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_income_source_object.rb
 lib/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_merchant_name.rb
 lib/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_merchant_name_object.rb
 lib/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_one.rb
 lib/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_one_object.rb
+lib/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_six.rb
+lib/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_six_object.rb
 lib/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_slug.rb
 lib/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_slug_object.rb
 lib/whop_sdk/partners/businesses/earnings/types/list_earnings_response_data_item_resource_two.rb
@@ -2271,6 +2273,7 @@ lib/whop_sdk/products/types/create_products_request_dimensions_unit.rb
 lib/whop_sdk/products/types/create_products_request_gallery_images_item.rb
 lib/whop_sdk/products/types/create_products_request_global_affiliate_status.rb
 lib/whop_sdk/products/types/create_products_request_member_affiliate_status.rb
+lib/whop_sdk/products/types/create_products_request_tax_category.rb
 lib/whop_sdk/products/types/create_products_request_weight.rb
 lib/whop_sdk/products/types/create_products_request_weight_unit.rb
 lib/whop_sdk/products/types/delete_products_request.rb
@@ -2304,6 +2307,7 @@ lib/whop_sdk/products/types/update_products_request_banner_image.rb
 lib/whop_sdk/products/types/update_products_request_dimensions.rb
 lib/whop_sdk/products/types/update_products_request_dimensions_unit.rb
 lib/whop_sdk/products/types/update_products_request_gallery_images_item.rb
+lib/whop_sdk/products/types/update_products_request_tax_category.rb
 lib/whop_sdk/products/types/update_products_request_weight.rb
 lib/whop_sdk/products/types/update_products_request_weight_unit.rb
 lib/whop_sdk/promo_codes/client.rb
@@ -2766,6 +2770,9 @@ lib/whop_sdk/types/account_capabilities_instant_payout.rb
 lib/whop_sdk/types/account_capabilities_run_ads.rb
 lib/whop_sdk/types/account_capabilities_standard_payout.rb
 lib/whop_sdk/types/account_capabilities_transfer.rb
+lib/whop_sdk/types/account_card_present_readiness.rb
+lib/whop_sdk/types/account_card_present_readiness_platform.rb
+lib/whop_sdk/types/account_card_present_readiness_status.rb
 lib/whop_sdk/types/account_cards.rb
 lib/whop_sdk/types/account_cards_decline_reason.rb
 lib/whop_sdk/types/account_cards_kind.rb
@@ -4001,6 +4008,8 @@ lib/whop_sdk/types/product_member_affiliate_status.rb
 lib/whop_sdk/types/product_public_variant.rb
 lib/whop_sdk/types/product_public_variant_billing_type.rb
 lib/whop_sdk/types/product_public_variant_visibility.rb
+lib/whop_sdk/types/product_tax_category.rb
+lib/whop_sdk/types/product_tax_category_set_by.rb
 lib/whop_sdk/types/product_tax_code_product_types.rb
 lib/whop_sdk/types/product_weight.rb
 lib/whop_sdk/types/product_weight_unit.rb

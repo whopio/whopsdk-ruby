@@ -10,6 +10,8 @@ module Whop_sdk
 
         field :flag_key, -> { String }, optional: true, nullable: false
 
+        field :flag_keys, -> { String }, optional: true, nullable: false
+
         field :account_id, -> { String }, optional: true, nullable: false
 
         field :properties, -> { String }, optional: true, nullable: false

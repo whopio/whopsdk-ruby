@@ -14,6 +14,7 @@ module Whop_sdk
       CLARITYPAY = "claritypay"
       FLEX_PAY = "flex_pay"
       KLARNA = "klarna"
+      KLARNA_PAY_LATER = "klarna_pay_later"
       KRIYA = "kriya"
       KUESKI = "kueski"
       MONDU = "mondu"

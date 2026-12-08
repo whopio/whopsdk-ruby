@@ -5,14 +5,12 @@ module Whop_sdk
     module Businesses
       module Earnings
         module Types
-          class ListEarningsResponseDataItemResourceFive < Internal::Types::Model
-            field :business_id, -> { String }, optional: false, nullable: false
-
+          class ListEarningsResponseDataItemResourceFour < Internal::Types::Model
             field :created_at, -> { String }, optional: false, nullable: false
 
             field :id, -> { String }, optional: false, nullable: false
 
-            field :object, -> { Whop_sdk::Partners::Businesses::Earnings::Types::ListEarningsResponseDataItemResourceFiveObject }, optional: false, nullable: false
+            field :object, -> { Whop_sdk::Partners::Businesses::Earnings::Types::ListEarningsResponseDataItemResourceFourObject }, optional: false, nullable: false
           end
         end
       end

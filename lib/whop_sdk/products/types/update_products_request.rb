@@ -24,6 +24,8 @@ module Whop_sdk
 
         field :send_welcome_message, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
+        field :tax_category, -> { Whop_sdk::Products::Types::UpdateProductsRequestTaxCategory }, optional: true, nullable: false
+
         field :title, -> { String }, optional: true, nullable: false
 
         field :visibility, -> { String }, optional: true, nullable: false

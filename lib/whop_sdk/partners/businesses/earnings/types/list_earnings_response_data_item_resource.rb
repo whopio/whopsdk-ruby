@@ -7,8 +7,9 @@ module Whop_sdk
         module Types
           # The resource that generated the earning. For sales and ad spend earnings, it is the customer payment
           # receipt. For transfer earnings, it is the balance transfer. For withdrawal earnings, it is the withdrawal.
-          # For card interchange earnings, it is the card transaction. For fixed reward earnings, it is the qualifying
-          # reward. For business referral earnings, it is the referred partner business's own commission.
+          # For card interchange earnings, it is the card transaction. For Invest earnings, it is the trade. For fixed
+          # reward earnings, it is the qualifying reward. For business referral earnings, it is the referred partner
+          # business's own commission.
           class ListEarningsResponseDataItemResource < Internal::Types::Model
             extend Whop_sdk::Internal::Types::Union
 
@@ -20,11 +21,13 @@ module Whop_sdk
 
             member -> { Whop_sdk::Partners::Businesses::Earnings::Types::ListEarningsResponseDataItemResourceMerchantName }
 
+            member -> { Whop_sdk::Partners::Businesses::Earnings::Types::ListEarningsResponseDataItemResourceFour }
+
             member -> { Whop_sdk::Partners::Businesses::Earnings::Types::ListEarningsResponseDataItemResourceSlug }
 
-            member -> { Whop_sdk::Partners::Businesses::Earnings::Types::ListEarningsResponseDataItemResourceFive }
+            member -> { Whop_sdk::Partners::Businesses::Earnings::Types::ListEarningsResponseDataItemResourceSix }
 
-            member -> { Whop_sdk::Partners::Businesses::Earnings::Types::ListEarningsResponseDataItemResourceCreatedAt }
+            member -> { Whop_sdk::Partners::Businesses::Earnings::Types::ListEarningsResponseDataItemResourceIncomeSource }
           end
         end
       end

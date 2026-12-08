@@ -5,7 +5,7 @@ module Whop_sdk
     module Businesses
       module Earnings
         module Types
-          module ListEarningsResponseDataItemResourceCreatedAtIncomeSource
+          module ListEarningsResponseDataItemResourceIncomeSourceIncomeSource
             extend Whop_sdk::Internal::Types::Enum
 
             SALES = "sales"

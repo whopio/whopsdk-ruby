@@ -122,9 +122,9 @@ module Whop_sdk
       end
 
       # Evaluates experiments and feature flags for a subject and records an exposure. Pass `flag_key` to evaluate one
-      # flag, or omit it to evaluate every active flag in the account and related resource scope. Requires no
-      # authentication; when a credential resolves, its authentication method, API key ID, and signed-in user ID are
-      # recorded on the exposure event.
+      # flag, or `flag_keys` to evaluate several flags in one request. Omit both to evaluate every active flag in the
+      # account and related resource scope. Requires no authentication. When a credential resolves, the exposure event
+      # records its authentication method, API key ID, and signed-in user ID.
       #
       # @param request_options [Hash]
       # @param params [Hash]
@@ -136,6 +136,7 @@ module Whop_sdk
       # @option params [Whop_sdk::Types::ExposuresExperimentsRequestSubject, nil] :subject
       # @option params [Whop_sdk::Types::ExperimentResourceReference, nil] :related_resource
       # @option params [String, nil] :flag_key
+      # @option params [String, nil] :flag_keys
       # @option params [String, nil] :account_id
       # @option params [String, nil] :properties
       # @option params [Boolean, nil] :log_exposure
@@ -150,6 +151,7 @@ module Whop_sdk
         query_params["subject"] = params[:subject] if params.key?(:subject)
         query_params["related_resource"] = params[:related_resource] if params.key?(:related_resource)
         query_params["flag_key"] = params[:flag_key] if params.key?(:flag_key)
+        query_params["flag_keys"] = params[:flag_keys] if params.key?(:flag_keys)
         query_params["account_id"] = params[:account_id] if params.key?(:account_id)
         query_params["properties"] = params[:properties] if params.key?(:properties)
         query_params["log_exposure"] = params[:log_exposure] if params.key?(:log_exposure)

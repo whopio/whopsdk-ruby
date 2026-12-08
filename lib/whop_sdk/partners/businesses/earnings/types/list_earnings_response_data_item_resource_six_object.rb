@@ -5,10 +5,10 @@ module Whop_sdk
     module Businesses
       module Earnings
         module Types
-          module ListEarningsResponseDataItemResourceCreatedAtObject
+          module ListEarningsResponseDataItemResourceSixObject
             extend Whop_sdk::Internal::Types::Enum
 
-            COMMISSION = "commission"
+            PARTNER_REWARD = "partner_reward"
           end
         end
       end

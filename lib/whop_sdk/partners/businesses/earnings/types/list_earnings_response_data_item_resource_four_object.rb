@@ -5,10 +5,10 @@ module Whop_sdk
     module Businesses
       module Earnings
         module Types
-          module ListEarningsResponseDataItemResourceFiveObject
+          module ListEarningsResponseDataItemResourceFourObject
             extend Whop_sdk::Internal::Types::Enum
 
-            PARTNER_REWARD = "partner_reward"
+            TRADE = "trade"
           end
         end
       end

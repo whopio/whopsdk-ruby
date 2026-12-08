@@ -21,6 +21,8 @@ module Whop_sdk
 
       field :capabilities, -> { Whop_sdk::Types::AccountCapabilities }, optional: false, nullable: true
 
+      field :card_present_readiness, -> { Internal::Types::Array[Whop_sdk::Types::AccountCardPresentReadiness] }, optional: false, nullable: true
+
       field :cards, -> { Whop_sdk::Types::AccountCards }, optional: false, nullable: true
 
       field :collect_vat_id, -> { Internal::Types::Boolean }, optional: false, nullable: false

@@ -59,6 +59,7 @@ module Whop_sdk
       INTERNATIONAL_BANK_WIRE = "international_bank_wire"
       KAKAO_PAY = "kakao_pay"
       KLARNA = "klarna"
+      KLARNA_PAY_LATER = "klarna_pay_later"
       KLARNA_PAY_NOW = "klarna_pay_now"
       KONBINI = "konbini"
       KR_CARD = "kr_card"

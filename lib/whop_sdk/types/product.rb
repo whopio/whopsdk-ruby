@@ -59,6 +59,10 @@ module Whop_sdk
 
       field :route, -> { String }, optional: false, nullable: false
 
+      field :tax_category, -> { Whop_sdk::Types::ProductTaxCategory }, optional: false, nullable: true
+
+      field :tax_category_set_by, -> { Whop_sdk::Types::ProductTaxCategorySetBy }, optional: false, nullable: true
+
       field :title, -> { String }, optional: false, nullable: false
 
       field :updated_at, -> { String }, optional: false, nullable: false

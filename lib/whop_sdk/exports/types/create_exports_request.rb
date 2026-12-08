@@ -12,6 +12,8 @@ module Whop_sdk
 
         field :resource, -> { Whop_sdk::Exports::Types::CreateExportsRequestResource }, optional: false, nullable: false
 
+        field :send_email, -> { Internal::Types::Boolean }, optional: true, nullable: false
+
         field :timezone, -> { String }, optional: true, nullable: false
       end
     end

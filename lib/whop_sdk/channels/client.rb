@@ -39,6 +39,7 @@ module Whop_sdk
       # @option params [Boolean, nil] :pinned
       # @option params [Boolean, nil] :viewed
       # @option params [Boolean, nil] :requested
+      # @option params [Boolean, nil] :has_messages
       # @option params [Whop_sdk::Channels::Types::ListChannelsRequestOrder, nil] :order
       # @option params [Whop_sdk::Channels::Types::ListChannelsRequestIncludeMembers, nil] :include_members
       # @option params [Boolean, nil] :include_last_message
@@ -71,6 +72,7 @@ module Whop_sdk
         query_params["pinned"] = params[:pinned] if params.key?(:pinned)
         query_params["viewed"] = params[:viewed] if params.key?(:viewed)
         query_params["requested"] = params[:requested] if params.key?(:requested)
+        query_params["has_messages"] = params[:has_messages] if params.key?(:has_messages)
         query_params["order"] = params[:order] if params.key?(:order)
         query_params["include_members"] = params[:include_members] if params.key?(:include_members)
         query_params["include_last_message"] = params[:include_last_message] if params.key?(:include_last_message)

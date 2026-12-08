@@ -36,6 +36,8 @@ module Whop_sdk
 
         field :requested, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
+        field :has_messages, -> { Internal::Types::Boolean }, optional: true, nullable: false
+
         field :order, -> { Whop_sdk::Channels::Types::ListChannelsRequestOrder }, optional: true, nullable: false
 
         field :include_members, -> { Whop_sdk::Channels::Types::ListChannelsRequestIncludeMembers }, optional: true, nullable: false

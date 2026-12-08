@@ -13216,6 +13216,14 @@ client.channels.list(kind: ["private"])
 <dl>
 <dd>
 
+**has_messages:** `Internal::Types::Boolean` — `true` returns channels with a cached `last_message_at` timestamp. `false` returns channels without one. Omit to return both. Deleted or moderated messages may leave a timestamp. Pending messages may not set one.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **order:** `Whop_sdk::Channels::Types::ListChannelsRequestOrder` — The field to sort by. Defaults to `last_viewed_at` for community channels and `last_message_at` for private and support channels. Ties sort in a stable order. Cannot be supplied with updated_after.
     
 </dd>
@@ -13256,7 +13264,7 @@ client.channels.list(kind: ["private"])
 <dl>
 <dd>
 
-**updated_after:** `String` — Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, created_before, or created_after.
+**updated_after:** `String` — Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, has_messages, created_before, or created_after.
     
 </dd>
 </dl>

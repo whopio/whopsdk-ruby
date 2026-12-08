@@ -10,6 +10,8 @@ module Whop_sdk
         FROZEN = "frozen"
         CANCELED = "canceled"
         INVITED = "invited"
+        PENDING = "pending"
+        MANUAL_REVIEW = "manual_review"
         DENIED = "denied"
       end
     end

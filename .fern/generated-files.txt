@@ -3346,6 +3346,7 @@ lib/whop_sdk/types/external_account_connection_status.rb
 lib/whop_sdk/types/external_account_parent.rb
 lib/whop_sdk/types/external_account_parent_platform.rb
 lib/whop_sdk/types/external_account_platform.rb
+lib/whop_sdk/types/external_message.rb
 lib/whop_sdk/types/external_message_email.rb
 lib/whop_sdk/types/external_message_email_object.rb
 lib/whop_sdk/types/external_message_email_status.rb

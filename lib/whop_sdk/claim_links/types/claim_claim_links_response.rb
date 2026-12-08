@@ -7,6 +7,8 @@ module Whop_sdk
       class ClaimClaimLinksResponse < Internal::Types::Model
         field :amount, -> { String }, optional: false, nullable: false
 
+        field :claim_status, -> { Whop_sdk::ClaimLinks::Types::ClaimClaimLinksResponseClaimStatus }, optional: false, nullable: false
+
         field :claim_url, -> { String }, optional: false, nullable: true
 
         field :claimable, -> { Internal::Types::Boolean }, optional: false, nullable: false

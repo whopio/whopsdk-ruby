@@ -916,6 +916,7 @@ lib/whop_sdk/checkout_configurations/types/retrieve_checkout_configurations_resp
 lib/whop_sdk/claim_links/client.rb
 lib/whop_sdk/claim_links/types/claim_claim_links_request.rb
 lib/whop_sdk/claim_links/types/claim_claim_links_response.rb
+lib/whop_sdk/claim_links/types/claim_claim_links_response_claim_status.rb
 lib/whop_sdk/claim_links/types/claim_claim_links_response_object.rb
 lib/whop_sdk/claim_links/types/claim_claim_links_response_sender.rb
 lib/whop_sdk/claim_links/types/claim_claim_links_response_sender_account.rb

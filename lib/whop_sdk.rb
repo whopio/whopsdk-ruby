@@ -840,6 +840,7 @@ require_relative "whop_sdk/claim_links/types/retrieve_claim_links_response_sende
 require_relative "whop_sdk/claim_links/types/retrieve_claim_links_response_source"
 require_relative "whop_sdk/claim_links/types/retrieve_claim_links_response_status"
 require_relative "whop_sdk/claim_links/types/retrieve_claim_links_response"
+require_relative "whop_sdk/claim_links/types/claim_claim_links_response_claim_status"
 require_relative "whop_sdk/claim_links/types/claim_claim_links_response_object"
 require_relative "whop_sdk/claim_links/types/claim_claim_links_response_sender_account"
 require_relative "whop_sdk/claim_links/types/claim_claim_links_response_sender_user"

@@ -13,11 +13,7 @@ module Whop_sdk
 
       field :id, -> { String }, optional: false, nullable: false
 
-      field :line_items, -> { Internal::Types::Array[Whop_sdk::Types::ShipmentLineItem] }, optional: false, nullable: false
-
-      field :membership_id, -> { String }, optional: false, nullable: true
-
-      field :payment_ids, -> { Internal::Types::Array[String] }, optional: false, nullable: false
+      field :payment_id, -> { String }, optional: false, nullable: false
 
       field :product, -> { Whop_sdk::Types::ShipmentProduct }, optional: false, nullable: true
 

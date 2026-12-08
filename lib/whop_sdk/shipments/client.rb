@@ -27,7 +27,6 @@ module Whop_sdk
       # @option params [String, nil] :account_id
       # @option params [Whop_sdk::Shipments::Types::ListShipmentsRequestStatus, nil] :status
       # @option params [String, nil] :payment_id
-      # @option params [String, nil] :membership_id
       # @option params [String, nil] :user_id
       # @option params [String, nil] :created_before
       # @option params [String, nil] :created_after
@@ -41,7 +40,6 @@ module Whop_sdk
       # @example
       #   client.shipments.list(
       #     payment_id: ["pay_xxxxxxxxxxxxxx"],
-      #     membership_id: "mem_xxxxxxxxxxxxxx",
       #     user_id: "me"
       #   )
       #
@@ -52,7 +50,6 @@ module Whop_sdk
         query_params["account_id"] = params[:account_id] if params.key?(:account_id)
         query_params["status"] = params[:status] if params.key?(:status)
         query_params["payment_id"] = params[:payment_id] if params.key?(:payment_id)
-        query_params["membership_id"] = params[:membership_id] if params.key?(:membership_id)
         query_params["user_id"] = params[:user_id] if params.key?(:user_id)
         query_params["created_before"] = params[:created_before] if params.key?(:created_before)
         query_params["created_after"] = params[:created_after] if params.key?(:created_after)
@@ -92,14 +89,7 @@ module Whop_sdk
         end
       end
 
-      # Ships one box with a carrier tracking number and starts tracking it. The box carries the named lines, such as
-      # part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one
-      # membership, or one payment without a membership. The shipment lists each payment it carries in `payment_ids`.
-      # When the account already has a box with this tracking number on the same order, the lines join that shipment.
-      # For a line that shipment already carries, a request without `quantity` adds the units left to ship. A request
-      # with `quantity` leaves that line as it is, so a repeated request changes nothing. To change a line's units,
-      # update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number
-      # can cover up to 50 orders. A line item whose `id` is `null` can't be shipped.
+      # Attaches a carrier tracking number to a payment and begins tracking it, up to 50 orders per tracking number.
       #
       # @param request_options [Hash]
       # @param params [Whop_sdk::Shipments::Types::CreateShipmentsRequest]
@@ -111,9 +101,7 @@ module Whop_sdk
       #
       # @example
       #   client.shipments.create(
-      #     line_items: [{
-      #       line_item_id: "li_xxxxxxxxxxxxxx"
-      #     }],
+      #     payment_id: "pay_xxxxxxxxxxxxxx",
       #     tracking_number: "1Z999AA10123456784"
       #   )
       #
@@ -225,9 +213,7 @@ module Whop_sdk
         end
       end
 
-      # Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier.
-      # It is refused when another shipment of the same order already has that number. One tracking number can cover up
-      # to 50 orders. Pass `line_items` to replace what the box carries.
+      # Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number.
       #
       # @param request_options [Hash]
       # @param params [Whop_sdk::Shipments::Types::UpdateShipmentsRequest]
@@ -239,7 +225,10 @@ module Whop_sdk
       # @option params [String] :id
       #
       # @example
-      #   client.shipments.update(id: "id")
+      #   client.shipments.update(
+      #     id: "id",
+      #     tracking_number: "9400111899223456789012"
+      #   )
       #
       # @return [Whop_sdk::Types::Shipment]
       def update(request_options: {}, **params)

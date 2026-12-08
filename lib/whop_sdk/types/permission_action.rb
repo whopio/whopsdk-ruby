@@ -183,6 +183,7 @@ module Whop_sdk
       PARTNER_COMMISSION_ADVANCE_ACCEPT = "partner:commission_advance:accept"
       PARTNER_COMMISSION_ADVANCE_UPDATE = "partner:commission_advance:update"
       PARTNER_CREATE = "partner:create"
+      PARTNER_DEAL_PARTICIPANTS_UPDATE = "partner:deal_participants:update"
       PARTNER_EMAIL_READ = "partner:email:read"
       PARTNER_FEES_UPDATE = "partner:fees:update"
       PARTNER_HANDOFF = "partner:handoff"

@@ -7,9 +7,9 @@ module Whop_sdk
     class StatsReportValue < Internal::Types::Model
       extend Whop_sdk::Internal::Types::Union
 
-      member -> { Whop_sdk::Types::StatsPropertyValue }
-
       member -> { Whop_sdk::Types::Money }
+
+      member -> { Whop_sdk::Types::StatsPropertyValue }
 
       member -> { Integer }
     end

@@ -96,6 +96,7 @@ Whop_sdk::Stats::Reports::Client.class_eval do
   # @option params [String, nil] :to
   # @option params [Whop_sdk::Stats::Reports::Types::BuildReportsRequestCompareTo, nil] :compare_to
   # @option params [String, nil] :breakdown_by
+  # @option params [Integer, nil] :breakdown_limit
   # @option params [String, nil] :window
   # @option params [Whop_sdk::Stats::Reports::Types::BuildReportsRequestAggregation, nil] :aggregation
   # @option params [String, nil] :interval
@@ -138,6 +139,7 @@ Whop_sdk::Stats::Reports::Client.class_eval do
   # @option params [String, nil] :to
   # @option params [Whop_sdk::Stats::Reports::Types::BuildReportsRequestCompareTo, nil] :compare_to
   # @option params [String, nil] :breakdown_by
+  # @option params [Integer, nil] :breakdown_limit
   # @option params [String, nil] :window
   # @option params [Whop_sdk::Stats::Reports::Types::BuildReportsRequestAggregation, nil] :aggregation
   # @option params [String, nil] :interval
@@ -262,6 +264,7 @@ Whop_sdk::Stats::TimeSeries::Client.class_eval do
   # @option params [String, nil] :to
   # @option params [Whop_sdk::Stats::TimeSeries::Types::BuildTimeSeriesRequestCompareTo, nil] :compare_to
   # @option params [String, nil] :breakdown_by
+  # @option params [Integer, nil] :breakdown_limit
   # @option params [String, nil] :window
   # @option params [Whop_sdk::Stats::TimeSeries::Types::BuildTimeSeriesRequestInterval] :interval
   #
@@ -299,6 +302,7 @@ Whop_sdk::Stats::TimeSeries::Client.class_eval do
   # @option params [String, nil] :to
   # @option params [Whop_sdk::Stats::TimeSeries::Types::BuildTimeSeriesRequestCompareTo, nil] :compare_to
   # @option params [String, nil] :breakdown_by
+  # @option params [Integer, nil] :breakdown_limit
   # @option params [String, nil] :window
   # @option params [Whop_sdk::Stats::TimeSeries::Types::BuildTimeSeriesRequestInterval] :interval
   #

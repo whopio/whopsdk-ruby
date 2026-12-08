@@ -59,6 +59,8 @@ module Whop_sdk
 
       field :payment_method_id, -> { String }, optional: false, nullable: true
 
+      field :pdf_download_url, -> { String }, optional: false, nullable: true
+
       field :quote, -> { Whop_sdk::Types::InvoiceQuote }, optional: false, nullable: true
 
       field :recipient_emails, -> { Internal::Types::Array[String] }, optional: false, nullable: false

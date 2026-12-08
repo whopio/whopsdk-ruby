@@ -36,6 +36,7 @@ module Whop_sdk
         # @option params [String, nil] :to
         # @option params [Whop_sdk::Stats::TimeSeries::Types::BuildTimeSeriesRequestCompareTo, nil] :compare_to
         # @option params [String, nil] :breakdown_by
+        # @option params [Integer, nil] :breakdown_limit
         # @option params [String, nil] :window
         # @option params [Whop_sdk::Stats::TimeSeries::Types::BuildTimeSeriesRequestInterval] :interval
         #
@@ -59,6 +60,7 @@ module Whop_sdk
           query_params["to"] = params[:to] if params.key?(:to)
           query_params["compare_to"] = params[:compare_to] if params.key?(:compare_to)
           query_params["breakdown_by"] = params[:breakdown_by] if params.key?(:breakdown_by)
+          query_params["breakdown_limit"] = params[:breakdown_limit] if params.key?(:breakdown_limit)
           query_params["window"] = params[:window] if params.key?(:window)
           query_params["interval"] = params[:interval] if params.key?(:interval)
 

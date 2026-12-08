@@ -25,6 +25,8 @@ module Whop_sdk
 
           field :breakdown_by, -> { String }, optional: true, nullable: false
 
+          field :breakdown_limit, -> { Integer }, optional: true, nullable: false
+
           field :window, -> { String }, optional: true, nullable: false
 
           field :interval, -> { Whop_sdk::Stats::TimeSeries::Types::BuildTimeSeriesRequestInterval }, optional: false, nullable: false

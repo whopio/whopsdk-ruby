@@ -6,6 +6,8 @@ module Whop_sdk
       class UpdateAdCampaignsRequest < Internal::Types::Model
         field :id, -> { String }, optional: false, nullable: false
 
+        field :allows_optimizations, -> { Internal::Types::Boolean }, optional: true, nullable: false
+
         field :budget_amount, -> { Integer }, optional: true, nullable: false
 
         field :budget_amount_local, -> { Integer }, optional: true, nullable: false

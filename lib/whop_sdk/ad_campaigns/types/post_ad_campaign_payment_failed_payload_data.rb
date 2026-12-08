@@ -8,6 +8,8 @@ module Whop_sdk
 
         field :account_ads_certifications, -> { Internal::Types::Array[Whop_sdk::Types::AdsCertification] }, optional: false, nullable: false
 
+        field :allows_optimizations, -> { Internal::Types::Boolean }, optional: false, nullable: false
+
         field :budget_amount, -> { Integer }, optional: false, nullable: true
 
         field :budget_amount_local, -> { Integer }, optional: false, nullable: true

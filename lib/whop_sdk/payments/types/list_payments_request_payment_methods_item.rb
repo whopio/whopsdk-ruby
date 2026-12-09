@@ -63,6 +63,8 @@ module Whop_sdk
         ALIPAY = "alipay"
         ALIPAYHK = "alipayhk"
         ALMA = "alma"
+        ALMA3X = "alma_3x"
+        ALMA4X = "alma_4x"
         AMAZON_PAY = "amazon_pay"
         APPLE = "apple"
         APPLE_PAY = "apple_pay"

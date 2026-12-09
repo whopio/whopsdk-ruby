@@ -35,6 +35,8 @@ module Whop_sdk
       CARD_INSTALLMENTS_TWELVE = "card_installments_twelve"
       ONEY3X = "oney_3x"
       ONEY4X = "oney_4x"
+      ALMA3X = "alma_3x"
+      ALMA4X = "alma_4x"
       KLARNA_PAY_NOW = "klarna_pay_now"
       US_BANK_ACCOUNT = "us_bank_account"
       SEPA_DEBIT = "sepa_debit"

@@ -9,6 +9,8 @@ module Whop_sdk
       AFFIRM = "affirm"
       AFTERPAY_CLEARPAY = "afterpay_clearpay"
       ALMA = "alma"
+      ALMA3X = "alma_3x"
+      ALMA4X = "alma_4x"
       BILLIE = "billie"
       CAPCHASE_PAY = "capchase_pay"
       CLARITYPAY = "claritypay"

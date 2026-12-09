@@ -14,6 +14,7 @@ module Whop_sdk
       ADDI = "addi"
       KLARNA = "klarna"
       ONEY = "oney"
+      ALMA = "alma"
       SPLITIT = "splitit"
       CLARITYPAY = "claritypay"
       FLEX_PAY = "flex_pay"

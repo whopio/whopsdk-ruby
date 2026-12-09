@@ -11,7 +11,6 @@ module Whop_sdk
         QUOTES = "quotes"
         INVOICES = "invoices"
         SUBSCRIPTIONS = "subscriptions"
-        PAYMENT_METHODS = "payment_methods"
       end
     end
   end

@@ -9,7 +9,6 @@ module Whop_sdk
       HOUSECALL_PRO = "housecall_pro"
       SERVICETITAN = "servicetitan"
       CSV_CUSTOMERS = "csv_customers"
-      STRIPE = "stripe"
       SHOPIFY = "shopify"
       WOOCOMMERCE = "woocommerce"
       GUMROAD = "gumroad"

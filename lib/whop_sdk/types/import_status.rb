@@ -8,7 +8,6 @@ module Whop_sdk
       PREVIEWING = "previewing"
       READY = "ready"
       RUNNING = "running"
-      AWAITING_TRANSFER = "awaiting_transfer"
       COMPLETED = "completed"
       FAILED = "failed"
     end

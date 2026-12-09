@@ -58,15 +58,6 @@ module Whop_sdk
         @cursor = extract_cursor(fetched_page)
         fetched_page
       end
-
-      private def extract_cursor(page)
-        return page.send(@cursor_field) if page.respond_to?(@cursor_field)
-
-        page_info = page.respond_to?(:page_info) ? page.page_info : nil
-        return page_info.send(@cursor_field) if page_info.respond_to?(@cursor_field)
-
-        nil
-      end
     end
   end
 end

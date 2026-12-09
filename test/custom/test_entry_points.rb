@@ -16,6 +16,10 @@ module Whop_sdk
       assert_respond_to Whop_sdk::Live, :backoff_seconds
     end
 
+    def test_require_reaches_the_cursor_reader_the_patched_iterator_calls
+      assert Whop_sdk::Internal::CursorPageIterator.private_method_defined?(:extract_cursor)
+    end
+
     def test_the_gemspec_declares_the_gems_the_helpers_require
       assert_equal %w[jwt standardwebhooks], GEMSPEC.runtime_dependencies.map(&:name).sort
     end

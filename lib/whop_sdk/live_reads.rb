@@ -15,7 +15,8 @@ Whop_sdk::Stats::Cohorts::Client.class_eval do
   # @option request_options [Hash{String => Object}] :additional_query_parameters
   # @option request_options [Hash{String => Object}] :additional_body_parameters
   # @option request_options [Integer] :timeout_in_seconds
-  # @option params [String] :metrics
+  # @option params [String] :metric
+  # @option params [String, nil] :additional_metrics
   # @option params [Whop_sdk::Stats::Cohorts::Types::BuildCohortsRequestMode, nil] :mode
   # @option params [String, nil] :account_id
   # @option params [String, nil] :user_id
@@ -50,7 +51,8 @@ Whop_sdk::Stats::Cohorts::Client.class_eval do
   # @option request_options [Hash{String => Object}] :additional_query_parameters
   # @option request_options [Hash{String => Object}] :additional_body_parameters
   # @option request_options [Integer] :timeout_in_seconds
-  # @option params [String] :metrics
+  # @option params [String] :metric
+  # @option params [String, nil] :additional_metrics
   # @option params [Whop_sdk::Stats::Cohorts::Types::BuildCohortsRequestMode, nil] :mode
   # @option params [String, nil] :account_id
   # @option params [String, nil] :user_id
@@ -86,7 +88,8 @@ Whop_sdk::Stats::Reports::Client.class_eval do
   # @option request_options [Hash{String => Object}] :additional_query_parameters
   # @option request_options [Hash{String => Object}] :additional_body_parameters
   # @option request_options [Integer] :timeout_in_seconds
-  # @option params [String] :metrics
+  # @option params [String] :metric
+  # @option params [String, nil] :additional_metrics
   # @option params [Whop_sdk::Stats::Reports::Types::BuildReportsRequestMode, nil] :mode
   # @option params [String, nil] :account_id
   # @option params [String, nil] :account_ids
@@ -129,7 +132,8 @@ Whop_sdk::Stats::Reports::Client.class_eval do
   # @option request_options [Hash{String => Object}] :additional_query_parameters
   # @option request_options [Hash{String => Object}] :additional_body_parameters
   # @option request_options [Integer] :timeout_in_seconds
-  # @option params [String] :metrics
+  # @option params [String] :metric
+  # @option params [String, nil] :additional_metrics
   # @option params [Whop_sdk::Stats::Reports::Types::BuildReportsRequestMode, nil] :mode
   # @option params [String, nil] :account_id
   # @option params [String, nil] :account_ids
@@ -254,7 +258,8 @@ Whop_sdk::Stats::TimeSeries::Client.class_eval do
   # @option request_options [Hash{String => Object}] :additional_query_parameters
   # @option request_options [Hash{String => Object}] :additional_body_parameters
   # @option request_options [Integer] :timeout_in_seconds
-  # @option params [String] :metrics
+  # @option params [String] :metric
+  # @option params [String, nil] :additional_metrics
   # @option params [Whop_sdk::Stats::TimeSeries::Types::BuildTimeSeriesRequestMode, nil] :mode
   # @option params [String, nil] :account_id
   # @option params [String, nil] :account_ids
@@ -292,7 +297,8 @@ Whop_sdk::Stats::TimeSeries::Client.class_eval do
   # @option request_options [Hash{String => Object}] :additional_query_parameters
   # @option request_options [Hash{String => Object}] :additional_body_parameters
   # @option request_options [Integer] :timeout_in_seconds
-  # @option params [String] :metrics
+  # @option params [String] :metric
+  # @option params [String, nil] :additional_metrics
   # @option params [Whop_sdk::Stats::TimeSeries::Types::BuildTimeSeriesRequestMode, nil] :mode
   # @option params [String, nil] :account_id
   # @option params [String, nil] :account_ids

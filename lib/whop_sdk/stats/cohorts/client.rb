@@ -15,9 +15,9 @@ module Whop_sdk
           @environment = environment
         end
 
-        # Builds cohorts of the metrics you name. A cohort is the owners whose anchor falls in the same interval. Each
-        # point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List
-        # the anchors and intervals of each metric with `GET /stats`.
+        # Builds cohorts of the metric in the path and any `additional_metrics`. A cohort is the owners whose anchor
+        # falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since
+        # the start of the cohort. List the anchors and intervals of each metric with `GET /stats`.
         #
         # @param request_options [Hash]
         # @param params [Hash]
@@ -26,7 +26,8 @@ module Whop_sdk
         # @option request_options [Hash{String => Object}] :additional_query_parameters
         # @option request_options [Hash{String => Object}] :additional_body_parameters
         # @option request_options [Integer] :timeout_in_seconds
-        # @option params [String] :metrics
+        # @option params [String] :metric
+        # @option params [String, nil] :additional_metrics
         # @option params [Whop_sdk::Stats::Cohorts::Types::BuildCohortsRequestMode, nil] :mode
         # @option params [String, nil] :account_id
         # @option params [String, nil] :user_id
@@ -39,7 +40,7 @@ module Whop_sdk
         #
         # @example
         #   client.stats.cohorts.build(
-        #     metrics: "metrics",
+        #     metric: "metric",
         #     anchor: "first_network_volume_usd",
         #     interval: "day",
         #     ages: "0,1,2,3,6"
@@ -49,7 +50,7 @@ module Whop_sdk
         def build(request_options: {}, **params)
           params = Whop_sdk::Internal::Types::Utils.normalize_keys(params)
           query_params = {}
-          query_params["metrics"] = params[:metrics] if params.key?(:metrics)
+          query_params["additional_metrics"] = params[:additional_metrics] if params.key?(:additional_metrics)
           query_params["mode"] = params[:mode] if params.key?(:mode)
           query_params["account_id"] = params[:account_id] if params.key?(:account_id)
           query_params["user_id"] = params[:user_id] if params.key?(:user_id)
@@ -63,7 +64,7 @@ module Whop_sdk
           request = Whop_sdk::Internal::JSON::Request.new(
             base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
             method: "GET",
-            path: "stats/cohorts",
+            path: "stats/#{URI.encode_uri_component(params[:metric].to_s)}/cohorts",
             query: query_params,
             request_options: request_options
           )

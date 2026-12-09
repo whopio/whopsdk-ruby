@@ -14,8 +14,9 @@ module Whop_sdk
         @environment = environment
       end
 
-      # Lists the metrics that `GET /stats/time_series`, `GET /stats/reports` and `GET /stats/cohorts` read, with the
-      # unit, intervals, aggregations, properties, modes and cohort anchors of each.
+      # Lists the metrics that `GET /stats/{metric}/time_series`, `GET /stats/{metric}/reports` and `GET
+      # /stats/{metric}/cohorts` read, with the unit, intervals, aggregations, properties, modes and cohort anchors of
+      # each.
       #
       # @param request_options [Hash]
       # @param _params [Hash]
@@ -266,11 +267,6 @@ module Whop_sdk
         end
       end
 
-      # @return [Whop_sdk::Cohorts::Client]
-      def cohorts
-        @cohorts ||= Whop_sdk::Stats::Cohorts::Client.new(client: @client, base_url: @base_url, environment: @environment)
-      end
-
       # @return [Whop_sdk::Reports::Client]
       def reports
         @reports ||= Whop_sdk::Stats::Reports::Client.new(client: @client, base_url: @base_url, environment: @environment)
@@ -279,6 +275,11 @@ module Whop_sdk
       # @return [Whop_sdk::TimeSeries::Client]
       def time_series
         @time_series ||= Whop_sdk::Stats::TimeSeries::Client.new(client: @client, base_url: @base_url, environment: @environment)
+      end
+
+      # @return [Whop_sdk::Cohorts::Client]
+      def cohorts
+        @cohorts ||= Whop_sdk::Stats::Cohorts::Client.new(client: @client, base_url: @base_url, environment: @environment)
       end
     end
   end

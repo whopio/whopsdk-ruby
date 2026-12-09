@@ -5,7 +5,9 @@ module Whop_sdk
     module Reports
       module Types
         class BuildReportsRequest < Internal::Types::Model
-          field :metrics, -> { String }, optional: false, nullable: false
+          field :metric, -> { String }, optional: false, nullable: false
+
+          field :additional_metrics, -> { String }, optional: true, nullable: false
 
           field :mode, -> { Whop_sdk::Stats::Reports::Types::BuildReportsRequestMode }, optional: true, nullable: false
 

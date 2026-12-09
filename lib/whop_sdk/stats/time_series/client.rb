@@ -15,76 +15,6 @@ module Whop_sdk
           @environment = environment
         end
 
-        # Builds a time series of the metrics you name. Each period has one row for each interval. With `breakdown_by`,
-        # each period has one row for each interval and value of the property. To get one value for each metric over the
-        # period, use `GET /stats/reports`.
-        #
-        # @param request_options [Hash]
-        # @param params [Hash]
-        # @option request_options [String] :base_url
-        # @option request_options [Hash{String => Object}] :additional_headers
-        # @option request_options [Hash{String => Object}] :additional_query_parameters
-        # @option request_options [Hash{String => Object}] :additional_body_parameters
-        # @option request_options [Integer] :timeout_in_seconds
-        # @option params [String] :metrics
-        # @option params [Whop_sdk::Stats::TimeSeries::Types::BuildTimeSeriesRequestMode, nil] :mode
-        # @option params [String, nil] :account_id
-        # @option params [String, nil] :account_ids
-        # @option params [String, nil] :user_id
-        # @option params [String, nil] :period
-        # @option params [String, nil] :from
-        # @option params [String, nil] :to
-        # @option params [Whop_sdk::Stats::TimeSeries::Types::BuildTimeSeriesRequestCompareTo, nil] :compare_to
-        # @option params [String, nil] :breakdown_by
-        # @option params [Integer, nil] :breakdown_limit
-        # @option params [String, nil] :window
-        # @option params [Whop_sdk::Stats::TimeSeries::Types::BuildTimeSeriesRequestInterval] :interval
-        #
-        # @example
-        #   client.stats.time_series.build(
-        #     metrics: "metrics",
-        #     interval: "hour"
-        #   )
-        #
-        # @return [Whop_sdk::Stats::TimeSeries::Types::BuildTimeSeriesResponse]
-        def build(request_options: {}, **params)
-          params = Whop_sdk::Internal::Types::Utils.normalize_keys(params)
-          query_params = {}
-          query_params["metrics"] = params[:metrics] if params.key?(:metrics)
-          query_params["mode"] = params[:mode] if params.key?(:mode)
-          query_params["account_id"] = params[:account_id] if params.key?(:account_id)
-          query_params["account_ids"] = params[:account_ids] if params.key?(:account_ids)
-          query_params["user_id"] = params[:user_id] if params.key?(:user_id)
-          query_params["period"] = params[:period] if params.key?(:period)
-          query_params["from"] = params[:from] if params.key?(:from)
-          query_params["to"] = params[:to] if params.key?(:to)
-          query_params["compare_to"] = params[:compare_to] if params.key?(:compare_to)
-          query_params["breakdown_by"] = params[:breakdown_by] if params.key?(:breakdown_by)
-          query_params["breakdown_limit"] = params[:breakdown_limit] if params.key?(:breakdown_limit)
-          query_params["window"] = params[:window] if params.key?(:window)
-          query_params["interval"] = params[:interval] if params.key?(:interval)
-
-          request = Whop_sdk::Internal::JSON::Request.new(
-            base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
-            method: "GET",
-            path: "stats/time_series",
-            query: query_params,
-            request_options: request_options
-          )
-          begin
-            response = @client.send(request)
-          rescue Net::HTTPRequestTimeout
-            raise Whop_sdk::Errors::TimeoutError
-          end
-          code = response.code.to_i
-          if code.between?(200, 299)
-            (response.body.to_s.empty? ? nil : Whop_sdk::Stats::TimeSeries::Types::BuildTimeSeriesResponse.load(response.body))
-          else
-            error_class = Whop_sdk::Errors::ResponseError.subclass_for_code(code)
-            raise error_class.new(response.body, code: code)
-          end
-        end
-
         # Retrieves a metric as a series of points over a time range for an account or user. For an aggregate that is
         # not bucketed over time, use a report from `GET /stats/reports`. The `market_prices` metric and `mode=public`
         # reads are public and require no authentication. Each metric takes its own scope: most need `stats:read`, the
@@ -300,6 +230,77 @@ module Whop_sdk
           code = response.code.to_i
           if code.between?(200, 299)
             (response.body.to_s.empty? ? nil : Whop_sdk::Stats::TimeSeries::Types::RetrieveTimeSeriesResponse.load(response.body))
+          else
+            error_class = Whop_sdk::Errors::ResponseError.subclass_for_code(code)
+            raise error_class.new(response.body, code: code)
+          end
+        end
+
+        # Builds a time series of the metric in the path and any `additional_metrics`. Each period has one row for each
+        # interval. With `breakdown_by`, each period has one row for each interval and value of the property. To get one
+        # value for each metric over the period, use `GET /stats/{metric}/reports`.
+        #
+        # @param request_options [Hash]
+        # @param params [Hash]
+        # @option request_options [String] :base_url
+        # @option request_options [Hash{String => Object}] :additional_headers
+        # @option request_options [Hash{String => Object}] :additional_query_parameters
+        # @option request_options [Hash{String => Object}] :additional_body_parameters
+        # @option request_options [Integer] :timeout_in_seconds
+        # @option params [String] :metric
+        # @option params [String, nil] :additional_metrics
+        # @option params [Whop_sdk::Stats::TimeSeries::Types::BuildTimeSeriesRequestMode, nil] :mode
+        # @option params [String, nil] :account_id
+        # @option params [String, nil] :account_ids
+        # @option params [String, nil] :user_id
+        # @option params [String, nil] :period
+        # @option params [String, nil] :from
+        # @option params [String, nil] :to
+        # @option params [Whop_sdk::Stats::TimeSeries::Types::BuildTimeSeriesRequestCompareTo, nil] :compare_to
+        # @option params [String, nil] :breakdown_by
+        # @option params [Integer, nil] :breakdown_limit
+        # @option params [String, nil] :window
+        # @option params [Whop_sdk::Stats::TimeSeries::Types::BuildTimeSeriesRequestInterval] :interval
+        #
+        # @example
+        #   client.stats.time_series.build(
+        #     metric: "metric",
+        #     interval: "hour"
+        #   )
+        #
+        # @return [Whop_sdk::Stats::TimeSeries::Types::BuildTimeSeriesResponse]
+        def build(request_options: {}, **params)
+          params = Whop_sdk::Internal::Types::Utils.normalize_keys(params)
+          query_params = {}
+          query_params["additional_metrics"] = params[:additional_metrics] if params.key?(:additional_metrics)
+          query_params["mode"] = params[:mode] if params.key?(:mode)
+          query_params["account_id"] = params[:account_id] if params.key?(:account_id)
+          query_params["account_ids"] = params[:account_ids] if params.key?(:account_ids)
+          query_params["user_id"] = params[:user_id] if params.key?(:user_id)
+          query_params["period"] = params[:period] if params.key?(:period)
+          query_params["from"] = params[:from] if params.key?(:from)
+          query_params["to"] = params[:to] if params.key?(:to)
+          query_params["compare_to"] = params[:compare_to] if params.key?(:compare_to)
+          query_params["breakdown_by"] = params[:breakdown_by] if params.key?(:breakdown_by)
+          query_params["breakdown_limit"] = params[:breakdown_limit] if params.key?(:breakdown_limit)
+          query_params["window"] = params[:window] if params.key?(:window)
+          query_params["interval"] = params[:interval] if params.key?(:interval)
+
+          request = Whop_sdk::Internal::JSON::Request.new(
+            base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
+            method: "GET",
+            path: "stats/#{URI.encode_uri_component(params[:metric].to_s)}/time_series",
+            query: query_params,
+            request_options: request_options
+          )
+          begin
+            response = @client.send(request)
+          rescue Net::HTTPRequestTimeout
+            raise Whop_sdk::Errors::TimeoutError
+          end
+          code = response.code.to_i
+          if code.between?(200, 299)
+            (response.body.to_s.empty? ? nil : Whop_sdk::Stats::TimeSeries::Types::BuildTimeSeriesResponse.load(response.body))
           else
             error_class = Whop_sdk::Errors::ResponseError.subclass_for_code(code)
             raise error_class.new(response.body, code: code)

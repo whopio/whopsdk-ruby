@@ -3,7 +3,9 @@
 module Whop_sdk
   module Types
     class DomainPixel < Internal::Types::Model
-      field :state, -> { Whop_sdk::Types::DomainPixelState }, optional: false, nullable: false
+      field :audit, -> { Whop_sdk::Types::DomainPixelAudit }, optional: false, nullable: true
+
+      field :state, -> { Whop_sdk::Types::DomainPixelState }, optional: false, nullable: true
     end
   end
 end

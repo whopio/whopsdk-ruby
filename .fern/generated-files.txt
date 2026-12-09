@@ -1070,6 +1070,7 @@ lib/whop_sdk/domains/types/create_domains_request_website.rb
 lib/whop_sdk/domains/types/delete_domains_request.rb
 lib/whop_sdk/domains/types/list_domains_request.rb
 lib/whop_sdk/domains/types/list_domains_request_apple_pay.rb
+lib/whop_sdk/domains/types/list_domains_request_audit_type.rb
 lib/whop_sdk/domains/types/list_domains_request_direction.rb
 lib/whop_sdk/domains/types/list_domains_request_email.rb
 lib/whop_sdk/domains/types/list_domains_request_order.rb
@@ -3270,6 +3271,11 @@ lib/whop_sdk/types/domain_list_item.rb
 lib/whop_sdk/types/domain_list_item_status.rb
 lib/whop_sdk/types/domain_owner.rb
 lib/whop_sdk/types/domain_pixel.rb
+lib/whop_sdk/types/domain_pixel_audit.rb
+lib/whop_sdk/types/domain_pixel_audit_fix.rb
+lib/whop_sdk/types/domain_pixel_audit_recording.rb
+lib/whop_sdk/types/domain_pixel_audit_status.rb
+lib/whop_sdk/types/domain_pixel_audit_verdict.rb
 lib/whop_sdk/types/domain_pixel_state.rb
 lib/whop_sdk/types/domain_platform.rb
 lib/whop_sdk/types/domain_platform_state.rb

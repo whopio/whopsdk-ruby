@@ -18244,6 +18244,14 @@ client.domains.list(tlds: ["com"])
 <dl>
 <dd>
 
+**audit_type:** `Whop_sdk::Domains::Types::ListDomainsRequestAuditType` — Only domains with a finished audit of this kind, such as `pixel`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **request_options:** `Whop_sdk::Domains::RequestOptions` 
     
 </dd>
@@ -18678,7 +18686,7 @@ client.domains.update(id: "id")
 <dl>
 <dd>
 
-Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. Returns the domain as saved; retrieve it again to see the result.
+Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. When the domain has a pixel audit, it also starts a new audit of its site. A site is audited at most once an hour, as `pixel.audit.next_check_at` shows. Returns the domain as saved. Retrieve it again to see the result. With `domain:read` instead of `domain:manage`, it only starts the pixel audit.
 </dd>
 </dl>
 </dd>

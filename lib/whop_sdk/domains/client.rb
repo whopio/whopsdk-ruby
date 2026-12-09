@@ -47,6 +47,7 @@ module Whop_sdk
       # @option params [Whop_sdk::Domains::Types::ListDomainsRequestPixel, nil] :pixel
       # @option params [Whop_sdk::Domains::Types::ListDomainsRequestEmail, nil] :email
       # @option params [Whop_sdk::Domains::Types::ListDomainsRequestTransfer, nil] :transfer
+      # @option params [Whop_sdk::Domains::Types::ListDomainsRequestAuditType, nil] :audit_type
       #
       # @example
       #   client.domains.list(tlds: ["com"])
@@ -76,6 +77,7 @@ module Whop_sdk
         query_params["pixel"] = params[:pixel] if params.key?(:pixel)
         query_params["email"] = params[:email] if params.key?(:email)
         query_params["transfer"] = params[:transfer] if params.key?(:transfer)
+        query_params["audit_type"] = params[:audit_type] if params.key?(:audit_type)
 
         Whop_sdk::Internal::CursorItemIterator.new(
           cursor_field: :end_cursor,
@@ -282,8 +284,10 @@ module Whop_sdk
         end
       end
 
-      # Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. Returns
-      # the domain as saved; retrieve it again to see the result.
+      # Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. When the
+      # domain has a pixel audit, it also starts a new audit of its site. A site is audited at most once an hour, as
+      # `pixel.audit.next_check_at` shows. Returns the domain as saved. Retrieve it again to see the result. With
+      # `domain:read` instead of `domain:manage`, it only starts the pixel audit.
       #
       # @param request_options [Hash]
       # @param params [Hash]

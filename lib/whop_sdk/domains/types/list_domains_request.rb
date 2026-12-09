@@ -45,6 +45,8 @@ module Whop_sdk
         field :email, -> { Whop_sdk::Domains::Types::ListDomainsRequestEmail }, optional: true, nullable: false
 
         field :transfer, -> { Whop_sdk::Domains::Types::ListDomainsRequestTransfer }, optional: true, nullable: false
+
+        field :audit_type, -> { Whop_sdk::Domains::Types::ListDomainsRequestAuditType }, optional: true, nullable: false
       end
     end
   end

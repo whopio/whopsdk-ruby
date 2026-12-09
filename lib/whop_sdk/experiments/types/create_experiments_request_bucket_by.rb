@@ -9,6 +9,7 @@ module Whop_sdk
         USER = "user"
         ACCOUNT = "account"
         ANONYMOUS = "anonymous"
+        MEMBER = "member"
       end
     end
   end

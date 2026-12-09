@@ -7,6 +7,8 @@ module Whop_sdk
 
       field :anonymous_id, -> { String }, optional: true, nullable: false
 
+      field :member_id, -> { String }, optional: true, nullable: false
+
       field :user_id, -> { String }, optional: true, nullable: false
     end
   end

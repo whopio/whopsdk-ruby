@@ -2970,9 +2970,7 @@ lib/whop_sdk/types/app_api_key.rb
 lib/whop_sdk/types/app_app_type.rb
 lib/whop_sdk/types/app_banner_image.rb
 lib/whop_sdk/types/app_build.rb
-lib/whop_sdk/types/app_build_list_item.rb
 lib/whop_sdk/types/app_build_platform.rb
-lib/whop_sdk/types/app_build_platforms.rb
 lib/whop_sdk/types/app_build_status.rb
 lib/whop_sdk/types/app_build_statuses.rb
 lib/whop_sdk/types/app_build_supported_app_view_types_item.rb

@@ -3,7 +3,7 @@
 module Whop_sdk
   module Transfers
     module Types
-      # Business account or user sending the transfer.
+      # Business account or user sending the transfer. Null on Capital funding transfers.
       class CreateTransfersResponseTransferOrigin < Internal::Types::Model
         field :id, -> { String }, optional: false, nullable: false
 

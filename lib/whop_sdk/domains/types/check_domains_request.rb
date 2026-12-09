@@ -5,6 +5,8 @@ module Whop_sdk
     module Types
       class CheckDomainsRequest < Internal::Types::Model
         field :id, -> { String }, optional: false, nullable: false
+
+        field :pixel_audit, -> { Internal::Types::Boolean }, optional: true, nullable: false
       end
     end
   end

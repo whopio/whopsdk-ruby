@@ -284,13 +284,12 @@ module Whop_sdk
         end
       end
 
-      # Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. When the
-      # domain has a pixel audit, it also starts a new audit of its site. A site is audited at most once an hour, as
-      # `pixel.audit.next_check_at` shows. Returns the domain as saved. Retrieve it again to see the result. With
-      # `domain:read` instead of `domain:manage`, it only starts the pixel audit.
+      # Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. With
+      # `pixel_audit`, it also starts a new audit of the site's pixel. Returns the domain as saved. Retrieve it again to
+      # see the result.
       #
       # @param request_options [Hash]
-      # @param params [Hash]
+      # @param params [Whop_sdk::Domains::Types::CheckDomainsRequest]
       # @option request_options [String] :base_url
       # @option request_options [Hash{String => Object}] :additional_headers
       # @option request_options [Hash{String => Object}] :additional_query_parameters
@@ -304,10 +303,15 @@ module Whop_sdk
       # @return [Whop_sdk::Types::Domain]
       def check(request_options: {}, **params)
         params = Whop_sdk::Internal::Types::Utils.normalize_keys(params)
+        request_data = Whop_sdk::Domains::Types::CheckDomainsRequest.new(params).to_h
+        non_body_param_names = %w[id]
+        body = request_data.except(*non_body_param_names)
+
         request = Whop_sdk::Internal::JSON::Request.new(
           base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
           method: "POST",
           path: "domains/#{URI.encode_uri_component(params[:id].to_s)}/check",
+          body: body,
           request_options: request_options
         )
         begin

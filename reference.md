@@ -1764,7 +1764,7 @@ client.accounts.transfer_ownership(
 <dl>
 <dd>
 
-Lists the ad campaigns for an account, with stats over the requested window.
+Lists the ad campaigns for an account, with stats over the requested window. Each caller can list campaigns 90 times in a minute. A caller past that limit gets 429 until the next minute.
 </dd>
 </dl>
 </dd>
@@ -18674,7 +18674,7 @@ client.domains.update(id: "id")
 </dl>
 </details>
 
-<details><summary><code>client.domains.<a href="/lib/whop_sdk/domains/client.rb">check</a>(id:) -> Whop_sdk::Types::Domain</code></summary>
+<details><summary><code>client.domains.<a href="/lib/whop_sdk/domains/client.rb">check</a>(id:, request) -> Whop_sdk::Types::Domain</code></summary>
 <dl>
 <dd>
 
@@ -18686,7 +18686,7 @@ client.domains.update(id: "id")
 <dl>
 <dd>
 
-Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. When the domain has a pixel audit, it also starts a new audit of its site. A site is audited at most once an hour, as `pixel.audit.next_check_at` shows. Returns the domain as saved. Retrieve it again to see the result. With `domain:read` instead of `domain:manage`, it only starts the pixel audit.
+Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. With `pixel_audit`, it also starts a new audit of the site's pixel. Returns the domain as saved. Retrieve it again to see the result.
 </dd>
 </dl>
 </dd>
@@ -18717,6 +18717,14 @@ client.domains.check(id: "id")
 <dd>
 
 **id:** `String` — Domain ID, prefixed `dom_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pixel_audit:** `Internal::Types::Boolean` — Whether to also start a new pixel audit of a site Whop has audited before. A site is audited at most once an hour, as `pixel.audit.next_check_at` shows. With `domain:read` but not `domain:manage`, the check only starts the audit.
     
 </dd>
 </dl>

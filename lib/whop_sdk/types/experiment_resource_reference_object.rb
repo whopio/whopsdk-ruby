@@ -11,6 +11,7 @@ module Whop_sdk
       PLAN = "plan"
       ACCOUNT = "account"
       CHECKOUT_CONFIGURATION = "checkout_configuration"
+      AUTOMATION = "automation"
     end
   end
 end

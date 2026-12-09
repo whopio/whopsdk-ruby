@@ -85,8 +85,6 @@ module Whop_sdk
 
       field :presentment_refunded_amount, -> { Whop_sdk::Types::Money }, optional: false, nullable: true
 
-      field :presentment_tax_amount, -> { Whop_sdk::Types::Money }, optional: false, nullable: true
-
       field :presentment_total, -> { Whop_sdk::Types::Money }, optional: false, nullable: true
 
       field :product_id, -> { String }, optional: false, nullable: true
@@ -129,11 +127,7 @@ module Whop_sdk
 
       field :surcharge, -> { Whop_sdk::Types::Money }, optional: false, nullable: true
 
-      field :tax_amount, -> { Whop_sdk::Types::Money }, optional: false, nullable: true
-
-      field :tax_behavior, -> { Whop_sdk::Types::ReceiptTaxBehaviors }, optional: false, nullable: true
-
-      field :tax_refunded_amount, -> { Whop_sdk::Types::Money }, optional: false, nullable: false
+      field :tax, -> { Whop_sdk::Types::PaymentTax }, optional: false, nullable: false
 
       field :three_ds_verified, -> { Internal::Types::Boolean }, optional: false, nullable: false
 

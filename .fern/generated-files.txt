@@ -3941,6 +3941,9 @@ lib/whop_sdk/types/payment_rule_match_action.rb
 lib/whop_sdk/types/payment_rule_status.rb
 lib/whop_sdk/types/payment_status.rb
 lib/whop_sdk/types/payment_status_status.rb
+lib/whop_sdk/types/payment_tax.rb
+lib/whop_sdk/types/payment_tax_jurisdiction.rb
+lib/whop_sdk/types/payment_tax_jurisdiction_level.rb
 lib/whop_sdk/types/payment_transaction_statuses.rb
 lib/whop_sdk/types/payment_transaction_types.rb
 lib/whop_sdk/types/payment_verification_checks.rb

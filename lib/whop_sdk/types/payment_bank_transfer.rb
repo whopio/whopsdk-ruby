@@ -23,6 +23,8 @@ module Whop_sdk
 
       field :bank_name, -> { String }, optional: true, nullable: false
 
+      field :beneficiary_address, -> { String }, optional: true, nullable: false
+
       field :beneficiary_document, -> { String }, optional: true, nullable: false
 
       field :beneficiary_document_type, -> { String }, optional: true, nullable: false

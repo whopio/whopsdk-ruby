@@ -3604,6 +3604,7 @@ lib/whop_sdk/types/membership_affiliate.rb
 lib/whop_sdk/types/membership_affiliate_applies_to_payments.rb
 lib/whop_sdk/types/membership_affiliate_commission_source.rb
 lib/whop_sdk/types/membership_affiliate_commission_type.rb
+lib/whop_sdk/types/membership_cancel_discount.rb
 lib/whop_sdk/types/membership_cancel_option.rb
 lib/whop_sdk/types/membership_cancellation_modes.rb
 lib/whop_sdk/types/membership_collection_method.rb

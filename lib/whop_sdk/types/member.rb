@@ -23,7 +23,7 @@ module Whop_sdk
 
       field :last_accessed_at, -> { String }, optional: false, nullable: true
 
-      field :last_activity, -> { Whop_sdk::Types::MemberLastActivityMessage }, optional: false, nullable: true
+      field :last_activity, -> { Whop_sdk::Types::MemberLastActivity }, optional: false, nullable: true
 
       field :last_activity_at, -> { String }, optional: false, nullable: true
 

@@ -3555,8 +3555,10 @@ lib/whop_sdk/types/media_asset_status.rb
 lib/whop_sdk/types/media_assets_ad_video.rb
 lib/whop_sdk/types/member.rb
 lib/whop_sdk/types/member_access_level.rb
+lib/whop_sdk/types/member_last_activity.rb
+lib/whop_sdk/types/member_last_activity_event.rb
+lib/whop_sdk/types/member_last_activity_event_event_name.rb
 lib/whop_sdk/types/member_last_activity_message.rb
-lib/whop_sdk/types/member_last_activity_message_type.rb
 lib/whop_sdk/types/member_legacy.rb
 lib/whop_sdk/types/member_legacy_company.rb
 lib/whop_sdk/types/member_legacy_user.rb

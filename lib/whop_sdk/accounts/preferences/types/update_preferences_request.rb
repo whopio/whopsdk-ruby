@@ -35,6 +35,8 @@ module Whop_sdk
 
           field :customer_tracking, -> { Whop_sdk::Accounts::Preferences::Types::UpdatePreferencesRequestCustomerTracking }, optional: true, nullable: false
 
+          field :dispute_alert_auto_refund_threshold_usd, -> { Integer }, optional: true, nullable: false
+
           field :dispute_fighter_enabled, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
           field :dispute_insurance, -> { Whop_sdk::Accounts::Preferences::Types::UpdatePreferencesRequestDisputeInsurance }, optional: true, nullable: false

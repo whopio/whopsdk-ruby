@@ -19678,7 +19678,7 @@ client.events.list
 <dl>
 <dd>
 
-Tracks a conversion or engagement event for an account, such as a lead or a sign-up, so it can be attributed to the ads and links that drove it. Send server-side events with an API key that has `event:create`; the browser pixel calls this without authentication.
+Records what an actor did, such as a page view, a lead or a purchase. Whop attributes it to the ads and links that drove it. Send one event, or up to 100 events in `events`. Whop accepts all of them or none. A server sends events with an API key. A browser sends them with no credential, as the Whop Pixel does. Whop sets the event time, the IP address and the location.
 </dd>
 </dl>
 </dd>
@@ -19695,7 +19695,7 @@ Tracks a conversion or engagement event for an account, such as a lead or a sign
 ```ruby
 client.events.create(
   account_id: "biz_xxxxxxxxxxxxxx",
-  event_name: "coating_deposit_paid"
+  type: "view"
 )
 ```
 </dd>
@@ -19711,163 +19711,7 @@ client.events.create(
 <dl>
 <dd>
 
-**account_id:** `String` — The account to associate with this event.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**action_source:** `Whop_sdk::Events::Types::CreateEventsRequestActionSource` — Where the event originated.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**app_build_id:** `String` — The build of the hosted app that served the page where the event occurred.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**app_id:** `String` — The hosted app that served the page where the event occurred.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**context:** `Whop_sdk::Events::Types::CreateEventsRequestContext` — Tracking and attribution context.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**currency:** `Whop_sdk::Events::Types::CreateEventsRequestCurrency` — ISO 4217 currency code.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**custom_name:** `String` — Custom event name when event_name is 'custom'. Maximum 35 chars for this value.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**duration:** `Integer` — For 'leave' events: milliseconds the visitor spent on the page.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**event_id:** `String` — Client-provided identifier for deduplication. Generated if omitted.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**event_name:** `String` 
-
-The type of event.
-
-Use a standard event (lead, submit_application, contact, complete_registration, schedule, view_content, add_to_cart, initiate_checkout) or pass your own name directly for a custom event.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**event_time:** `String` — When the event occurred. Defaults to now.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**product_id:** `String` — The product associated with the event.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**referrer_url:** `String` — The referring URL.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**resumed:** `Internal::Types::Boolean` — For 'page' events: true when the page was restored from the back/forward cache.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**source:** `String` — For 'identify' events: where the identity was captured (url, form, manual, iframe).
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**title:** `String` — For 'page' events: the document title.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**url:** `String` — The URL where the event occurred.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**user:** `Whop_sdk::Events::Types::CreateEventsRequestUser` — User identity and profile data.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**value:** `Integer` — Monetary value associated with the event.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**variant_id:** `String` — The variant associated with the event.
+**request:** `Whop_sdk::Events::Types::CreateEventsRequestBody` 
     
 </dd>
 </dl>

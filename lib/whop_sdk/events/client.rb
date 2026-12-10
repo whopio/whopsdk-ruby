@@ -101,12 +101,13 @@ module Whop_sdk
         end
       end
 
-      # Tracks a conversion or engagement event for an account, such as a lead or a sign-up, so it can be attributed to
-      # the ads and links that drove it. Send server-side events with an API key that has `event:create`; the browser
-      # pixel calls this without authentication.
+      # Records what an actor did, such as a page view, a lead or a purchase. Whop attributes it to the ads and links
+      # that drove it. Send one event, or up to 100 events in `events`. Whop accepts all of them or none. A server sends
+      # events with an API key. A browser sends them with no credential, as the Whop Pixel does. Whop sets the event
+      # time, the IP address and the location.
       #
       # @param request_options [Hash]
-      # @param params [Whop_sdk::Events::Types::CreateEventsRequest]
+      # @param params [Whop_sdk::Events::Types::CreateEventsRequestBody]
       # @option request_options [String] :base_url
       # @option request_options [Hash{String => Object}] :additional_headers
       # @option request_options [Hash{String => Object}] :additional_query_parameters
@@ -116,7 +117,7 @@ module Whop_sdk
       # @example
       #   client.events.create(
       #     account_id: "biz_xxxxxxxxxxxxxx",
-      #     event_name: "coating_deposit_paid"
+      #     type: "view"
       #   )
       #
       # @return [Whop_sdk::Events::Types::CreateEventsResponse]
@@ -126,7 +127,7 @@ module Whop_sdk
           base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
           method: "POST",
           path: "events",
-          body: Whop_sdk::Events::Types::CreateEventsRequest.new(params).to_h,
+          body: Whop_sdk::Events::Types::CreateEventsRequestBody.new(params).to_h,
           request_options: request_options
         )
         begin

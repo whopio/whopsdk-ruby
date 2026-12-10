@@ -7,7 +7,6 @@ module Whop_sdk
         module RetrieveTimeSeriesRequestMode
           extend Whop_sdk::Internal::Types::Enum
 
-          GLOBAL = "global"
           OWNER = "owner"
           PARTNERS = "partners"
           PLATFORMS = "platforms"

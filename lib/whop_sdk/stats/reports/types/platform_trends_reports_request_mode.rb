@@ -7,7 +7,6 @@ module Whop_sdk
         module PlatformTrendsReportsRequestMode
           extend Whop_sdk::Internal::Types::Enum
 
-          GLOBAL = "global"
           PUBLIC = "public"
         end
       end

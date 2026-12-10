@@ -13,6 +13,7 @@ module Whop_sdk
       OPTIMIZE_CHECKOUT = "optimize_checkout"
       ADD_PAYMENT_METHOD = "add_payment_method"
       MAKE_CHECKOUT_ONBRAND = "make_checkout_onbrand"
+      CREATE_AND_LAUNCH_AD_CAMPAIGN = "create_and_launch_ad_campaign"
     end
   end
 end

@@ -4071,6 +4071,8 @@ lib/whop_sdk/types/receipt_status.rb
 lib/whop_sdk/types/receipt_tax_behaviors.rb
 lib/whop_sdk/types/receipt_v2order.rb
 lib/whop_sdk/types/recommended_action.rb
+lib/whop_sdk/types/recommended_action_ad_video_preview.rb
+lib/whop_sdk/types/recommended_action_ad_video_preview_call_to_action.rb
 lib/whop_sdk/types/recommended_action_changed_resource.rb
 lib/whop_sdk/types/recommended_action_changed_resource_resource_type.rb
 lib/whop_sdk/types/recommended_action_checkout_change_preview.rb

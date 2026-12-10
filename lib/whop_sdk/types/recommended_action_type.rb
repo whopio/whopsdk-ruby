@@ -11,6 +11,8 @@ module Whop_sdk
       FIX_BROKEN_WEBSITE = "fix_broken_website"
       CREATE_WEBSITE = "create_website"
       OPTIMIZE_CHECKOUT = "optimize_checkout"
+      ADD_PAYMENT_METHOD = "add_payment_method"
+      MAKE_CHECKOUT_ONBRAND = "make_checkout_onbrand"
     end
   end
 end

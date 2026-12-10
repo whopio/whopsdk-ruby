@@ -34,6 +34,8 @@ module Whop_sdk
 
         field :last_name, -> { String }, optional: true, nullable: false
 
+        field :operating_address, -> { Whop_sdk::Verifications::Types::ListVerificationsResponseDataItemOperatingAddress }, optional: true, nullable: false
+
         field :owners, -> { Internal::Types::Array[Whop_sdk::Verifications::Types::ListVerificationsResponseDataItemOwnersItem] }, optional: false, nullable: false
 
         field :phone, -> { String }, optional: true, nullable: false

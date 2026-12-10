@@ -2857,6 +2857,9 @@ lib/whop_sdk/types/account_tax_identifier.rb
 lib/whop_sdk/types/account_tax_identifier_tax_id_type.rb
 lib/whop_sdk/types/account_tax_remitted_by.rb
 lib/whop_sdk/types/account_tax_type.rb
+lib/whop_sdk/types/account_tax_validation.rb
+lib/whop_sdk/types/account_tax_validation_reason.rb
+lib/whop_sdk/types/account_tax_validation_status.rb
 lib/whop_sdk/types/account_three_ds_level.rb
 lib/whop_sdk/types/account_wallet.rb
 lib/whop_sdk/types/account_wallet_network.rb

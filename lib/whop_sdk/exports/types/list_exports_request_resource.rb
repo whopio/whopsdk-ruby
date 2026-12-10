@@ -44,6 +44,7 @@ module Whop_sdk
         CHILD_COMPANIES = "child_companies"
         LEDGER_LINES = "ledger_lines"
         WITHDRAWAL_LINES = "withdrawal_lines"
+        WRAPPED = "wrapped"
       end
     end
   end

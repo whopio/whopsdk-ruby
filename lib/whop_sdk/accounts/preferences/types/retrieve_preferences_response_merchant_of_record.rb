@@ -9,6 +9,7 @@ module Whop_sdk
 
           WHOP = "whop"
           PENDING = "pending"
+          REJECTED = "rejected"
           ACCOUNT = "account"
         end
       end

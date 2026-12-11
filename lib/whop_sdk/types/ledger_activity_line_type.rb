@@ -159,6 +159,8 @@ module Whop_sdk
       CARD_INTERCHANGE = "card_interchange"
       PLATFORM_INTERCHANGE_SHARE_EXPENSE = "platform_interchange_share_expense"
       PLATFORM_INTERCHANGE_SHARE_PAYABLE = "platform_interchange_share_payable"
+      CARD_ISSUING_FEE = "card_issuing_fee"
+      PSP_CARD_ISSUING_FEE = "psp_card_issuing_fee"
       ACCOUNT_SETTLEMENT = "account_settlement"
       CURRENCY_CONVERSION_OUTGOING = "currency_conversion_outgoing"
       CURRENCY_CONVERSION_INCOMING = "currency_conversion_incoming"

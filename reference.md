@@ -46829,7 +46829,7 @@ client.variants.create
 <dl>
 <dd>
 
-**title:** `String` — The display name of the variant shown to customers on the product page. Maximum 30 characters.
+**title:** `String` — The display name of the variant shown to customers on the product page. Maximum 80 characters.
     
 </dd>
 </dl>
@@ -47292,7 +47292,7 @@ client.variants.update(id: "id")
 <dl>
 <dd>
 
-**title:** `String` — The display name of the variant shown to customers on the product page. Maximum 30 characters.
+**title:** `String` — The display name of the variant shown to customers on the product page. Maximum 80 characters.
     
 </dd>
 </dl>

@@ -4650,6 +4650,7 @@ Declines an ad that another user added to your campaign. The ad becomes `decline
 ```ruby
 client.ads.decline(
   id: "id",
+  note: "This promotes last year's cohort.",
   reason: "off_brand"
 )
 ```
@@ -4674,7 +4675,7 @@ client.ads.decline(
 <dl>
 <dd>
 
-**note:** `String` — More detail on why you decline the ad.
+**note:** `String` — What to change in the ad. The user who added the ad sees this note.
     
 </dd>
 </dl>

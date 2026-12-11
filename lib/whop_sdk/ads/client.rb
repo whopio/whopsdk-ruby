@@ -461,6 +461,7 @@ module Whop_sdk
       # @example
       #   client.ads.decline(
       #     id: "id",
+      #     note: "This promotes last year's cohort.",
       #     reason: "off_brand"
       #   )
       #

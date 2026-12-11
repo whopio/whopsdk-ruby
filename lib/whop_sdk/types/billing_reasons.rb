@@ -12,6 +12,7 @@ module Whop_sdk
       MANUAL = "manual"
       SUBSCRIPTION = "subscription"
       ADD_ON = "add_on"
+      VARIANT_CHANGE = "variant_change"
     end
   end
 end

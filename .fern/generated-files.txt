@@ -1550,6 +1550,8 @@ lib/whop_sdk/memberships/types/apply_promo_code_memberships_request.rb
 lib/whop_sdk/memberships/types/assign_affiliate_memberships_request.rb
 lib/whop_sdk/memberships/types/assign_affiliate_memberships_request_commission_type.rb
 lib/whop_sdk/memberships/types/cancel_memberships_request.rb
+lib/whop_sdk/memberships/types/change_variant_memberships_request.rb
+lib/whop_sdk/memberships/types/change_variant_memberships_request_proration_behavior.rb
 lib/whop_sdk/memberships/types/extend_memberships_request.rb
 lib/whop_sdk/memberships/types/invite_memberships_request.rb
 lib/whop_sdk/memberships/types/invite_memberships_response.rb
@@ -3496,6 +3498,8 @@ lib/whop_sdk/types/invoice_statuses.rb
 lib/whop_sdk/types/invoice_totals_status.rb
 lib/whop_sdk/types/invoices_sortable_columns.rb
 lib/whop_sdk/types/languages.rb
+lib/whop_sdk/types/latest_membership_variant_change.rb
+lib/whop_sdk/types/latest_membership_variant_change_status.rb
 lib/whop_sdk/types/ledger_account.rb
 lib/whop_sdk/types/ledger_account_balances_item.rb
 lib/whop_sdk/types/ledger_account_owner.rb

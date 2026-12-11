@@ -184,8 +184,8 @@ module Whop_sdk
         end
       end
 
-      # Updates a membership's metadata, scheduled cancellation, renewal payment method, renewal cadence, next renewal
-      # date, or renewal price.
+      # Updates a membership's metadata, scheduled variant change, scheduled cancellation, payment method, renewal
+      # cadence, next renewal date, or renewal price.
       #
       # @param request_options [Hash]
       # @param params [Whop_sdk::Memberships::Types::UpdateMembershipsRequest]
@@ -360,6 +360,58 @@ module Whop_sdk
           base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
           method: "POST",
           path: "memberships/#{URI.encode_uri_component(params[:id].to_s)}/cancel",
+          body: body,
+          request_options: request_options
+        )
+        begin
+          response = @client.send(request)
+        rescue Net::HTTPRequestTimeout
+          raise Whop_sdk::Errors::TimeoutError
+        end
+        code = response.code.to_i
+        if code.between?(200, 299)
+          (response.body.to_s.empty? ? nil : Whop_sdk::Types::Membership.load(response.body))
+        else
+          error_class = Whop_sdk::Errors::ResponseError.subclass_for_code(code)
+          raise error_class.new(response.body, code: code)
+        end
+      end
+
+      # Immediately switches an active or trialing membership to another recurring variant on the same account. The new
+      # variant must use the same currency and billing period. It must have no initial price and must have unlimited
+      # stock. The membership keeps its renewal date and affiliate. A request with charge_now requires payment:charge
+      # and a saved card that can be charged without an authentication challenge. Clear any scheduled variant change
+      # before using charge_now. A 202 response means a prorated payment was created. Poll the membership to track the
+      # outcome in `latest_variant_change`. A higher renewal price without a proration charge requires advance notice.
+      # An immediate change with none clears any scheduled change. To switch at renewal, update scheduled_variant_id on
+      # the membership.
+      #
+      # @param request_options [Hash]
+      # @param params [Whop_sdk::Memberships::Types::ChangeVariantMembershipsRequest]
+      # @option request_options [String] :base_url
+      # @option request_options [Hash{String => Object}] :additional_headers
+      # @option request_options [Hash{String => Object}] :additional_query_parameters
+      # @option request_options [Hash{String => Object}] :additional_body_parameters
+      # @option request_options [Integer] :timeout_in_seconds
+      # @option params [String] :id
+      #
+      # @example
+      #   client.memberships.change_variant(
+      #     id: "id",
+      #     variant_id: "plan_xxxxxxxxxxxxxx"
+      #   )
+      #
+      # @return [Whop_sdk::Types::Membership]
+      def change_variant(request_options: {}, **params)
+        params = Whop_sdk::Internal::Types::Utils.normalize_keys(params)
+        request_data = Whop_sdk::Memberships::Types::ChangeVariantMembershipsRequest.new(params).to_h
+        non_body_param_names = %w[id]
+        body = request_data.except(*non_body_param_names)
+
+        request = Whop_sdk::Internal::JSON::Request.new(
+          base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
+          method: "POST",
+          path: "memberships/#{URI.encode_uri_component(params[:id].to_s)}/change_variant",
           body: body,
           request_options: request_options
         )

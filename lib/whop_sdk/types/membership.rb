@@ -39,6 +39,8 @@ module Whop_sdk
 
       field :initial_price, -> { Whop_sdk::Types::Money }, optional: false, nullable: false
 
+      field :latest_variant_change, -> { Whop_sdk::Types::LatestMembershipVariantChange }, optional: false, nullable: true
+
       field :license_key, -> { String }, optional: false, nullable: true
 
       field :manage_url, -> { String }, optional: false, nullable: true
@@ -62,6 +64,8 @@ module Whop_sdk
       field :promo_code_id, -> { String }, optional: false, nullable: true
 
       field :renewal_price, -> { Whop_sdk::Types::Money }, optional: false, nullable: true
+
+      field :scheduled_variant_id, -> { String }, optional: false, nullable: true
 
       field :split_pay_current_payments, -> { Integer }, optional: false, nullable: true
 

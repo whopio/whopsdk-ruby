@@ -19,6 +19,8 @@ module Whop_sdk
         field :payment_method_id, -> { String }, optional: true, nullable: false
 
         field :renewal_price, -> { Integer }, optional: true, nullable: false
+
+        field :scheduled_variant_id, -> { String }, optional: true, nullable: false
       end
     end
   end

@@ -17,6 +17,8 @@ module Whop_sdk
       OFF_SCHEDULE = "off_schedule"
       LEARNING = "learning"
       ACTIVE = "active"
+      PENDING_APPROVAL = "pending_approval"
+      DECLINED = "declined"
     end
   end
 end

@@ -18,6 +18,10 @@ module Whop_sdk
 
         field :creatives, -> { Internal::Types::Array[Whop_sdk::Types::AdCreative] }, optional: false, nullable: false
 
+        field :decline_note, -> { String }, optional: false, nullable: true
+
+        field :decline_reason, -> { Whop_sdk::Ads::Types::PostAdUpdatedPayloadDataDeclineReason }, optional: false, nullable: true
+
         field :delivery_status, -> { Whop_sdk::Ads::Types::PostAdUpdatedPayloadDataDeliveryStatus }, optional: false, nullable: false
 
         field :descriptions, -> { Internal::Types::Array[Whop_sdk::Types::AdText] }, optional: false, nullable: false

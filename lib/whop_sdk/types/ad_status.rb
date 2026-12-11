@@ -9,6 +9,8 @@ module Whop_sdk
       PAUSED = "paused"
       IN_REVIEW = "in_review"
       REJECTED = "rejected"
+      PENDING_APPROVAL = "pending_approval"
+      DECLINED = "declined"
     end
   end
 end

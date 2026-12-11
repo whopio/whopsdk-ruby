@@ -389,6 +389,7 @@ lib/whop_sdk/ad_pixels/types/update_ad_pixels_request.rb
 lib/whop_sdk/ads/client.rb
 lib/whop_sdk/ads/types/appeal_ads_request.rb
 lib/whop_sdk/ads/types/appeal_ads_request_type.rb
+lib/whop_sdk/ads/types/approve_ads_request.rb
 lib/whop_sdk/ads/types/create_ads_request.rb
 lib/whop_sdk/ads/types/create_ads_request_call_to_action.rb
 lib/whop_sdk/ads/types/create_ads_request_creatives_item.rb
@@ -397,6 +398,8 @@ lib/whop_sdk/ads/types/create_ads_request_creatives_item_format.rb
 lib/whop_sdk/ads/types/create_ads_request_descriptions_item.rb
 lib/whop_sdk/ads/types/create_ads_request_headlines_item.rb
 lib/whop_sdk/ads/types/create_ads_request_primary_texts_item.rb
+lib/whop_sdk/ads/types/decline_ads_request.rb
+lib/whop_sdk/ads/types/decline_ads_request_reason.rb
 lib/whop_sdk/ads/types/delete_ads_request.rb
 lib/whop_sdk/ads/types/delete_ads_response.rb
 lib/whop_sdk/ads/types/duplicate_ads_request.rb
@@ -413,6 +416,7 @@ lib/whop_sdk/ads/types/post_ad_updated_payload.rb
 lib/whop_sdk/ads/types/post_ad_updated_payload_api_version.rb
 lib/whop_sdk/ads/types/post_ad_updated_payload_data.rb
 lib/whop_sdk/ads/types/post_ad_updated_payload_data_call_to_action.rb
+lib/whop_sdk/ads/types/post_ad_updated_payload_data_decline_reason.rb
 lib/whop_sdk/ads/types/post_ad_updated_payload_data_delivery_status.rb
 lib/whop_sdk/ads/types/post_ad_updated_payload_data_status.rb
 lib/whop_sdk/ads/types/post_ad_updated_payload_type.rb
@@ -2889,6 +2893,7 @@ lib/whop_sdk/types/ad_content_review_tag_locations_item.rb
 lib/whop_sdk/types/ad_creative.rb
 lib/whop_sdk/types/ad_creative_crop.rb
 lib/whop_sdk/types/ad_creative_format.rb
+lib/whop_sdk/types/ad_decline_reason.rb
 lib/whop_sdk/types/ad_delivery_status.rb
 lib/whop_sdk/types/ad_entity_reference.rb
 lib/whop_sdk/types/ad_group.rb

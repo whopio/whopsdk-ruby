@@ -2003,7 +2003,7 @@ client.ad_campaigns.create(
 <dl>
 <dd>
 
-**allows_optimizations:** `Internal::Types::Boolean` — Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Defaults to `true`. Set to `false` to run only your own ads.
+**allows_optimizations:** `Internal::Types::Boolean` — Deprecated: has no effect. An ad that another user adds to this campaign waits for your approval.
     
 </dd>
 </dl>
@@ -2325,7 +2325,7 @@ client.ad_campaigns.update(id: "id")
 <dl>
 <dd>
 
-**allows_optimizations:** `Internal::Types::Boolean` — Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Set to `false` to run only your own ads.
+**allows_optimizations:** `Internal::Types::Boolean` — Deprecated: has no effect. An ad that another user adds to this campaign waits for your approval.
     
 </dd>
 </dl>
@@ -4540,6 +4540,149 @@ client.ads.appeal(
 <dd>
 
 **type:** `Whop_sdk::Ads::Types::AppealAdsRequestType` — How to review the ad again. `website` reviews it against its website as it is now.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Whop_sdk::Ads::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ads.<a href="/lib/whop_sdk/ads/client.rb">approve</a>(id:) -> Whop_sdk::Types::Ad</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Approves an ad that another user added to your campaign. The ad becomes `active` and starts to run. Only an ad with the `status` `pending_approval` can be approved.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.ads.approve(id: "id")
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The ad ID.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Whop_sdk::Ads::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ads.<a href="/lib/whop_sdk/ads/client.rb">decline</a>(id:, request) -> Whop_sdk::Types::Ad</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Declines an ad that another user added to your campaign. The ad becomes `declined` and never runs. Only an ad with the `status` `pending_approval` can be declined.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.ads.decline(
+  id: "id",
+  reason: "off_brand"
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The ad ID.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**note:** `String` — More detail on why you decline the ad.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**reason:** `Whop_sdk::Ads::Types::DeclineAdsRequestReason` — Why you decline the ad.
     
 </dd>
 </dl>

@@ -63,6 +63,10 @@ module Whop_sdk
 
       field :custom_event_values, -> { Internal::Types::Hash[String, Object] }, optional: false, nullable: false
 
+      field :decline_note, -> { String }, optional: false, nullable: true
+
+      field :decline_reason, -> { Whop_sdk::Types::AdDeclineReason }, optional: false, nullable: true
+
       field :delivery_status, -> { Whop_sdk::Types::AdDeliveryStatus }, optional: false, nullable: false
 
       field :descriptions, -> { Internal::Types::Array[Whop_sdk::Types::AdText] }, optional: false, nullable: false

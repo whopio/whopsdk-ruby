@@ -6,8 +6,6 @@ module Whop_sdk
       field :created_at, -> { String }, optional: false, nullable: false
 
       field :token, -> { String }, optional: false, nullable: false
-
-      field :id, -> { String }, optional: false, nullable: false
     end
   end
 end

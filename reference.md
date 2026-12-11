@@ -1327,14 +1327,6 @@ client.accounts.update(id: "id")
 <dl>
 <dd>
 
-**industry_type:** `Object` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
 **request_options:** `Whop_sdk::Accounts::RequestOptions` 
     
 </dd>

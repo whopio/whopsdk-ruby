@@ -9,6 +9,7 @@ module Whop_sdk
         WAIT = "wait"
         EMAIL = "email"
         MESSAGE = "message"
+        LOGIC_BRANCH = "logic_branch"
       end
     end
   end

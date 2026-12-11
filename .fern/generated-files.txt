@@ -3035,6 +3035,7 @@ lib/whop_sdk/types/automation_enrollment_trigger_event.rb
 lib/whop_sdk/types/automation_status.rb
 lib/whop_sdk/types/automation_step.rb
 lib/whop_sdk/types/automation_step_action_type.rb
+lib/whop_sdk/types/automation_step_branch_config.rb
 lib/whop_sdk/types/automation_step_config.rb
 lib/whop_sdk/types/automation_step_email_address_sender.rb
 lib/whop_sdk/types/automation_step_email_config.rb

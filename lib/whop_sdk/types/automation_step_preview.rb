@@ -5,6 +5,8 @@ module Whop_sdk
     class AutomationStepPreview < Internal::Types::Model
       field :action_type, -> { Whop_sdk::Types::AutomationStepPreviewActionType }, optional: false, nullable: false
 
+      field :branch, -> { String }, optional: false, nullable: true
+
       field :html, -> { String }, optional: false, nullable: true
 
       field :outcome, -> { Whop_sdk::Types::AutomationStepPreviewOutcome }, optional: false, nullable: false

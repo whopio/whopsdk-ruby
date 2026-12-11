@@ -10,6 +10,8 @@ module Whop_sdk
 
         field :config, -> { Whop_sdk::Types::AutomationStepConfig }, optional: true, nullable: false
 
+        field :previous_step_branch, -> { String }, optional: true, nullable: false
+
         field :previous_step_id, -> { String }, optional: true, nullable: false
 
         field :source_code, -> { String }, optional: true, nullable: false

@@ -8,6 +8,7 @@ module Whop_sdk
       SENT = "sent"
       SKIPPED = "skipped"
       EXITED = "exited"
+      BRANCHED = "branched"
     end
   end
 end

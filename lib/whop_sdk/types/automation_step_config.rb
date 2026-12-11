@@ -2,9 +2,9 @@
 
 module Whop_sdk
   module Types
-    # The step's settings for its `action_type`: `delay_seconds` for a `wait`, and `sender_id` and `attachment_ids` for
-    # an `email` or a `message`. Writing it replaces the whole object, except that a step keeps its `attachment_ids`
-    # when the write leaves them out.
+    # The step's settings for its `action_type`: `delay_seconds` for a `wait`, `sender_id` and `attachment_ids` for an
+    # `email` or a `message`, and `name` and `branches` for a `logic_branch`. Writing it replaces the whole object,
+    # except that a step keeps its `attachment_ids` when the write leaves them out.
     class AutomationStepConfig < Internal::Types::Model
       extend Whop_sdk::Internal::Types::Union
 
@@ -13,6 +13,8 @@ module Whop_sdk
       member -> { Whop_sdk::Types::AutomationStepEmailConfig }
 
       member -> { Whop_sdk::Types::AutomationStepMessageConfig }
+
+      member -> { Whop_sdk::Types::AutomationStepBranchConfig }
     end
   end
 end

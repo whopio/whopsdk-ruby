@@ -7,6 +7,7 @@ module Whop_sdk
 
       EMAIL = "email"
       MESSAGE = "message"
+      LOGIC_BRANCH = "logic_branch"
     end
   end
 end

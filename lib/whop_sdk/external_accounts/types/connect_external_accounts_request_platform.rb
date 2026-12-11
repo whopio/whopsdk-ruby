@@ -12,6 +12,7 @@ module Whop_sdk
         X = "x"
         QUICKBOOKS = "quickbooks"
         STRIPE = "stripe"
+        SQUARE = "square"
       end
     end
   end

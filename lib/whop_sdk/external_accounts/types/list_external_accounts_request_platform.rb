@@ -20,6 +20,7 @@ module Whop_sdk
         AIMERCE = "aimerce"
         STRIPE = "stripe"
         SHOPIFY = "shopify"
+        SQUARE = "square"
       end
     end
   end

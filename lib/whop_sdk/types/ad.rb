@@ -95,6 +95,8 @@ module Whop_sdk
 
       field :reach, -> { Integer }, optional: false, nullable: false
 
+      field :reference_files, -> { Internal::Types::Array[Whop_sdk::Types::File] }, optional: false, nullable: false
+
       field :result_event, -> { Whop_sdk::Types::AdResultEvent }, optional: false, nullable: true
 
       field :result_event_name, -> { String }, optional: false, nullable: true

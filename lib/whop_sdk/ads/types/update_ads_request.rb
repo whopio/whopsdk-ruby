@@ -16,6 +16,8 @@ module Whop_sdk
 
         field :primary_texts, -> { Internal::Types::Array[Whop_sdk::Ads::Types::UpdateAdsRequestPrimaryTextsItem] }, optional: true, nullable: false
 
+        field :reference_files, -> { Internal::Types::Array[Whop_sdk::Ads::Types::UpdateAdsRequestReferenceFilesItem] }, optional: true, nullable: false
+
         field :title, -> { String }, optional: true, nullable: false
 
         field :url, -> { String }, optional: true, nullable: false

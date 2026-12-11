@@ -34,6 +34,8 @@ module Whop_sdk
 
         field :primary_texts, -> { Internal::Types::Array[Whop_sdk::Types::AdText] }, optional: false, nullable: false
 
+        field :reference_files, -> { Internal::Types::Array[Whop_sdk::Types::File] }, optional: false, nullable: false
+
         field :status, -> { Whop_sdk::Ads::Types::PostAdUpdatedPayloadDataStatus }, optional: false, nullable: false
 
         field :title, -> { String }, optional: false, nullable: true

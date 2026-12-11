@@ -4047,6 +4047,7 @@ lib/whop_sdk/types/product_dimensions.rb
 lib/whop_sdk/types/product_dimensions_unit.rb
 lib/whop_sdk/types/product_experience.rb
 lib/whop_sdk/types/product_experience_app.rb
+lib/whop_sdk/types/product_faq.rb
 lib/whop_sdk/types/product_gallery_image.rb
 lib/whop_sdk/types/product_global_affiliate_status.rb
 lib/whop_sdk/types/product_legacy.rb
@@ -4057,6 +4058,8 @@ lib/whop_sdk/types/product_legacy_product_tax_code.rb
 lib/whop_sdk/types/product_list_item.rb
 lib/whop_sdk/types/product_marketplace_status.rb
 lib/whop_sdk/types/product_member_affiliate_status.rb
+lib/whop_sdk/types/product_page_config.rb
+lib/whop_sdk/types/product_page_config_accent_color.rb
 lib/whop_sdk/types/product_public_variant.rb
 lib/whop_sdk/types/product_public_variant_billing_type.rb
 lib/whop_sdk/types/product_public_variant_visibility.rb

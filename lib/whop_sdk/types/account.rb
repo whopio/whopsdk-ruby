@@ -5,6 +5,8 @@ module Whop_sdk
     class Account < Internal::Types::Model
       field :ads_spend_usd, -> { Integer }, optional: false, nullable: true
 
+      field :average_review_rating, -> { Integer }, optional: false, nullable: false
+
       field :balances, -> { Internal::Types::Array[Whop_sdk::Types::AccountBalanceToken] }, optional: false, nullable: false
 
       field :banner_image_url, -> { String }, optional: false, nullable: true
@@ -98,6 +100,8 @@ module Whop_sdk
       field :privacy_policy, -> { Whop_sdk::Types::File }, optional: false, nullable: true
 
       field :product_tax_code, -> { Internal::Types::Hash[String, Object] }, optional: false, nullable: true
+
+      field :published_reviews_count, -> { Integer }, optional: false, nullable: false
 
       field :recommended_actions, -> { Internal::Types::Array[Whop_sdk::Types::AccountRecommendedAction] }, optional: false, nullable: true
 

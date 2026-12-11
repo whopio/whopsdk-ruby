@@ -10,6 +10,8 @@ module Whop_sdk
 
         field :min_stars, -> { Integer }, optional: true, nullable: false
 
+        field :pinned, -> { Internal::Types::Boolean }, optional: true, nullable: false
+
         field :max_stars, -> { Integer }, optional: true, nullable: false
 
         field :created_before, -> { String }, optional: true, nullable: false

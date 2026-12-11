@@ -28,6 +28,7 @@ module Whop_sdk
       # @option params [String, nil] :account_id
       # @option params [String, nil] :product_id
       # @option params [Integer, nil] :min_stars
+      # @option params [Boolean, nil] :pinned
       # @option params [Integer, nil] :max_stars
       # @option params [String, nil] :created_before
       # @option params [String, nil] :created_after
@@ -53,6 +54,7 @@ module Whop_sdk
         query_params["account_id"] = params[:account_id] if params.key?(:account_id)
         query_params["product_id"] = params[:product_id] if params.key?(:product_id)
         query_params["min_stars"] = params[:min_stars] if params.key?(:min_stars)
+        query_params["pinned"] = params[:pinned] if params.key?(:pinned)
         query_params["max_stars"] = params[:max_stars] if params.key?(:max_stars)
         query_params["created_before"] = params[:created_before] if params.key?(:created_before)
         query_params["created_after"] = params[:created_after] if params.key?(:created_after)

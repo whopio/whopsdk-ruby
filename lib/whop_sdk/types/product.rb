@@ -7,6 +7,8 @@ module Whop_sdk
 
       field :average_review_rating, -> { Integer }, optional: false, nullable: false
 
+      field :business_type, -> { String }, optional: false, nullable: true
+
       field :collect_shipping_address, -> { Internal::Types::Boolean }, optional: false, nullable: false
 
       field :created_at, -> { String }, optional: false, nullable: false
@@ -27,6 +29,8 @@ module Whop_sdk
 
       field :external_identifier, -> { String }, optional: false, nullable: true
 
+      field :faq, -> { Internal::Types::Array[Whop_sdk::Types::ProductFaq] }, optional: false, nullable: false
+
       field :gallery_images, -> { Internal::Types::Array[Whop_sdk::Types::ProductGalleryImage] }, optional: false, nullable: false
 
       field :global_affiliate_percentage, -> { Integer }, optional: false, nullable: true
@@ -36,6 +40,8 @@ module Whop_sdk
       field :headline, -> { String }, optional: false, nullable: true
 
       field :id, -> { String }, optional: false, nullable: false
+
+      field :industry_type, -> { String }, optional: false, nullable: true
 
       field :labels, -> { Internal::Types::Array[String] }, optional: false, nullable: false
 
@@ -52,6 +58,8 @@ module Whop_sdk
       field :metadata, -> { Internal::Types::Hash[String, Object] }, optional: false, nullable: true
 
       field :owner_user, -> { Internal::Types::Hash[String, Object] }, optional: false, nullable: true
+
+      field :product_page_config, -> { Whop_sdk::Types::ProductPageConfig }, optional: false, nullable: false
 
       field :product_tax_code, -> { Internal::Types::Hash[String, Object] }, optional: false, nullable: true
 

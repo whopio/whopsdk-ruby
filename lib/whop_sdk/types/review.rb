@@ -17,6 +17,8 @@ module Whop_sdk
 
       field :paid_for_product, -> { Internal::Types::Boolean }, optional: false, nullable: true
 
+      field :pinned, -> { Internal::Types::Boolean }, optional: false, nullable: false
+
       field :product, -> { Whop_sdk::Types::ReviewProduct }, optional: false, nullable: false
 
       field :published_at, -> { String }, optional: false, nullable: true

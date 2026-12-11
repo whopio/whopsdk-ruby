@@ -28,6 +28,7 @@ module Whop_sdk
       HN = "hn"
       EC = "ec"
       PY = "py"
+      BO = "bo"
     end
   end
 end

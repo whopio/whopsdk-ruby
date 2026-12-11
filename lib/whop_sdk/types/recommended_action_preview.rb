@@ -3,8 +3,8 @@
 module Whop_sdk
   module Types
     # The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A
-    # checkout change has `plan_id`. An email has `html`. A video ad has `video_url`. New shapes can be added, so skip a
-    # preview you do not recognize.
+    # checkout change has `plan_id`. An email has `html`. A video ad has `video_url`. A new version of an automation has
+    # `automation_id`. New shapes can be added, so skip a preview you do not recognize.
     class RecommendedActionPreview < Internal::Types::Model
       extend Whop_sdk::Internal::Types::Union
 
@@ -15,6 +15,8 @@ module Whop_sdk
       member -> { Whop_sdk::Types::RecommendedActionEmailPreview }
 
       member -> { Whop_sdk::Types::RecommendedActionAdVideoPreview }
+
+      member -> { Whop_sdk::Types::RecommendedActionAutomationPreview }
     end
   end
 end

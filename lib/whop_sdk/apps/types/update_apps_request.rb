@@ -53,6 +53,8 @@ module Whop_sdk
         field :skills_path, -> { String }, optional: true, nullable: false
 
         field :status, -> { Whop_sdk::Apps::Types::UpdateAppsRequestStatus }, optional: true, nullable: false
+
+        field :website_script_url, -> { String }, optional: true, nullable: false
       end
     end
   end

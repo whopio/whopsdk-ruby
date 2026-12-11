@@ -9,6 +9,8 @@ module Whop_sdk
         field :external_id, -> { String }, optional: true, nullable: false
 
         field :metadata, -> { Internal::Types::Hash[String, String] }, optional: true, nullable: false
+
+        field :website_script, -> { Whop_sdk::AppInstallations::Types::UpdateAppInstallationsRequestWebsiteScript }, optional: true, nullable: false
       end
     end
   end

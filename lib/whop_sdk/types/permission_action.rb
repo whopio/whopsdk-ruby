@@ -115,6 +115,7 @@ module Whop_sdk
       DEVELOPER_MANAGE_WEBHOOK = "developer:manage_webhook"
       DEVELOPER_UPDATE_APP = "developer:update_app"
       DEVELOPER_UPDATE_APP_AUTHORIZATION = "developer:update_app_authorization"
+      DEVELOPER_WEBSITE_SCRIPT_CREATE = "developer:website_script:create"
       DMS_CHANNEL_MANAGE = "dms:channel:manage"
       DMS_MESSAGE_MANAGE = "dms:message:manage"
       DMS_READ = "dms:read"

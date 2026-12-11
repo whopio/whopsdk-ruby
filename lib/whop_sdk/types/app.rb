@@ -106,6 +106,8 @@ module Whop_sdk
       field :status, -> { Whop_sdk::Types::AppStatus }, optional: false, nullable: false
 
       field :verified, -> { Internal::Types::Boolean }, optional: false, nullable: false
+
+      field :website_script_url, -> { String }, optional: false, nullable: true
     end
   end
 end

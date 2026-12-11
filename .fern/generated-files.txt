@@ -530,6 +530,7 @@ lib/whop_sdk/app_installations/types/post_app_installation_deleted_payload_api_v
 lib/whop_sdk/app_installations/types/post_app_installation_deleted_payload_type.rb
 lib/whop_sdk/app_installations/types/retrieve_app_installations_request.rb
 lib/whop_sdk/app_installations/types/update_app_installations_request.rb
+lib/whop_sdk/app_installations/types/update_app_installations_request_website_script.rb
 lib/whop_sdk/apps/categories/client.rb
 lib/whop_sdk/apps/categories/types/list_categories_request.rb
 lib/whop_sdk/apps/categories/types/list_categories_request_app_type.rb
@@ -2990,6 +2991,7 @@ lib/whop_sdk/types/app_domain_status.rb
 lib/whop_sdk/types/app_elements_used_item.rb
 lib/whop_sdk/types/app_icon.rb
 lib/whop_sdk/types/app_installation.rb
+lib/whop_sdk/types/app_installation_website_script.rb
 lib/whop_sdk/types/app_list_item.rb
 lib/whop_sdk/types/app_list_item_app_type.rb
 lib/whop_sdk/types/app_list_item_status.rb

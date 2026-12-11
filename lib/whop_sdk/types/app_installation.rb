@@ -18,6 +18,8 @@ module Whop_sdk
       field :requesting_reauthorization, -> { Internal::Types::Boolean }, optional: false, nullable: false
 
       field :updated_at, -> { String }, optional: false, nullable: false
+
+      field :website_script, -> { Whop_sdk::Types::AppInstallationWebsiteScript }, optional: false, nullable: true
     end
   end
 end

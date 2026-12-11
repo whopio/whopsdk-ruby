@@ -333,7 +333,8 @@ module Whop_sdk
         end
       end
 
-      # Cancels a membership, either immediately or at the end of the current billing period. Buyers cannot cancel
+      # Cancels a membership now and revokes access. To cancel at the end of the current billing period, or to undo a
+      # pending cancellation, send `cancel_at_period_end` to `PATCH /memberships/:id` instead. Buyers cannot cancel
       # buy-now-pay-later (`splitit`, `sezzle`) or non-trial split-pay memberships.
       #
       # @param request_options [Hash]

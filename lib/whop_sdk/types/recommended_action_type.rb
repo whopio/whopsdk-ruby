@@ -7,6 +7,8 @@ module Whop_sdk
 
       CREATE_MESSAGE_AUTOMATION = "create_message_automation"
       CREATE_EMAIL_AUTOMATION = "create_email_automation"
+      SEND_MESSAGE_BLAST = "send_message_blast"
+      SEND_EMAIL_BLAST = "send_email_blast"
       OPTIMIZE_MESSAGE_AUTOMATION = "optimize_message_automation"
       OPTIMIZE_EMAIL_AUTOMATION = "optimize_email_automation"
       IMPROVE_LANDING_PAGE = "improve_landing_page"

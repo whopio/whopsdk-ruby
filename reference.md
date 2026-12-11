@@ -26927,7 +26927,7 @@ client.livestreams.pin(id: "id")
 <dl>
 <dd>
 
-**experience_id:** `String` — ID of the livestreams experience that `position` counts in, prefixed `exp_`. Required with `position` when the livestream is in more than one experience.
+**experience_id:** `String` — ID of the livestream's experience, prefixed `exp_`. When given with `position`, it must match the livestream's experience.
     
 </dd>
 </dl>

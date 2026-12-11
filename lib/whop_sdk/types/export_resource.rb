@@ -32,6 +32,7 @@ module Whop_sdk
       WEBHOOKS = "webhooks"
       MEMBERS = "members"
       RECEIPTS = "receipts"
+      TAX_REPORTS = "tax_reports"
       UNCLAIMED_MEMBERSHIPS = "unclaimed_memberships"
       MEMBERSHIPS = "memberships"
       TRACKING_LINKS = "tracking_links"

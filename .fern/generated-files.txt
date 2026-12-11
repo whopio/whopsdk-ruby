@@ -208,6 +208,9 @@ lib/whop_sdk/accounts/types/list_accounts_request_status.rb
 lib/whop_sdk/accounts/types/list_accounts_response.rb
 lib/whop_sdk/accounts/types/list_accounts_response_page_info.rb
 lib/whop_sdk/accounts/types/me_accounts_request.rb
+lib/whop_sdk/accounts/types/post_account_deleted_payload.rb
+lib/whop_sdk/accounts/types/post_account_deleted_payload_api_version.rb
+lib/whop_sdk/accounts/types/post_account_deleted_payload_type.rb
 lib/whop_sdk/accounts/types/post_account_updated_payload.rb
 lib/whop_sdk/accounts/types/post_account_updated_payload_api_version.rb
 lib/whop_sdk/accounts/types/post_account_updated_payload_type.rb

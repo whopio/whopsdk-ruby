@@ -7,7 +7,7 @@ require_relative "custom.gemspec"
 Gem::Specification.new do |spec|
   spec.name = "whop_sdk"
   spec.authors = ["Whop"]
-  spec.version = "2.8.1"
+  spec.version = "2.9.0"
   spec.summary = "Ruby library for the Whop API"
   spec.description = "Typed access to the Whop API from Ruby, with helpers to verify webhooks and user tokens, " \
                      "authenticate with OIDC, and watch live reads."

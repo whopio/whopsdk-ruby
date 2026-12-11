@@ -85,9 +85,8 @@ module Whop_sdk
         end
       end
 
-      # Creates an API key for an account, an app, or your own user. A user API key acts as you and can only grant
-      # `ad_campaign:basic:read`, `ad_campaign:update`, `ad_pixel:manage`, `identity_token:create`,
-      # `member:journey:read`. The response is the only place the full `secret_key` is returned, so store it
+      # Creates an API key for an account, an app, or your own user. A user API key acts as you, with only the
+      # permissions you give it. The response is the only place the full `secret_key` is returned, so store it
       # immediately. This endpoint requires a user session. API keys cannot manage API keys.
       #
       # @param request_options [Hash]

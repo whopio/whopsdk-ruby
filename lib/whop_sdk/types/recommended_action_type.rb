@@ -14,6 +14,7 @@ module Whop_sdk
       IMPROVE_LANDING_PAGE = "improve_landing_page"
       FIX_BROKEN_WEBSITE = "fix_broken_website"
       IMPROVE_SEO = "improve_seo"
+      IMPROVE_SITE_SPEED = "improve_site_speed"
       CREATE_WEBSITE = "create_website"
       ADD_SEASONAL_CAMPAIGN = "add_seasonal_campaign"
       ADD_ORDER_BUMP = "add_order_bump"

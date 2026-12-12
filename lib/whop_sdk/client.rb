@@ -98,6 +98,11 @@ module Whop_sdk
       @apps ||= Whop_sdk::Apps::Client.new(client: @raw_client, base_url: @base_url, environment: @environment)
     end
 
+    # @return [Whop_sdk::Articles::Client]
+    def articles
+      @articles ||= Whop_sdk::Articles::Client.new(client: @raw_client, base_url: @base_url, environment: @environment)
+    end
+
     # @return [Whop_sdk::Audiences::Client]
     def audiences
       @audiences ||= Whop_sdk::Audiences::Client.new(client: @raw_client, base_url: @base_url, environment: @environment)

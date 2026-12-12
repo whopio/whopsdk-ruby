@@ -1281,6 +1281,10 @@ lib/whop_sdk/exports/types/post_export_failed_payload_api_version.rb
 lib/whop_sdk/exports/types/post_export_failed_payload_type.rb
 lib/whop_sdk/exports/types/retrieve_exports_request.rb
 lib/whop_sdk/external_accounts/client.rb
+lib/whop_sdk/external_accounts/resources/client.rb
+lib/whop_sdk/external_accounts/resources/types/list_resources_request.rb
+lib/whop_sdk/external_accounts/resources/types/list_resources_request_type.rb
+lib/whop_sdk/external_accounts/resources/types/list_resources_response.rb
 lib/whop_sdk/external_accounts/types/connect_external_accounts_request.rb
 lib/whop_sdk/external_accounts/types/connect_external_accounts_request_platform.rb
 lib/whop_sdk/external_accounts/types/connect_external_accounts_response.rb
@@ -1564,6 +1568,8 @@ lib/whop_sdk/members/types/post_member_updated_payload_type.rb
 lib/whop_sdk/members/types/retrieve_members_request.rb
 lib/whop_sdk/members/types/unsubscribe_members_request.rb
 lib/whop_sdk/members/types/update_members_request.rb
+lib/whop_sdk/members/types/update_members_request_external_resources_item.rb
+lib/whop_sdk/members/types/update_members_request_external_resources_item_type.rb
 lib/whop_sdk/members/types/update_members_request_metadata_value.rb
 lib/whop_sdk/members/types/update_members_request_unsubscribe_status.rb
 lib/whop_sdk/memberships/client.rb
@@ -3413,6 +3419,8 @@ lib/whop_sdk/types/external_account_connection_status.rb
 lib/whop_sdk/types/external_account_parent.rb
 lib/whop_sdk/types/external_account_parent_platform.rb
 lib/whop_sdk/types/external_account_platform.rb
+lib/whop_sdk/types/external_account_resource.rb
+lib/whop_sdk/types/external_account_resource_type.rb
 lib/whop_sdk/types/external_message.rb
 lib/whop_sdk/types/external_message_email.rb
 lib/whop_sdk/types/external_message_email_object.rb
@@ -3615,6 +3623,8 @@ lib/whop_sdk/types/media_asset_status.rb
 lib/whop_sdk/types/media_assets_ad_video.rb
 lib/whop_sdk/types/member.rb
 lib/whop_sdk/types/member_access_level.rb
+lib/whop_sdk/types/member_external_resource.rb
+lib/whop_sdk/types/member_external_resource_type.rb
 lib/whop_sdk/types/member_last_activity.rb
 lib/whop_sdk/types/member_last_activity_event.rb
 lib/whop_sdk/types/member_last_activity_event_event_name.rb

@@ -21,6 +21,7 @@ module Whop_sdk
         STRIPE = "stripe"
         SHOPIFY = "shopify"
         SQUARE = "square"
+        SLACK = "slack"
       end
     end
   end

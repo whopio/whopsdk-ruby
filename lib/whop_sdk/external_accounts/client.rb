@@ -250,6 +250,11 @@ module Whop_sdk
           raise error_class.new(response.body, code: code)
         end
       end
+
+      # @return [Whop_sdk::Resources::Client]
+      def resources
+        @resources ||= Whop_sdk::ExternalAccounts::Resources::Client.new(client: @client, base_url: @base_url, environment: @environment)
+      end
     end
   end
 end

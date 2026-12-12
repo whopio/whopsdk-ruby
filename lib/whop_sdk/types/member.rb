@@ -17,6 +17,8 @@ module Whop_sdk
 
       field :email, -> { String }, optional: false, nullable: true
 
+      field :external_resources, -> { Internal::Types::Array[Whop_sdk::Types::MemberExternalResource] }, optional: false, nullable: true
+
       field :id, -> { String }, optional: false, nullable: false
 
       field :joined_at, -> { String }, optional: false, nullable: false

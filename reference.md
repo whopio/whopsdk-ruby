@@ -236,7 +236,7 @@ client.account_links.create(
 <dl>
 <dd>
 
-**use_case:** `Whop_sdk::Types::AccountLinkUseCases` — The purpose of the account link, such as hosted payouts portal or hosted KYC onboarding.
+**use_case:** `Whop_sdk::Types::AccountLinkUseCases` — The purpose of the account link, such as the hosted payouts portal, the hosted cards portal or hosted KYC onboarding.
     
 </dd>
 </dl>

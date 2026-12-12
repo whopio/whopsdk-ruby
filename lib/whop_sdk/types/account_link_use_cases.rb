@@ -7,6 +7,7 @@ module Whop_sdk
 
       ACCOUNT_ONBOARDING = "account_onboarding"
       PAYOUTS_PORTAL = "payouts_portal"
+      CARDS_PORTAL = "cards_portal"
     end
   end
 end

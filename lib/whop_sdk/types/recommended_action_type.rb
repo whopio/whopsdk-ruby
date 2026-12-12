@@ -19,6 +19,7 @@ module Whop_sdk
       ADD_SEASONAL_CAMPAIGN = "add_seasonal_campaign"
       ADD_ORDER_BUMP = "add_order_bump"
       ADD_LEAD_CAPTURE = "add_lead_capture"
+      ADD_COMPETITOR_COMPARISON = "add_competitor_comparison"
       OPTIMIZE_CHECKOUT = "optimize_checkout"
       ADD_PAYMENT_METHOD = "add_payment_method"
       MAKE_CHECKOUT_ONBRAND = "make_checkout_onbrand"

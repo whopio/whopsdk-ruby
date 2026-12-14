@@ -278,9 +278,9 @@ module Whop_sdk
         end
       end
 
-      # Enrolls members into an active automation at the first step of its published version: the members you name, or
-      # every member `GET /members` lists with the filters you pass, as they match now. Members already in the
-      # automation are skipped. Enrolling runs in the background, so this returns the automation right away and
+      # Enrolls members into an active automation at the first step of its published version. These are the members you
+      # name, or every member `GET /members` lists with the filters you pass, as they match now. A member already in the
+      # automation enrolls again. Enrolling runs in the background, so this returns the automation right away and
       # `active_enrollments_count` grows as members enroll.
       #
       # @param request_options [Hash]

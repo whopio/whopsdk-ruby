@@ -1127,7 +1127,7 @@ client.accounts.update(id: "id")
 <dl>
 <dd>
 
-**payment_controls:** `Whop_sdk::Accounts::Types::UpdateAccountsRequestPaymentControls` — Payment controls to change. Only `resolution_center_auto_refund` can change. Whop ignores the other fields, so you can send back the object from `GET`. Requires the `payment:resolution_center` and `company:balance:read` scopes.
+**payment_controls:** `Whop_sdk::Accounts::Types::UpdateAccountsRequestPaymentControls` — Payment controls to change. Only `resolution_center_auto_refund` and `reserve` can change. Whop ignores the other fields, so you can send back the object from `GET`. `resolution_center_auto_refund` requires the `payment:resolution_center` and `company:balance:read` scopes. `reserve` requires `company:balance:read`.
     
 </dd>
 </dl>

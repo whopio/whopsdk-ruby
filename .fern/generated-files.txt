@@ -236,6 +236,8 @@ lib/whop_sdk/accounts/types/update_accounts_request_onboarding_type.rb
 lib/whop_sdk/accounts/types/update_accounts_request_opengraph_image.rb
 lib/whop_sdk/accounts/types/update_accounts_request_opengraph_image_variant.rb
 lib/whop_sdk/accounts/types/update_accounts_request_payment_controls.rb
+lib/whop_sdk/accounts/types/update_accounts_request_payment_controls_reserve.rb
+lib/whop_sdk/accounts/types/update_accounts_request_payment_controls_reserve_set_by.rb
 lib/whop_sdk/accounts/types/update_accounts_request_payment_controls_resolution_center_auto_refund.rb
 lib/whop_sdk/accounts/types/update_accounts_request_privacy_policy.rb
 lib/whop_sdk/accounts/types/update_accounts_request_return_policy.rb
@@ -2872,6 +2874,7 @@ lib/whop_sdk/types/account_required_action_action.rb
 lib/whop_sdk/types/account_required_action_status.rb
 lib/whop_sdk/types/account_reserve.rb
 lib/whop_sdk/types/account_reserve_control.rb
+lib/whop_sdk/types/account_reserve_control_set_by.rb
 lib/whop_sdk/types/account_reserve_type.rb
 lib/whop_sdk/types/account_reserve_type_type.rb
 lib/whop_sdk/types/account_reserve_unlock.rb

@@ -25,10 +25,15 @@ module Whop_sdk
       ADD_ORDER_BUMP = "add_order_bump"
       ADD_LEAD_CAPTURE = "add_lead_capture"
       ADD_COMPETITOR_COMPARISON = "add_competitor_comparison"
+      ADD_ANNUAL_PLAN = "add_annual_plan"
+      ADD_PAYMENT_PLAN = "add_payment_plan"
+      ADD_FREE_TRIAL = "add_free_trial"
+      ADD_SOCIAL_PROOF = "add_social_proof"
       OPTIMIZE_CHECKOUT = "optimize_checkout"
       ADD_PAYMENT_METHOD = "add_payment_method"
       MAKE_CHECKOUT_ONBRAND = "make_checkout_onbrand"
       CREATE_AND_LAUNCH_AD_CAMPAIGN = "create_and_launch_ad_campaign"
+      REFRESH_AD_CREATIVE = "refresh_ad_creative"
     end
   end
 end

@@ -4424,6 +4424,7 @@ lib/whop_sdk/users/oauth_grants/types/list_oauth_grants_request_direction.rb
 lib/whop_sdk/users/oauth_grants/types/list_oauth_grants_request_order.rb
 lib/whop_sdk/users/oauth_grants/types/list_oauth_grants_response.rb
 lib/whop_sdk/users/oauth_grants/types/list_oauth_grants_response_page_info.rb
+lib/whop_sdk/users/oauth_grants/types/revoke_oauth_grants_request.rb
 lib/whop_sdk/users/passkeys/client.rb
 lib/whop_sdk/users/passkeys/types/challenge_passkeys_request.rb
 lib/whop_sdk/users/passkeys/types/challenge_passkeys_request_challenge_type.rb

@@ -123,6 +123,47 @@ module Whop_sdk
             raise error_class.new(response.body, code: code)
           end
         end
+
+        # Revokes one of the authenticated user's own OAuth grants. The app's refresh tokens stop working immediately.
+        # An access token the app already has stays valid until it expires, at most one hour later. The grant stays in
+        # the list with `revoked_at` set and no `scopes`. The app must ask the user to authorize it again to get access
+        # back. Revoking a grant that is already revoked changes nothing. A grant that belongs to another user returns
+        # 404. Requires a user session. An API key or an OAuth token is refused.
+        #
+        # @param request_options [Hash]
+        # @param params [Hash]
+        # @option request_options [String] :base_url
+        # @option request_options [Hash{String => Object}] :additional_headers
+        # @option request_options [Hash{String => Object}] :additional_query_parameters
+        # @option request_options [Hash{String => Object}] :additional_body_parameters
+        # @option request_options [Integer] :timeout_in_seconds
+        # @option params [String] :id
+        #
+        # @example
+        #   client.users.oauth_grants.revoke(id: "id")
+        #
+        # @return [Whop_sdk::Types::OauthGrant]
+        def revoke(request_options: {}, **params)
+          params = Whop_sdk::Internal::Types::Utils.normalize_keys(params)
+          request = Whop_sdk::Internal::JSON::Request.new(
+            base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
+            method: "POST",
+            path: "users/me/oauth_grants/#{URI.encode_uri_component(params[:id].to_s)}/revoke",
+            request_options: request_options
+          )
+          begin
+            response = @client.send(request)
+          rescue Net::HTTPRequestTimeout
+            raise Whop_sdk::Errors::TimeoutError
+          end
+          code = response.code.to_i
+          if code.between?(200, 299)
+            (response.body.to_s.empty? ? nil : Whop_sdk::Types::OauthGrant.load(response.body))
+          else
+            error_class = Whop_sdk::Errors::ResponseError.subclass_for_code(code)
+            raise error_class.new(response.body, code: code)
+          end
+        end
       end
     end
   end

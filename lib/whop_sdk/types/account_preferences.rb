@@ -61,6 +61,8 @@ module Whop_sdk
 
       field :feedback_options, -> { Internal::Types::Array[Whop_sdk::Types::FeedbackOption] }, optional: false, nullable: false
 
+      field :invoice_reminder_emails, -> { Internal::Types::Boolean }, optional: false, nullable: false
+
       field :merchant_of_record, -> { Whop_sdk::Types::AccountPreferencesMerchantOfRecord }, optional: false, nullable: true
 
       field :off_session_payment_rules, -> { Internal::Types::Boolean }, optional: false, nullable: false

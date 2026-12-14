@@ -14,6 +14,8 @@ module Whop_sdk
         AI_CHAT_ASK_QUESTION = "ai_chat_ask_question"
         API_REPORT_FEEDBACK = "api_report_feedback"
         API_ASK_QUESTION = "api_ask_question"
+        IOS_REPORT_FEEDBACK = "ios_report_feedback"
+        ANDROID_REPORT_FEEDBACK = "android_report_feedback"
       end
     end
   end

@@ -13,6 +13,7 @@ module Whop_sdk
         QUICKBOOKS = "quickbooks"
         STRIPE = "stripe"
         SQUARE = "square"
+        PAYPAL = "paypal"
         SLACK = "slack"
       end
     end

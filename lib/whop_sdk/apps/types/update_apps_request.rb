@@ -6,6 +6,8 @@ module Whop_sdk
       class UpdateAppsRequest < Internal::Types::Model
         field :id, -> { String }, optional: false, nullable: false
 
+        field :app_script_url, -> { String }, optional: true, nullable: false
+
         field :app_store_description, -> { String }, optional: true, nullable: false
 
         field :app_type, -> { Whop_sdk::Apps::Types::UpdateAppsRequestAppType }, optional: true, nullable: false
@@ -53,8 +55,6 @@ module Whop_sdk
         field :skills_path, -> { String }, optional: true, nullable: false
 
         field :status, -> { Whop_sdk::Apps::Types::UpdateAppsRequestStatus }, optional: true, nullable: false
-
-        field :website_script_url, -> { String }, optional: true, nullable: false
       end
     end
   end

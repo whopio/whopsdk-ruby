@@ -7,6 +7,8 @@ module Whop_sdk
 
       field :api_key, -> { Whop_sdk::Types::AppAPIKey }, optional: false, nullable: true
 
+      field :app_script_url, -> { String }, optional: false, nullable: true
+
       field :app_store_description, -> { String }, optional: false, nullable: true
 
       field :app_type, -> { Whop_sdk::Types::AppAppType }, optional: false, nullable: false
@@ -106,8 +108,6 @@ module Whop_sdk
       field :status, -> { Whop_sdk::Types::AppStatus }, optional: false, nullable: false
 
       field :verified, -> { Internal::Types::Boolean }, optional: false, nullable: false
-
-      field :website_script_url, -> { String }, optional: false, nullable: true
     end
   end
 end

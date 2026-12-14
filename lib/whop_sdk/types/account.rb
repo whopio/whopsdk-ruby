@@ -27,8 +27,6 @@ module Whop_sdk
 
       field :cards, -> { Whop_sdk::Types::AccountCards }, optional: false, nullable: true
 
-      field :checkout_limit_usd, -> { Integer }, optional: false, nullable: false
-
       field :collect_vat_id, -> { Internal::Types::Boolean }, optional: false, nullable: false
 
       field :company_formation, -> { Whop_sdk::Types::AccountCompanyFormation }, optional: false, nullable: false

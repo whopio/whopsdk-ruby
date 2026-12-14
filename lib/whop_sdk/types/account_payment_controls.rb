@@ -3,6 +3,8 @@
 module Whop_sdk
   module Types
     class AccountPaymentControls < Internal::Types::Model
+      field :checkout_limit, -> { Whop_sdk::Types::Money }, optional: false, nullable: true
+
       field :dispute_alert_auto_refund, -> { Whop_sdk::Types::AccountDisputeAlertAutoRefundControl }, optional: false, nullable: false
 
       field :dispute_alert_fee_usd, -> { Integer }, optional: false, nullable: true

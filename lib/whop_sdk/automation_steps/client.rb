@@ -261,10 +261,7 @@ module Whop_sdk
       # @option params [String] :id
       #
       # @example
-      #   client.automation_steps.preview(
-      #     id: "id",
-      #     member_id: "mber_xxxxxxxxxxxxxx"
-      #   )
+      #   client.automation_steps.preview(id: "id")
       #
       # @return [Whop_sdk::Types::AutomationStepPreview]
       def preview(request_options: {}, **params)

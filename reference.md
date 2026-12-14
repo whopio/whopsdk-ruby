@@ -10662,10 +10662,7 @@ Runs an `email`, `message` or `logic_branch` step's code for one member, as if t
 <dd>
 
 ```ruby
-client.automation_steps.preview(
-  id: "id",
-  member_id: "mber_xxxxxxxxxxxxxx"
-)
+client.automation_steps.preview(id: "id")
 ```
 </dd>
 </dl>
@@ -10688,7 +10685,7 @@ client.automation_steps.preview(
 <dl>
 <dd>
 
-**member_id:** `String` — The member to preview the step for, prefixed `mber_`.
+**account_id:** `String` — The account to preview for, prefixed `biz_`. Required without `member_id`.
     
 </dd>
 </dl>
@@ -10696,7 +10693,15 @@ client.automation_steps.preview(
 <dl>
 <dd>
 
-**trigger_resource_id:** `String` — ID of the record the automation's trigger event was about for this member, such as a `pay_` payment.
+**member_id:** `String` — The member to preview the step for, prefixed `mber_`. Without one, the step previews with its code's `example`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**trigger_resource_id:** `String` — ID of the record the automation's trigger event was about for this member, such as a `pay_` payment. Needs `member_id`.
     
 </dd>
 </dl>

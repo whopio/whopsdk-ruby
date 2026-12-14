@@ -6,7 +6,9 @@ module Whop_sdk
       class PreviewAutomationStepsRequest < Internal::Types::Model
         field :id, -> { String }, optional: false, nullable: false
 
-        field :member_id, -> { String }, optional: false, nullable: false
+        field :account_id, -> { String }, optional: true, nullable: false
+
+        field :member_id, -> { String }, optional: true, nullable: false
 
         field :trigger_resource_id, -> { String }, optional: true, nullable: false
       end

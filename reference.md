@@ -15154,6 +15154,14 @@ client.checkout_configurations.create(
 <dl>
 <dd>
 
+**trial_eligibility:** `Whop_sdk::CheckoutConfigurations::Types::CreateCheckoutConfigurationsRequestTrialEligibility` — `once_per_variant` skips repeat trials. `always` ignores history and requires `plan:update`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **variant:** `Whop_sdk::CheckoutConfigurations::Types::CreateCheckoutConfigurationsRequestVariant` — Variant attributes used to create or find a variant for this checkout configuration. Mutually exclusive with `variant_id`.
     
 </dd>

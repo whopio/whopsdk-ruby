@@ -27,6 +27,8 @@ module Whop_sdk
 
       field :three_ds_level, -> { Whop_sdk::Types::CheckoutConfigurationThreeDsLevel }, optional: false, nullable: true
 
+      field :trial_eligibility, -> { Whop_sdk::Types::CheckoutConfigurationTrialEligibility }, optional: false, nullable: false
+
       field :updated_at, -> { String }, optional: false, nullable: false
 
       field :variant, -> { Whop_sdk::Types::CheckoutConfigurationVariant }, optional: false, nullable: true

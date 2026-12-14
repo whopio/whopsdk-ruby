@@ -22,6 +22,8 @@ module Whop_sdk
 
         field :three_ds_level, -> { Whop_sdk::CheckoutConfigurations::Types::CreateCheckoutConfigurationsRequestThreeDsLevel }, optional: true, nullable: false
 
+        field :trial_eligibility, -> { Whop_sdk::CheckoutConfigurations::Types::CreateCheckoutConfigurationsRequestTrialEligibility }, optional: true, nullable: false
+
         field :variant, -> { Whop_sdk::CheckoutConfigurations::Types::CreateCheckoutConfigurationsRequestVariant }, optional: true, nullable: false
 
         field :variant_id, -> { String }, optional: true, nullable: false

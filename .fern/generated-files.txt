@@ -1634,11 +1634,6 @@ lib/whop_sdk/messages/types/list_reactions_messages_response_page_info.rb
 lib/whop_sdk/messages/types/pin_messages_request.rb
 lib/whop_sdk/messages/types/post_chat_message_created_payload.rb
 lib/whop_sdk/messages/types/post_chat_message_created_payload_api_version.rb
-lib/whop_sdk/messages/types/post_chat_message_created_payload_data.rb
-lib/whop_sdk/messages/types/post_chat_message_created_payload_data_audience.rb
-lib/whop_sdk/messages/types/post_chat_message_created_payload_data_audience_type.rb
-lib/whop_sdk/messages/types/post_chat_message_created_payload_data_channel.rb
-lib/whop_sdk/messages/types/post_chat_message_created_payload_data_channel_type.rb
 lib/whop_sdk/messages/types/post_chat_message_created_payload_type.rb
 lib/whop_sdk/messages/types/react_messages_request.rb
 lib/whop_sdk/messages/types/retrieve_messages_request.rb

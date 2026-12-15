@@ -22,6 +22,7 @@ module Whop_sdk
       ACCEPT_PAYOUT_TERMS = "accept_payout_terms"
       ENABLE_TWO_FACTOR_AUTHENTICATION = "enable_two_factor_authentication"
       RESPOND_TO_ABUSE_REPORT = "respond_to_abuse_report"
+      UPDATE_EXTERNAL_ACCOUNT = "update_external_account"
     end
   end
 end

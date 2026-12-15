@@ -23,6 +23,7 @@ module Whop_sdk
       ENABLE_TWO_FACTOR_AUTHENTICATION = "enable_two_factor_authentication"
       RESPOND_TO_ABUSE_REPORT = "respond_to_abuse_report"
       UPDATE_EXTERNAL_ACCOUNT = "update_external_account"
+      NEGATIVE_BALANCE_REPAYMENT = "negative_balance_repayment"
     end
   end
 end

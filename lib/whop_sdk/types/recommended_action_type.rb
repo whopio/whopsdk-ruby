@@ -29,6 +29,7 @@ module Whop_sdk
       FIX_BROKEN_WEBSITE = "fix_broken_website"
       IMPROVE_SEO = "improve_seo"
       IMPROVE_SITE_SPEED = "improve_site_speed"
+      GENERATE_BLOG_POSTS = "generate_blog_posts"
       CREATE_WEBSITE = "create_website"
       ADD_SEASONAL_CAMPAIGN = "add_seasonal_campaign"
       ADD_ORDER_BUMP = "add_order_bump"

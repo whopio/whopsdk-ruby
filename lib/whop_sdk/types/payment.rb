@@ -23,6 +23,8 @@ module Whop_sdk
 
       field :checkout_origin, -> { String }, optional: false, nullable: true
 
+      field :checkout_session_id, -> { String }, optional: false, nullable: true
+
       field :checkout_surface, -> { Whop_sdk::Types::PaymentCheckoutSurface }, optional: false, nullable: true
 
       field :client_secret, -> { String }, optional: false, nullable: true

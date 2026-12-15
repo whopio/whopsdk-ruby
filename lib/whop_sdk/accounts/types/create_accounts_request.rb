@@ -18,6 +18,8 @@ module Whop_sdk
 
         field :metadata, -> { Internal::Types::Hash[String, Object] }, optional: true, nullable: false
 
+        field :negative_balance_liability, -> { Whop_sdk::Accounts::Types::CreateAccountsRequestNegativeBalanceLiability }, optional: true, nullable: false
+
         field :orchestration_enabled, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
         field :reassign_external_id, -> { Internal::Types::Boolean }, optional: true, nullable: false

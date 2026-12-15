@@ -529,6 +529,14 @@ client.accounts.create
 <dl>
 <dd>
 
+**negative_balance_liability:** `Whop_sdk::Accounts::Types::CreateAccountsRequestNegativeBalanceLiability` — Who is liable when this subaccount can't pay back a negative balance: `platform` or `whop`. Defaults to your platform's `covers_subaccount_negative_balances`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **orchestration_enabled:** `Internal::Types::Boolean` — Whether payment orchestration is enabled for this account. Requires payout:account:update. Omit to preserve the existing setting or creation default.
     
 </dd>

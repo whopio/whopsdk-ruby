@@ -189,6 +189,7 @@ lib/whop_sdk/accounts/reserves/client.rb
 lib/whop_sdk/accounts/reserves/types/list_reserves_request.rb
 lib/whop_sdk/accounts/reserves/types/list_reserves_response.rb
 lib/whop_sdk/accounts/types/create_accounts_request.rb
+lib/whop_sdk/accounts/types/create_accounts_request_negative_balance_liability.rb
 lib/whop_sdk/accounts/types/delete_accounts_request.rb
 lib/whop_sdk/accounts/types/delete_accounts_response.rb
 lib/whop_sdk/accounts/types/form_company_accounts_request.rb
@@ -2863,6 +2864,7 @@ lib/whop_sdk/types/account_level.rb
 lib/whop_sdk/types/account_link.rb
 lib/whop_sdk/types/account_link_use_cases.rb
 lib/whop_sdk/types/account_merchant_of_record.rb
+lib/whop_sdk/types/account_negative_balance_liability.rb
 lib/whop_sdk/types/account_onboarding_type.rb
 lib/whop_sdk/types/account_opengraph_image_variant.rb
 lib/whop_sdk/types/account_parent.rb

@@ -73,6 +73,8 @@ module Whop_sdk
 
       field :metadata, -> { Internal::Types::Hash[String, Object] }, optional: false, nullable: false
 
+      field :negative_balance_liability, -> { Whop_sdk::Types::AccountNegativeBalanceLiability }, optional: false, nullable: true
+
       field :onboarding_type, -> { Whop_sdk::Types::AccountOnboardingType }, optional: false, nullable: true
 
       field :opengraph_image_url, -> { String }, optional: false, nullable: true

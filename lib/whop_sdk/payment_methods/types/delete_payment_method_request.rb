@@ -7,8 +7,6 @@ module Whop_sdk
         field :id, -> { String }, optional: false, nullable: false
 
         field :member_id, -> { String }, optional: true, nullable: false
-
-        field :account_id, -> { String }, optional: true, nullable: false
       end
     end
   end

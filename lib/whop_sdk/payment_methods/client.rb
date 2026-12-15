@@ -14,11 +14,8 @@ module Whop_sdk
         @environment = environment
       end
 
-      # Returns a paginated list of saved payment methods for a member or account, or for the authenticated user when
-      # you pass neither.
-      #
-      # Required permissions:
-      #  - `member:payment_methods:read`
+      # Lists saved payment methods, newest first. Pass `member_id` for a member's wallet, or `account_id` for the
+      # account's own wallet. Pass neither to list your own saved payment methods.
       #
       # @param request_options [Hash]
       # @param params [Hash]
@@ -27,43 +24,33 @@ module Whop_sdk
       # @option request_options [Hash{String => Object}] :additional_query_parameters
       # @option request_options [Hash{String => Object}] :additional_body_parameters
       # @option request_options [Integer] :timeout_in_seconds
-      # @option params [String, nil] :after
-      # @option params [String, nil] :before
-      # @option params [Integer, nil] :first
-      # @option params [Integer, nil] :last
       # @option params [String, nil] :member_id
-      # @option params [Whop_sdk::Types::Direction, nil] :direction
+      # @option params [String, nil] :account_id
       # @option params [String, nil] :created_before
       # @option params [String, nil] :created_after
-      # @option params [Whop_sdk::Types::FutureUsageTypes, nil] :future_usage
+      # @option params [Whop_sdk::PaymentMethods::Types::ListPaymentMethodsRequestFutureUsage, nil] :future_usage
       # @option params [Whop_sdk::Types::PaymentMethodTypes, nil] :payment_method_types
       # @option params [Whop_sdk::Types::CardBrands, nil] :card_brands
       # @option params [Whop_sdk::Types::CardFundingTypes, nil] :card_funding_types
       # @option params [Boolean, nil] :has_payer_document
       # @option params [Boolean, nil] :expired
       # @option params [Boolean, nil] :broken
-      # @option params [String, nil] :account_id
+      # @option params [Whop_sdk::PaymentMethods::Types::ListPaymentMethodsRequestOrder, nil] :order
+      # @option params [Whop_sdk::PaymentMethods::Types::ListPaymentMethodsRequestDirection, nil] :direction
+      # @option params [Integer, nil] :first
+      # @option params [String, nil] :after
+      # @option params [Integer, nil] :last
+      # @option params [String, nil] :before
       #
       # @example
-      #   client.payment_methods.list(
-      #     first: 42,
-      #     last: 42,
-      #     member_id: "mber_xxxxxxxxxxxxx",
-      #     created_before: "2023-12-01T05:00:00Z",
-      #     created_after: "2023-12-01T05:00:00Z",
-      #     account_id: "biz_xxxxxxxxxxxxxx"
-      #   )
+      #   client.payment_methods.list
       #
       # @return [Whop_sdk::PaymentMethods::Types::ListPaymentMethodsResponse]
       def list(request_options: {}, **params)
         params = Whop_sdk::Internal::Types::Utils.normalize_keys(params)
         query_params = {}
-        query_params["after"] = params[:after] if params.key?(:after)
-        query_params["before"] = params[:before] if params.key?(:before)
-        query_params["first"] = params[:first] if params.key?(:first)
-        query_params["last"] = params[:last] if params.key?(:last)
         query_params["member_id"] = params[:member_id] if params.key?(:member_id)
-        query_params["direction"] = params[:direction] if params.key?(:direction)
+        query_params["account_id"] = params[:account_id] if params.key?(:account_id)
         query_params["created_before"] = params[:created_before] if params.key?(:created_before)
         query_params["created_after"] = params[:created_after] if params.key?(:created_after)
         query_params["future_usage"] = params[:future_usage] if params.key?(:future_usage)
@@ -73,7 +60,12 @@ module Whop_sdk
         query_params["has_payer_document"] = params[:has_payer_document] if params.key?(:has_payer_document)
         query_params["expired"] = params[:expired] if params.key?(:expired)
         query_params["broken"] = params[:broken] if params.key?(:broken)
-        query_params["account_id"] = params[:account_id] if params.key?(:account_id)
+        query_params["order"] = params[:order] if params.key?(:order)
+        query_params["direction"] = params[:direction] if params.key?(:direction)
+        query_params["first"] = params[:first] if params.key?(:first)
+        query_params["after"] = params[:after] if params.key?(:after)
+        query_params["last"] = params[:last] if params.key?(:last)
+        query_params["before"] = params[:before] if params.key?(:before)
 
         Whop_sdk::Internal::CursorItemIterator.new(
           cursor_field: :end_cursor,
@@ -104,11 +96,8 @@ module Whop_sdk
         end
       end
 
-      # Retrieves a saved payment method from a member's wallet when you pass `member_id` or `account_id`, or from your
-      # own otherwise.
-      #
-      # Required permissions:
-      #  - `member:payment_methods:read`
+      # Retrieves a saved payment method. Pass `member_id` or `account_id` to look in that wallet. Pass neither to look
+      # in your own saved payment methods.
       #
       # @param request_options [Hash]
       # @param params [Hash]
@@ -122,11 +111,7 @@ module Whop_sdk
       # @option params [String, nil] :account_id
       #
       # @example
-      #   client.payment_methods.retrieve(
-      #     id: "payt_xxxxxxxxxxxxx",
-      #     member_id: "mber_xxxxxxxxxxxxx",
-      #     account_id: "biz_xxxxxxxxxxxxxx"
-      #   )
+      #   client.payment_methods.retrieve(id: "id")
       #
       # @return [Whop_sdk::Types::PaymentMethod]
       def retrieve(request_options: {}, **params)
@@ -156,10 +141,8 @@ module Whop_sdk
         end
       end
 
-      # Delete a saved payment method. Cannot delete a payment method attached to an active subscription.
-      #
-      # Required permissions:
-      #  - `member:payment_methods:manage`
+      # Deletes a saved payment method. Pass `member_id` to remove it from that member's wallet. Pass nothing to delete
+      # one of your own. A payment method on an active subscription cannot be deleted.
       #
       # @param request_options [Hash]
       # @param params [Hash]
@@ -170,21 +153,15 @@ module Whop_sdk
       # @option request_options [Integer] :timeout_in_seconds
       # @option params [String] :id
       # @option params [String, nil] :member_id
-      # @option params [String, nil] :account_id
       #
       # @example
-      #   client.payment_methods.delete_payment_method(
-      #     id: "payt_xxxxxxxxxxxxx",
-      #     member_id: "mber_xxxxxxxxxxxxx",
-      #     account_id: "biz_xxxxxxxxxxxxxx"
-      #   )
+      #   client.payment_methods.delete_payment_method(id: "id")
       #
-      # @return [Boolean]
+      # @return [Whop_sdk::PaymentMethods::Types::DeletePaymentMethodResponse]
       def delete_payment_method(request_options: {}, **params)
         params = Whop_sdk::Internal::Types::Utils.normalize_keys(params)
         query_params = {}
         query_params["member_id"] = params[:member_id] if params.key?(:member_id)
-        query_params["account_id"] = params[:account_id] if params.key?(:account_id)
 
         request = Whop_sdk::Internal::JSON::Request.new(
           base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
@@ -200,7 +177,7 @@ module Whop_sdk
         end
         code = response.code.to_i
         if code.between?(200, 299)
-          (response.body.to_s.empty? ? nil : JSON.parse(response.body, symbolize_names: true))
+          (response.body.to_s.empty? ? nil : Whop_sdk::PaymentMethods::Types::DeletePaymentMethodResponse.load(response.body))
         else
           error_class = Whop_sdk::Errors::ResponseError.subclass_for_code(code)
           raise error_class.new(response.body, code: code)

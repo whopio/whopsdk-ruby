@@ -32666,7 +32666,7 @@ client.payment_method_types.create_card_present_session(
 </dl>
 </details>
 
-## PaymentMethods
+## Payment Methods
 <details><summary><code>client.payment_methods.<a href="/lib/whop_sdk/payment_methods/client.rb">list</a>() -> Whop_sdk::PaymentMethods::Types::ListPaymentMethodsResponse</code></summary>
 <dl>
 <dd>
@@ -32679,10 +32679,7 @@ client.payment_method_types.create_card_present_session(
 <dl>
 <dd>
 
-Returns a paginated list of saved payment methods for a member or account, or for the authenticated user when you pass neither.
-
-Required permissions:
- - `member:payment_methods:read`
+Lists saved payment methods, newest first. Pass `member_id` for a member's wallet, or `account_id` for the account's own wallet. Pass neither to list your own saved payment methods.
 </dd>
 </dl>
 </dd>
@@ -32697,14 +32694,7 @@ Required permissions:
 <dd>
 
 ```ruby
-client.payment_methods.list(
-  first: 42,
-  last: 42,
-  member_id: "mber_xxxxxxxxxxxxx",
-  created_before: "2023-12-01T05:00:00Z",
-  created_after: "2023-12-01T05:00:00Z",
-  account_id: "biz_xxxxxxxxxxxxxx"
-)
+client.payment_methods.list
 ```
 </dd>
 </dl>
@@ -32719,7 +32709,7 @@ client.payment_methods.list(
 <dl>
 <dd>
 
-**after:** `String` — Returns the elements in the list that come after the specified cursor.
+**member_id:** `String` — The member whose wallet to list, prefixed `mber_`. Provide this or `account_id`, not both.
     
 </dd>
 </dl>
@@ -32727,7 +32717,7 @@ client.payment_methods.list(
 <dl>
 <dd>
 
-**before:** `String` — Returns the elements in the list that come before the specified cursor.
+**account_id:** `String` — The account whose own wallet to list, prefixed `biz_`. Provide this or `member_id`, not both.
     
 </dd>
 </dl>
@@ -32735,7 +32725,7 @@ client.payment_methods.list(
 <dl>
 <dd>
 
-**first:** `Integer` — Returns the first _n_ elements from the list.
+**created_before:** `String` — Only payment methods saved before this ISO 8601 timestamp.
     
 </dd>
 </dl>
@@ -32743,7 +32733,7 @@ client.payment_methods.list(
 <dl>
 <dd>
 
-**last:** `Integer` — Returns the last _n_ elements from the list.
+**created_after:** `String` — Only payment methods saved after this ISO 8601 timestamp.
     
 </dd>
 </dl>
@@ -32751,7 +32741,7 @@ client.payment_methods.list(
 <dl>
 <dd>
 
-**member_id:** `String` — The unique identifier of the member to list payment methods for. Omit this and account_id to list your own saved payment methods.
+**future_usage:** `Whop_sdk::PaymentMethods::Types::ListPaymentMethodsRequestFutureUsage` — Only payment methods that can be charged this way. `on_session` leaves out saved Apple Pay and Google Pay cards. They cannot be charged again while the buyer is present. `off_session` keeps every saved payment method.
     
 </dd>
 </dl>
@@ -32759,7 +32749,7 @@ client.payment_methods.list(
 <dl>
 <dd>
 
-**direction:** `Whop_sdk::Types::Direction` 
+**payment_method_types:** `Whop_sdk::Types::PaymentMethodTypes` — Only payment methods of these types. Pass the eligible `type` values from the payment method types catalogue, so the list holds only methods the purchase can take.
     
 </dd>
 </dl>
@@ -32767,7 +32757,7 @@ client.payment_methods.list(
 <dl>
 <dd>
 
-**created_before:** `String` — Only return payment methods created before this timestamp.
+**card_brands:** `Whop_sdk::Types::CardBrands` — Only cards on these networks, such as the networks the seller accepts. Payment methods that are not cards are not filtered.
     
 </dd>
 </dl>
@@ -32775,7 +32765,7 @@ client.payment_methods.list(
 <dl>
 <dd>
 
-**created_after:** `String` — Only return payment methods created after this timestamp.
+**card_funding_types:** `Whop_sdk::Types::CardFundingTypes` — Only cards funded this way. A card with an unknown funding type is left out. Payment methods that are not cards are not filtered.
     
 </dd>
 </dl>
@@ -32783,7 +32773,7 @@ client.payment_methods.list(
 <dl>
 <dd>
 
-**future_usage:** `Whop_sdk::Types::FutureUsageTypes` 
+**has_payer_document:** `Internal::Types::Boolean` — Filter cards by whether they have the payer identity document that their payment provider requires. Payment methods that are not cards are not filtered.
     
 </dd>
 </dl>
@@ -32791,7 +32781,7 @@ client.payment_methods.list(
 <dl>
 <dd>
 
-**payment_method_types:** `Whop_sdk::Types::PaymentMethodTypes` — Only return payment methods of these types. Pass the eligible `type` values from the payment method types catalogue so the list holds nothing the purchase cannot take. An empty list returns no payment methods.
+**expired:** `Internal::Types::Boolean` — Filter by expiry. Only a card can expire. `false` keeps every payment method that is not past its expiration month, and `true` returns only expired cards.
     
 </dd>
 </dl>
@@ -32799,7 +32789,7 @@ client.payment_methods.list(
 <dl>
 <dd>
 
-**card_brands:** `Whop_sdk::Types::CardBrands` — Only return cards on these networks, such as the networks the seller accepts. Payment methods that are not cards are unaffected.
+**broken:** `Internal::Types::Boolean` — Filter by whether the saved payment method can no longer be charged, such as a vault entry that its provider closed.
     
 </dd>
 </dl>
@@ -32807,7 +32797,7 @@ client.payment_methods.list(
 <dl>
 <dd>
 
-**card_funding_types:** `Whop_sdk::Types::CardFundingTypes` — Only return cards funded this way. A card whose funding could not be determined is excluded, and payment methods that are not cards are unaffected.
+**order:** `Whop_sdk::PaymentMethods::Types::ListPaymentMethodsRequestOrder` — The field to sort by.
     
 </dd>
 </dl>
@@ -32815,7 +32805,7 @@ client.payment_methods.list(
 <dl>
 <dd>
 
-**has_payer_document:** `Internal::Types::Boolean` — Filter cards by whether they carry the payer identity document their payment provider requires. Payment methods that are not cards are unaffected.
+**direction:** `Whop_sdk::PaymentMethods::Types::ListPaymentMethodsRequestDirection` — The sort direction.
     
 </dd>
 </dl>
@@ -32823,7 +32813,7 @@ client.payment_methods.list(
 <dl>
 <dd>
 
-**expired:** `Internal::Types::Boolean` — Filter by expiry. Only a card can expire, so `false` keeps every payment method that is not past its expiration month and `true` returns expired cards alone.
+**first:** `Integer` — Number of results to return from the start of the range.
     
 </dd>
 </dl>
@@ -32831,7 +32821,7 @@ client.payment_methods.list(
 <dl>
 <dd>
 
-**broken:** `Internal::Types::Boolean` — Filter by whether the stored credential has permanently stopped charging, such as a vault entry its provider closed.
+**after:** `String` — Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.
     
 </dd>
 </dl>
@@ -32839,7 +32829,15 @@ client.payment_methods.list(
 <dl>
 <dd>
 
-**account_id:** `String` — The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
+**last:** `Integer` — Number of results to return from the end of the range.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**before:** `String` — Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.
     
 </dd>
 </dl>
@@ -32871,10 +32869,7 @@ client.payment_methods.list(
 <dl>
 <dd>
 
-Retrieves a saved payment method from a member's wallet when you pass `member_id` or `account_id`, or from your own otherwise.
-
-Required permissions:
- - `member:payment_methods:read`
+Retrieves a saved payment method. Pass `member_id` or `account_id` to look in that wallet. Pass neither to look in your own saved payment methods.
 </dd>
 </dl>
 </dd>
@@ -32889,11 +32884,7 @@ Required permissions:
 <dd>
 
 ```ruby
-client.payment_methods.retrieve(
-  id: "payt_xxxxxxxxxxxxx",
-  member_id: "mber_xxxxxxxxxxxxx",
-  account_id: "biz_xxxxxxxxxxxxxx"
-)
+client.payment_methods.retrieve(id: "id")
 ```
 </dd>
 </dl>
@@ -32908,7 +32899,7 @@ client.payment_methods.retrieve(
 <dl>
 <dd>
 
-**id:** `String` — The unique identifier of the payment method.
+**id:** `String` — The ID of the payment method, prefixed `payt_`.
     
 </dd>
 </dl>
@@ -32916,7 +32907,7 @@ client.payment_methods.retrieve(
 <dl>
 <dd>
 
-**member_id:** `String` — The unique identifier of the member. Provide either this or account_id, not both. Omit both to address your own saved payment methods.
+**member_id:** `String` — The member whose wallet holds the payment method, prefixed `mber_`. Provide this or `account_id`, not both.
     
 </dd>
 </dl>
@@ -32924,7 +32915,7 @@ client.payment_methods.retrieve(
 <dl>
 <dd>
 
-**account_id:** `String` — The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
+**account_id:** `String` — The account whose own wallet holds the payment method, prefixed `biz_`. Provide this or `member_id`, not both.
     
 </dd>
 </dl>
@@ -32944,7 +32935,7 @@ client.payment_methods.retrieve(
 </dl>
 </details>
 
-<details><summary><code>client.payment_methods.<a href="/lib/whop_sdk/payment_methods/client.rb">delete_payment_method</a>(id:) -> Internal::Types::Boolean</code></summary>
+<details><summary><code>client.payment_methods.<a href="/lib/whop_sdk/payment_methods/client.rb">delete_payment_method</a>(id:) -> Whop_sdk::PaymentMethods::Types::DeletePaymentMethodResponse</code></summary>
 <dl>
 <dd>
 
@@ -32956,10 +32947,7 @@ client.payment_methods.retrieve(
 <dl>
 <dd>
 
-Delete a saved payment method. Cannot delete a payment method attached to an active subscription.
-
-Required permissions:
- - `member:payment_methods:manage`
+Deletes a saved payment method. Pass `member_id` to remove it from that member's wallet. Pass nothing to delete one of your own. A payment method on an active subscription cannot be deleted.
 </dd>
 </dl>
 </dd>
@@ -32974,11 +32962,7 @@ Required permissions:
 <dd>
 
 ```ruby
-client.payment_methods.delete_payment_method(
-  id: "payt_xxxxxxxxxxxxx",
-  member_id: "mber_xxxxxxxxxxxxx",
-  account_id: "biz_xxxxxxxxxxxxxx"
-)
+client.payment_methods.delete_payment_method(id: "id")
 ```
 </dd>
 </dl>
@@ -32993,7 +32977,7 @@ client.payment_methods.delete_payment_method(
 <dl>
 <dd>
 
-**id:** `String` — The unique identifier of the payment method to delete.
+**id:** `String` — The ID of the payment method, prefixed `payt_`.
     
 </dd>
 </dl>
@@ -33001,15 +32985,7 @@ client.payment_methods.delete_payment_method(
 <dl>
 <dd>
 
-**member_id:** `String` — The unique identifier of the member. Provide either this or account_id, not both. Omit both to address your own saved payment methods.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**account_id:** `String` — The unique identifier of the company. Provide either this or member_id, not both. Omit both to address your own saved payment methods.
+**member_id:** `String` — The member whose wallet to remove the payment method from, prefixed `mber_`.
     
 </dd>
 </dl>

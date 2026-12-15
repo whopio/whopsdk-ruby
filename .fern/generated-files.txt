@@ -1988,6 +1988,7 @@ lib/whop_sdk/payments/types/update_payments_request.rb
 lib/whop_sdk/payments/types/update_payments_request_line_items_item.rb
 lib/whop_sdk/payments/types/update_payments_request_line_items_item_variant.rb
 lib/whop_sdk/payments/types/update_payments_request_line_items_item_variant_product.rb
+lib/whop_sdk/payments/types/update_payments_request_metadata_value.rb
 lib/whop_sdk/payments/types/update_payments_request_shipping_address.rb
 lib/whop_sdk/payments/types/update_return_url_payments_request.rb
 lib/whop_sdk/payments/types/void_payments_request.rb

@@ -9,6 +9,8 @@ module Whop_sdk
       # `set_by`, changes nothing. A reserve applies to payments from now on and doesn't release funds already in
       # reserve.
       class UpdateAccountsRequestPaymentControlsReserve < Internal::Types::Model
+        field :amount, -> { Whop_sdk::Accounts::Types::UpdateAccountsRequestPaymentControlsReserveAmount }, optional: true, nullable: false
+
         field :hold_period_days, -> { Integer }, optional: true, nullable: false
 
         field :percentage, -> { Integer }, optional: true, nullable: false

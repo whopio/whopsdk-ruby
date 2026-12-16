@@ -43,6 +43,10 @@ module Whop_sdk
 
       field :state, -> { String }, optional: false, nullable: true
 
+      field :suspended, -> { Internal::Types::Boolean }, optional: false, nullable: true
+
+      field :suspension_code, -> { Whop_sdk::Types::UserSuspensionCode }, optional: false, nullable: true
+
       field :total_usd, -> { String }, optional: false, nullable: true
 
       field :trading, -> { Whop_sdk::Types::TradingAccount }, optional: false, nullable: true

@@ -4313,6 +4313,7 @@ lib/whop_sdk/types/user_recommended_action_status.rb
 lib/whop_sdk/types/user_social_link.rb
 lib/whop_sdk/types/user_social_link_website.rb
 lib/whop_sdk/types/user_summary.rb
+lib/whop_sdk/types/user_suspension_code.rb
 lib/whop_sdk/types/v1error_response.rb
 lib/whop_sdk/types/v1error_response_error.rb
 lib/whop_sdk/types/variant.rb

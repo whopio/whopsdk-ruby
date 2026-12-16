@@ -23,6 +23,10 @@ module Whop_sdk
 
           field :cancellation_emails, -> { Internal::Types::Boolean }, optional: false, nullable: false
 
+          field :card_application_image_account_id, -> { String }, optional: false, nullable: true
+
+          field :card_application_image_url, -> { String }, optional: false, nullable: true
+
           field :card_present_enabled, -> { Internal::Types::Boolean }, optional: false, nullable: false
 
           field :card_surcharge, -> { Whop_sdk::Types::CardSurchargePreferences }, optional: false, nullable: false

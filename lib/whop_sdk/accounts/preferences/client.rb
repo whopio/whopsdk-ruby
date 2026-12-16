@@ -60,8 +60,8 @@ module Whop_sdk
         #
         # - `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`,
         # `ads_triple_whale_integration`, `ads_certifications`.
-        # - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `covers_subaccount_negative_balances`,
-        # `merchant_of_record`, `card_present_enabled`.
+        # - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `card_application_image`,
+        # `covers_subaccount_negative_balances`, `merchant_of_record`, `card_present_enabled`.
         # - `payment:manage`: `off_session_payment_rules`.
         # - `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`,
         # `dispute_alert_auto_refund_threshold_usd`.

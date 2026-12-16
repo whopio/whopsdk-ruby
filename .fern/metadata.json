@@ -12,7 +12,7 @@
       "internal/iterators/page_info_cursor"
     ]
   },
-  "originGitCommit": "244f03fd1a0d373541036c88ffbb51f4136114aa",
+  "originGitCommit": "7dae4a1724a2c560c3bc548eea5c990d25c5c892",
   "invokedBy": "ci",
   "requestedVersion": "2.9.0",
   "ciProvider": "unknown"

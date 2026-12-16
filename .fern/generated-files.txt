@@ -2066,6 +2066,8 @@ lib/whop_sdk/payouts/methods/types/update_methods_response_type.rb
 lib/whop_sdk/payouts/methods/types/update_methods_response_unavailable_reason.rb
 lib/whop_sdk/payouts/paypal_link_sessions/client.rb
 lib/whop_sdk/payouts/paypal_link_sessions/types/create_paypal_link_sessions_request.rb
+lib/whop_sdk/payouts/paypal_link_sessions/types/create_paypal_link_sessions_request_name_match.rb
+lib/whop_sdk/payouts/paypal_link_sessions/types/create_paypal_link_sessions_request_name_match_on_mismatch.rb
 lib/whop_sdk/payouts/paypal_link_sessions/types/create_paypal_link_sessions_response.rb
 lib/whop_sdk/payouts/supported_methods/client.rb
 lib/whop_sdk/payouts/supported_methods/types/list_supported_methods_request.rb

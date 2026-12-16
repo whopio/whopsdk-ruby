@@ -9,6 +9,8 @@ module Whop_sdk
 
           field :destination_currency, -> { String }, optional: true, nullable: false
 
+          field :name_match, -> { Whop_sdk::Payouts::PaypalLinkSessions::Types::CreatePaypalLinkSessionsRequestNameMatch }, optional: true, nullable: false
+
           field :return_url, -> { String }, optional: false, nullable: false
 
           field :supported_payout_method_id, -> { String }, optional: false, nullable: false

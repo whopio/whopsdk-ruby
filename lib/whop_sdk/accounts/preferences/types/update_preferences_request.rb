@@ -61,8 +61,6 @@ module Whop_sdk
 
           field :renewal_reminder_emails, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
-          field :require_paypal_payout_name_match, -> { Internal::Types::Boolean }, optional: true, nullable: false
-
           field :review_request_emails, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
           field :subaccount_notifications, -> { Internal::Types::Boolean }, optional: true, nullable: false

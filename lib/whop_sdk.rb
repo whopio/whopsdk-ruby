@@ -3242,6 +3242,8 @@ require_relative "whop_sdk/payouts/methods/types/update_methods_response_support
 require_relative "whop_sdk/payouts/methods/types/update_methods_response_type"
 require_relative "whop_sdk/payouts/methods/types/update_methods_response_unavailable_reason"
 require_relative "whop_sdk/payouts/methods/types/update_methods_response"
+require_relative "whop_sdk/payouts/paypal_link_sessions/types/create_paypal_link_sessions_request_name_match_on_mismatch"
+require_relative "whop_sdk/payouts/paypal_link_sessions/types/create_paypal_link_sessions_request_name_match"
 require_relative "whop_sdk/payouts/paypal_link_sessions/types/create_paypal_link_sessions_response"
 require_relative "whop_sdk/payouts/supported_methods/types/list_supported_methods_request_party_type"
 require_relative "whop_sdk/payouts/supported_methods/types/list_supported_methods_response_data_item_category"

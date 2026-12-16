@@ -3555,6 +3555,7 @@ lib/whop_sdk/types/invoice_object.rb
 lib/whop_sdk/types/invoice_pdf.rb
 lib/whop_sdk/types/invoice_quote.rb
 lib/whop_sdk/types/invoice_scheduled_collection_method.rb
+lib/whop_sdk/types/invoice_scheduled_send_error.rb
 lib/whop_sdk/types/invoice_send.rb
 lib/whop_sdk/types/invoice_send_kind.rb
 lib/whop_sdk/types/invoice_status.rb

@@ -19,8 +19,9 @@ module Whop_sdk
         # account. Send the holder to `authorize_url`. After they log in, PayPal returns them to Whop, and Whop
         # redirects the browser to your `return_url`. The redirect adds a `paypal_link_token` query parameter to pass to
         # `POST /payouts/methods`. If the login fails or is canceled, `return_url` receives an `error` query parameter
-        # (`paypal_login_canceled` or `paypal_login_failed`) instead. The payout method saved this way pays the email on
-        # the PayPal account. Its holder name must match the name on the account's payout setup.
+        # (`paypal_login_canceled` or `paypal_login_failed`) instead. The payout method sends funds to the confirmed
+        # PayPal email address. A name match is required for personal balances and accounts with
+        # `require_paypal_payout_name_match` on.
         #
         # @param request_options [Hash]
         # @param params [Whop_sdk::Payouts::PaypalLinkSessions::Types::CreatePaypalLinkSessionsRequest]

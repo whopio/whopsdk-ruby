@@ -12,6 +12,7 @@ module Whop_sdk
         FPS = "fps"
         CHAPS = "chaps"
         SWIFT = "swift"
+        SPEI = "spei"
       end
     end
   end

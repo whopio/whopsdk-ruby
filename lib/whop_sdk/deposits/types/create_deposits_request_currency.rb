@@ -8,6 +8,7 @@ module Whop_sdk
 
         USD = "usd"
         CAD = "cad"
+        MXN = "mxn"
       end
     end
   end

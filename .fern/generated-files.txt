@@ -1844,6 +1844,7 @@ lib/whop_sdk/payment_methods/client.rb
 lib/whop_sdk/payment_methods/types/delete_payment_method_request.rb
 lib/whop_sdk/payment_methods/types/delete_payment_method_response.rb
 lib/whop_sdk/payment_methods/types/list_payment_methods_request.rb
+lib/whop_sdk/payment_methods/types/list_payment_methods_request_billing_address_level.rb
 lib/whop_sdk/payment_methods/types/list_payment_methods_request_direction.rb
 lib/whop_sdk/payment_methods/types/list_payment_methods_request_future_usage.rb
 lib/whop_sdk/payment_methods/types/list_payment_methods_request_order.rb

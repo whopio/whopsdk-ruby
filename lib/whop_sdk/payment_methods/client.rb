@@ -33,6 +33,7 @@ module Whop_sdk
       # @option params [Whop_sdk::Types::CardBrands, nil] :card_brands
       # @option params [Whop_sdk::Types::CardFundingTypes, nil] :card_funding_types
       # @option params [Boolean, nil] :has_payer_document
+      # @option params [Whop_sdk::PaymentMethods::Types::ListPaymentMethodsRequestBillingAddressLevel, nil] :billing_address_level
       # @option params [Boolean, nil] :expired
       # @option params [Boolean, nil] :broken
       # @option params [Whop_sdk::PaymentMethods::Types::ListPaymentMethodsRequestOrder, nil] :order
@@ -58,6 +59,7 @@ module Whop_sdk
         query_params["card_brands"] = params[:card_brands] if params.key?(:card_brands)
         query_params["card_funding_types"] = params[:card_funding_types] if params.key?(:card_funding_types)
         query_params["has_payer_document"] = params[:has_payer_document] if params.key?(:has_payer_document)
+        query_params["billing_address_level"] = params[:billing_address_level] if params.key?(:billing_address_level)
         query_params["expired"] = params[:expired] if params.key?(:expired)
         query_params["broken"] = params[:broken] if params.key?(:broken)
         query_params["order"] = params[:order] if params.key?(:order)

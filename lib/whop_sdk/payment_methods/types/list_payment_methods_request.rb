@@ -22,6 +22,8 @@ module Whop_sdk
 
         field :has_payer_document, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
+        field :billing_address_level, -> { Whop_sdk::PaymentMethods::Types::ListPaymentMethodsRequestBillingAddressLevel }, optional: true, nullable: false
+
         field :expired, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
         field :broken, -> { Internal::Types::Boolean }, optional: true, nullable: false

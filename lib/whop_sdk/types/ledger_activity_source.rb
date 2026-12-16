@@ -34,6 +34,8 @@ module Whop_sdk
 
       field :from_currency, -> { String }, optional: true, nullable: false
 
+      field :has_more_payment_ids, -> { Internal::Types::Boolean }, optional: true, nullable: false
+
       field :id, -> { String }, optional: false, nullable: false
 
       field :notes, -> { String }, optional: true, nullable: false
@@ -43,6 +45,8 @@ module Whop_sdk
       field :payer_name, -> { String }, optional: true, nullable: false
 
       field :payment_amount, -> { Whop_sdk::Types::Money }, optional: true, nullable: false
+
+      field :payment_ids, -> { Internal::Types::Array[String] }, optional: true, nullable: false
 
       field :payment_method_type, -> { String }, optional: true, nullable: false
 

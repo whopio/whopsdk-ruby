@@ -24,6 +24,7 @@ module Whop_sdk
       RESPOND_TO_ABUSE_REPORT = "respond_to_abuse_report"
       UPDATE_EXTERNAL_ACCOUNT = "update_external_account"
       NEGATIVE_BALANCE_REPAYMENT = "negative_balance_repayment"
+      REVIEW_SALES_TAX_THRESHOLDS = "review_sales_tax_thresholds"
     end
   end
 end

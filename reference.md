@@ -1255,7 +1255,7 @@ client.accounts.update(id: "id")
 <dl>
 <dd>
 
-**tax_collection_enabled_states:** `Internal::Types::Array[Whop_sdk::Accounts::Types::UpdateAccountsRequestTaxCollectionEnabledStatesItem]` — US state codes (50 states plus `DC`) where the account collects tax. Replaces the full set on update. Only settable when `tax_remitted_by` is `self`.
+**tax_collection_enabled_states:** `Internal::Types::Array[Whop_sdk::Accounts::Types::UpdateAccountsRequestTaxCollectionEnabledStatesItem]` — US state codes (50 states plus `DC`) where the account collects tax. Replaces the full set on update. Only settable when `tax_remitted_by` is `self`. Send it with `tax_remitted_by` `self` to choose the states.
     
 </dd>
 </dl>

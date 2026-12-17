@@ -3911,6 +3911,7 @@ lib/whop_sdk/types/payment_next_action_display_instructions_render_item.rb
 lib/whop_sdk/types/payment_next_action_redirect.rb
 lib/whop_sdk/types/payment_next_action_redirect_data.rb
 lib/whop_sdk/types/payment_next_action_redirect_render_item.rb
+lib/whop_sdk/types/payment_payment_method_details.rb
 lib/whop_sdk/types/payment_pdf.rb
 lib/whop_sdk/types/payment_processing_details.rb
 lib/whop_sdk/types/payment_providers.rb
@@ -3930,6 +3931,7 @@ lib/whop_sdk/types/payment_required_error_body.rb
 lib/whop_sdk/types/payment_required_error_body_error.rb
 lib/whop_sdk/types/payment_required_error_body_error_type.rb
 lib/whop_sdk/types/payment_resolution_center_ineligible_reason.rb
+lib/whop_sdk/types/payment_risk_analysis.rb
 lib/whop_sdk/types/payment_rule.rb
 lib/whop_sdk/types/payment_rule_action.rb
 lib/whop_sdk/types/payment_rule_condition.rb

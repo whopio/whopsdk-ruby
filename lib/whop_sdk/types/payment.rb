@@ -77,6 +77,8 @@ module Whop_sdk
 
       field :payment_instrument, -> { Whop_sdk::Types::PaymentInstrument }, optional: false, nullable: true
 
+      field :payment_method_details, -> { Whop_sdk::Types::PaymentPaymentMethodDetails }, optional: true, nullable: false
+
       field :payment_method_id, -> { String }, optional: false, nullable: true
 
       field :payment_method_type, -> { Whop_sdk::Types::PaymentMethodTypes }, optional: false, nullable: true
@@ -108,6 +110,8 @@ module Whop_sdk
       field :response_due_at, -> { String }, optional: false, nullable: true
 
       field :retryable, -> { Internal::Types::Boolean }, optional: false, nullable: false
+
+      field :risk_analysis, -> { Whop_sdk::Types::PaymentRiskAnalysis }, optional: true, nullable: false
 
       field :risk_score, -> { Integer }, optional: false, nullable: true
 

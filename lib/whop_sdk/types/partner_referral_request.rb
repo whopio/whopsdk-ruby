@@ -21,6 +21,8 @@ module Whop_sdk
 
       field :member_id, -> { String }, optional: false, nullable: true
 
+      field :message, -> { String }, optional: false, nullable: true
+
       field :name, -> { String }, optional: false, nullable: true
 
       field :partner, -> { Whop_sdk::Types::UserSummary }, optional: false, nullable: false

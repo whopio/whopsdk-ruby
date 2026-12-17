@@ -9,6 +9,8 @@ module Whop_sdk
         field :authorized_user_id, -> { String }, optional: true, nullable: false
 
         field :member_id, -> { String }, optional: true, nullable: false
+
+        field :message, -> { String }, optional: true, nullable: false
       end
     end
   end

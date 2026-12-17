@@ -37,6 +37,7 @@ module Whop_sdk
       # @option params [String, nil] :buyer_account_ids
       # @option params [String, nil] :metadata
       # @option params [Whop_sdk::Members::Types::ListMembersRequestSupportStatus, nil] :support_status
+      # @option params [Boolean, nil] :banned
       # @option params [String, nil] :query
       # @option params [String, nil] :created_after
       # @option params [String, nil] :created_before
@@ -75,6 +76,7 @@ module Whop_sdk
         query_params["buyer_account_ids"] = params[:buyer_account_ids] if params.key?(:buyer_account_ids)
         query_params["metadata"] = params[:metadata] if params.key?(:metadata)
         query_params["support_status"] = params[:support_status] if params.key?(:support_status)
+        query_params["banned"] = params[:banned] if params.key?(:banned)
         query_params["query"] = params[:query] if params.key?(:query)
         query_params["created_after"] = params[:created_after] if params.key?(:created_after)
         query_params["created_before"] = params[:created_before] if params.key?(:created_before)
@@ -215,6 +217,98 @@ module Whop_sdk
           base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
           method: "PATCH",
           path: "members/#{URI.encode_uri_component(params[:id].to_s)}",
+          body: body,
+          request_options: request_options
+        )
+        begin
+          response = @client.send(request)
+        rescue Net::HTTPRequestTimeout
+          raise Whop_sdk::Errors::TimeoutError
+        end
+        code = response.code.to_i
+        if code.between?(200, 299)
+          (response.body.to_s.empty? ? nil : Whop_sdk::Types::Member.load(response.body))
+        else
+          error_class = Whop_sdk::Errors::ResponseError.subclass_for_code(code)
+          raise error_class.new(response.body, code: code)
+        end
+      end
+
+      # Bans a member from the account or from one product. A ban from the account stops the member from buying again
+      # and ends their memberships. Their memberships end in the background, so the response can still show `status:
+      # joined`. Retrieve the member to see `status` change to `left` once every membership has ended. A ban from one
+      # product stops them from buying that product. Team members cannot be banned. Banning a member who is already
+      # banned from the account, or from the product named, changes nothing.
+      #
+      # @param request_options [Hash]
+      # @param params [Whop_sdk::Members::Types::BanMembersRequest]
+      # @option request_options [String] :base_url
+      # @option request_options [Hash{String => Object}] :additional_headers
+      # @option request_options [Hash{String => Object}] :additional_query_parameters
+      # @option request_options [Hash{String => Object}] :additional_body_parameters
+      # @option request_options [Integer] :timeout_in_seconds
+      # @option params [String] :id
+      #
+      # @example
+      #   client.members.ban(
+      #     id: "id",
+      #     custom_reason: "Posted the same link in every channel.",
+      #     reason: "spamming"
+      #   )
+      #
+      # @return [Whop_sdk::Types::Member]
+      def ban(request_options: {}, **params)
+        params = Whop_sdk::Internal::Types::Utils.normalize_keys(params)
+        request_data = Whop_sdk::Members::Types::BanMembersRequest.new(params).to_h
+        non_body_param_names = %w[id]
+        body = request_data.except(*non_body_param_names)
+
+        request = Whop_sdk::Internal::JSON::Request.new(
+          base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
+          method: "POST",
+          path: "members/#{URI.encode_uri_component(params[:id].to_s)}/ban",
+          body: body,
+          request_options: request_options
+        )
+        begin
+          response = @client.send(request)
+        rescue Net::HTTPRequestTimeout
+          raise Whop_sdk::Errors::TimeoutError
+        end
+        code = response.code.to_i
+        if code.between?(200, 299)
+          (response.body.to_s.empty? ? nil : Whop_sdk::Types::Member.load(response.body))
+        else
+          error_class = Whop_sdk::Errors::ResponseError.subclass_for_code(code)
+          raise error_class.new(response.body, code: code)
+        end
+      end
+
+      # Removes a member's bans on the account. The member can buy again. Memberships that the ban ended stay ended.
+      #
+      # @param request_options [Hash]
+      # @param params [Whop_sdk::Members::Types::UnbanMembersRequest]
+      # @option request_options [String] :base_url
+      # @option request_options [Hash{String => Object}] :additional_headers
+      # @option request_options [Hash{String => Object}] :additional_query_parameters
+      # @option request_options [Hash{String => Object}] :additional_body_parameters
+      # @option request_options [Integer] :timeout_in_seconds
+      # @option params [String] :id
+      #
+      # @example
+      #   client.members.unban(id: "id")
+      #
+      # @return [Whop_sdk::Types::Member]
+      def unban(request_options: {}, **params)
+        params = Whop_sdk::Internal::Types::Utils.normalize_keys(params)
+        request_data = Whop_sdk::Members::Types::UnbanMembersRequest.new(params).to_h
+        non_body_param_names = %w[id]
+        body = request_data.except(*non_body_param_names)
+
+        request = Whop_sdk::Internal::JSON::Request.new(
+          base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
+          method: "POST",
+          path: "members/#{URI.encode_uri_component(params[:id].to_s)}/unban",
           body: body,
           request_options: request_options
         )

@@ -7,6 +7,12 @@ module Whop_sdk
 
       field :account_id, -> { String }, optional: false, nullable: false
 
+      field :ban_reason, -> { Whop_sdk::Types::MemberBanReason }, optional: false, nullable: true
+
+      field :banned_at, -> { String }, optional: false, nullable: true
+
+      field :banned_product_ids, -> { Internal::Types::Array[String] }, optional: false, nullable: false
+
       field :buyer_account_id, -> { String }, optional: false, nullable: true
 
       field :created_at, -> { String }, optional: false, nullable: false

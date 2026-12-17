@@ -30,6 +30,8 @@ module Whop_sdk
 
         field :support_status, -> { Whop_sdk::Members::Types::ListMembersRequestSupportStatus }, optional: true, nullable: false
 
+        field :banned, -> { Internal::Types::Boolean }, optional: true, nullable: false
+
         field :query, -> { String }, optional: true, nullable: false
 
         field :created_after, -> { String }, optional: true, nullable: false

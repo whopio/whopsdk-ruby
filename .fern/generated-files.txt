@@ -1558,6 +1558,8 @@ lib/whop_sdk/members/notes/types/delete_notes_response.rb
 lib/whop_sdk/members/notes/types/list_notes_request.rb
 lib/whop_sdk/members/notes/types/list_notes_response.rb
 lib/whop_sdk/members/notes/types/list_notes_response_page_info.rb
+lib/whop_sdk/members/types/ban_members_request.rb
+lib/whop_sdk/members/types/ban_members_request_reason.rb
 lib/whop_sdk/members/types/create_members_request.rb
 lib/whop_sdk/members/types/list_members_request.rb
 lib/whop_sdk/members/types/list_members_request_access_level.rb
@@ -1576,6 +1578,7 @@ lib/whop_sdk/members/types/post_member_updated_payload.rb
 lib/whop_sdk/members/types/post_member_updated_payload_api_version.rb
 lib/whop_sdk/members/types/post_member_updated_payload_type.rb
 lib/whop_sdk/members/types/retrieve_members_request.rb
+lib/whop_sdk/members/types/unban_members_request.rb
 lib/whop_sdk/members/types/unsubscribe_members_request.rb
 lib/whop_sdk/members/types/update_members_request.rb
 lib/whop_sdk/members/types/update_members_request_external_resources_item.rb
@@ -3657,6 +3660,7 @@ lib/whop_sdk/types/media_asset_status.rb
 lib/whop_sdk/types/media_assets_ad_video.rb
 lib/whop_sdk/types/member.rb
 lib/whop_sdk/types/member_access_level.rb
+lib/whop_sdk/types/member_ban_reason.rb
 lib/whop_sdk/types/member_external_resource.rb
 lib/whop_sdk/types/member_external_resource_type.rb
 lib/whop_sdk/types/member_last_activity.rb

@@ -11,6 +11,8 @@ module Whop_sdk
         field :feedback_option_id, -> { String }, optional: true, nullable: false
 
         field :reason, -> { String }, optional: true, nullable: false
+
+        field :send_email, -> { Internal::Types::Boolean }, optional: true, nullable: false
       end
     end
   end

@@ -28681,6 +28681,79 @@ client.memberships.list(
 </dl>
 </details>
 
+<details><summary><code>client.memberships.<a href="/lib/whop_sdk/memberships/client.rb">create</a>(request) -> Whop_sdk::Types::Membership</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Adds a member of the account to a free variant without checkout, and returns the new membership. The user must already be a member of the variant's account. Users banned from the account or the product cannot be added.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.memberships.create(
+  user_id: "user_xxxxxxxxxxxxxx",
+  variant_id: "plan_xxxxxxxxxxxxxx"
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**user_id:** `String` — The ID of the user to add, prefixed `user_`. The user must already be a member of the variant's account.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**variant_id:** `String` — The ID of the free variant to grant, prefixed `plan_`. Its initial and renewal prices must both be zero.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Whop_sdk::Memberships::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.memberships.<a href="/lib/whop_sdk/memberships/client.rb">invite</a>(request) -> Whop_sdk::Memberships::Types::InviteMembershipsResponse</code></summary>
 <dl>
 <dd>
@@ -29197,6 +29270,14 @@ client.memberships.cancel(id: "id")
 <dd>
 
 **reason:** `String` — Free-form note recording why the membership was canceled.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**send_email:** `Internal::Types::Boolean` — Whether to email the customer about the cancellation. Defaults to `true`. `false` skips the email only for a free membership and a caller with `member:manage`. In other cases the customer gets the email.
     
 </dd>
 </dl>

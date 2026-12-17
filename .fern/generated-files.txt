@@ -1589,6 +1589,7 @@ lib/whop_sdk/memberships/types/assign_affiliate_memberships_request_commission_t
 lib/whop_sdk/memberships/types/cancel_memberships_request.rb
 lib/whop_sdk/memberships/types/change_variant_memberships_request.rb
 lib/whop_sdk/memberships/types/change_variant_memberships_request_proration_behavior.rb
+lib/whop_sdk/memberships/types/create_memberships_request.rb
 lib/whop_sdk/memberships/types/extend_memberships_request.rb
 lib/whop_sdk/memberships/types/invite_memberships_request.rb
 lib/whop_sdk/memberships/types/invite_memberships_response.rb

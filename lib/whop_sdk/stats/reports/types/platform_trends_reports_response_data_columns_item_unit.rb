@@ -10,6 +10,9 @@ module Whop_sdk
           MONEY = "money"
           COUNT = "count"
           RATE = "rate"
+          SECONDS = "seconds"
+          DAYS = "days"
+          WEEKS = "weeks"
           MONTHS = "months"
           YEARS = "years"
         end

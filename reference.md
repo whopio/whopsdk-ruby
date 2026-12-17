@@ -26227,6 +26227,14 @@ client.invoices.create(
 <dl>
 <dd>
 
+**discount_amount:** `Integer` — An amount taken off the invoice's items, in their currency. The items share it by what each has left after its own `discount_amount`, and the buyer fee is charged on what is left. It can't be more than the items come to after their own discounts. What is left must be 0, or at least $1.00 in the invoice's currency. It applies to this invoice only, never to renewals. `null` or `0` removes it. Can be updated on drafts. Above 0, requires plan:create. So does keeping it while items are added, removed or come to less, or while the first charge moves, unless the request removes it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **due_at:** `String` — When payment is due, as an ISO 8601 timestamp.
     
 </dd>
@@ -26534,6 +26542,14 @@ client.invoices.update(id: "id")
 <dd>
 
 **charge_at_subscription_start:** `Internal::Types::Boolean` — When true, the customer pays only each item's initial fee now, and their payment method is first charged the renewal price at `subscription_starts_at`. The membership is `scheduled` and has no access until then. Needs `subscription_starts_at`, items that all renew, no split pay, and renewals that charge the payment method. With nothing due now, it also needs `payment_method_id`. Defaults to `false`. Can be updated on drafts.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**discount_amount:** `Integer` — An amount taken off the invoice's items, in their currency. The items share it by what each has left after its own `discount_amount`, and the buyer fee is charged on what is left. It can't be more than the items come to after their own discounts. What is left must be 0, or at least $1.00 in the invoice's currency. It applies to this invoice only, never to renewals. `null` or `0` removes it. Can be updated on drafts. Above 0, requires plan:create. So does keeping it while items are added, removed or come to less, or while the first charge moves, unless the request removes it.
     
 </dd>
 </dl>

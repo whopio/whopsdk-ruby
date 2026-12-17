@@ -25,6 +25,8 @@ module Whop_sdk
 
       field :deletable, -> { Internal::Types::Boolean }, optional: false, nullable: false
 
+      field :discount_amount, -> { Whop_sdk::Types::Money }, optional: false, nullable: false
+
       field :due_at, -> { String }, optional: false, nullable: true
 
       field :email_address, -> { String }, optional: false, nullable: true

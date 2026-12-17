@@ -6,6 +6,8 @@ module Whop_sdk
       class CreateInvoicesRequestItemsItem < Internal::Types::Model
         field :description, -> { String }, optional: true, nullable: false
 
+        field :discount_amount, -> { Integer }, optional: true, nullable: false
+
         field :quantity, -> { Integer }, optional: true, nullable: false
 
         field :variant, -> { Whop_sdk::Invoices::Types::CreateInvoicesRequestItemsItemVariant }, optional: true, nullable: false

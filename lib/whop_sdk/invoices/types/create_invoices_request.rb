@@ -14,6 +14,8 @@ module Whop_sdk
 
         field :customer_name, -> { String }, optional: true, nullable: false
 
+        field :discount_amount, -> { Integer }, optional: true, nullable: false
+
         field :due_at, -> { String }, optional: true, nullable: false
 
         field :email_address, -> { String }, optional: true, nullable: false

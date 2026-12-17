@@ -12,6 +12,8 @@ module Whop_sdk
 
         field :charge_at_subscription_start, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
+        field :discount_amount, -> { Integer }, optional: true, nullable: false
+
         field :due_at, -> { String }, optional: true, nullable: false
 
         field :items, -> { Internal::Types::Array[Whop_sdk::Invoices::Types::UpdateInvoicesRequestItemsItem] }, optional: true, nullable: false

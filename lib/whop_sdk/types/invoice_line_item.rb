@@ -11,6 +11,8 @@ module Whop_sdk
 
       field :initial_price, -> { Whop_sdk::Types::Money }, optional: false, nullable: true
 
+      field :item_discount_amount, -> { Whop_sdk::Types::Money }, optional: false, nullable: false
+
       field :label, -> { String }, optional: false, nullable: true
 
       field :product_id, -> { String }, optional: false, nullable: true

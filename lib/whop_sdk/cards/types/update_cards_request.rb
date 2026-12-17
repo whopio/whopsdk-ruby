@@ -20,6 +20,8 @@ module Whop_sdk
 
         field :pin, -> { String }, optional: true, nullable: false
 
+        field :pin_token, -> { String }, optional: true, nullable: false
+
         field :remove_limit, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
         field :spend_limit, -> { Integer }, optional: true, nullable: false

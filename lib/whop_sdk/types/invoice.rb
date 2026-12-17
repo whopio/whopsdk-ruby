@@ -65,6 +65,8 @@ module Whop_sdk
 
       field :recipient_emails, -> { Internal::Types::Array[String] }, optional: false, nullable: false
 
+      field :reminders_enabled, -> { Internal::Types::Boolean }, optional: false, nullable: false
+
       field :scheduled_charge_at, -> { String }, optional: false, nullable: true
 
       field :scheduled_collection_method, -> { Whop_sdk::Types::InvoiceScheduledCollectionMethod }, optional: false, nullable: true

@@ -260,6 +260,7 @@ lib/whop_sdk/accounts/types/update_accounts_request_three_ds_level.rb
 lib/whop_sdk/ad_campaigns/client.rb
 lib/whop_sdk/ad_campaigns/types/claim_ad_campaigns_request.rb
 lib/whop_sdk/ad_campaigns/types/create_ad_campaigns_request.rb
+lib/whop_sdk/ad_campaigns/types/create_ad_campaigns_request_bid_type.rb
 lib/whop_sdk/ad_campaigns/types/create_ad_campaigns_request_budget_optimization.rb
 lib/whop_sdk/ad_campaigns/types/create_ad_campaigns_request_budget_type.rb
 lib/whop_sdk/ad_campaigns/types/create_ad_campaigns_request_campaign_type.rb
@@ -289,6 +290,7 @@ lib/whop_sdk/ad_campaigns/types/pause_ad_campaigns_request.rb
 lib/whop_sdk/ad_campaigns/types/post_ad_campaign_payment_failed_payload.rb
 lib/whop_sdk/ad_campaigns/types/post_ad_campaign_payment_failed_payload_api_version.rb
 lib/whop_sdk/ad_campaigns/types/post_ad_campaign_payment_failed_payload_data.rb
+lib/whop_sdk/ad_campaigns/types/post_ad_campaign_payment_failed_payload_data_bid_type.rb
 lib/whop_sdk/ad_campaigns/types/post_ad_campaign_payment_failed_payload_data_budget_optimization.rb
 lib/whop_sdk/ad_campaigns/types/post_ad_campaign_payment_failed_payload_data_budget_type.rb
 lib/whop_sdk/ad_campaigns/types/post_ad_campaign_payment_failed_payload_data_campaign_type.rb
@@ -300,6 +302,7 @@ lib/whop_sdk/ad_campaigns/types/post_ad_campaign_payment_failed_payload_type.rb
 lib/whop_sdk/ad_campaigns/types/post_ad_campaign_updated_payload.rb
 lib/whop_sdk/ad_campaigns/types/post_ad_campaign_updated_payload_api_version.rb
 lib/whop_sdk/ad_campaigns/types/post_ad_campaign_updated_payload_data.rb
+lib/whop_sdk/ad_campaigns/types/post_ad_campaign_updated_payload_data_bid_type.rb
 lib/whop_sdk/ad_campaigns/types/post_ad_campaign_updated_payload_data_budget_optimization.rb
 lib/whop_sdk/ad_campaigns/types/post_ad_campaign_updated_payload_data_budget_type.rb
 lib/whop_sdk/ad_campaigns/types/post_ad_campaign_updated_payload_data_campaign_type.rb
@@ -312,6 +315,7 @@ lib/whop_sdk/ad_campaigns/types/retrieve_ad_campaigns_request.rb
 lib/whop_sdk/ad_campaigns/types/retrieve_ad_campaigns_request_attribution_model.rb
 lib/whop_sdk/ad_campaigns/types/unpause_ad_campaigns_request.rb
 lib/whop_sdk/ad_campaigns/types/update_ad_campaigns_request.rb
+lib/whop_sdk/ad_campaigns/types/update_ad_campaigns_request_bid_type.rb
 lib/whop_sdk/ad_campaigns/types/update_ad_campaigns_request_budget_optimization.rb
 lib/whop_sdk/ad_campaigns/types/update_ad_campaigns_request_budget_type.rb
 lib/whop_sdk/ad_campaigns/types/update_ad_campaigns_request_campaign_type.rb
@@ -433,10 +437,12 @@ lib/whop_sdk/ads/types/report_issues_ads_request_issues_item_policy.rb
 lib/whop_sdk/ads/types/report_issues_ads_request_issues_item_reason.rb
 lib/whop_sdk/ads/types/report_issues_ads_response.rb
 lib/whop_sdk/ads/types/report_stats_ads_request.rb
+lib/whop_sdk/ads/types/report_stats_ads_request_bid_cap.rb
 lib/whop_sdk/ads/types/report_stats_ads_request_breakdowns_item.rb
 lib/whop_sdk/ads/types/report_stats_ads_request_breakdowns_item_dimension.rb
 lib/whop_sdk/ads/types/report_stats_ads_request_breakdowns_item_impressions.rb
 lib/whop_sdk/ads/types/report_stats_ads_request_breakdowns_item_spend.rb
+lib/whop_sdk/ads/types/report_stats_ads_request_cost_cap.rb
 lib/whop_sdk/ads/types/report_stats_ads_request_impressions.rb
 lib/whop_sdk/ads/types/report_stats_ads_request_spend.rb
 lib/whop_sdk/ads/types/retrieve_ads_request.rb
@@ -2932,6 +2938,7 @@ lib/whop_sdk/types/account_withdrawal_schedule_control_frequency.rb
 lib/whop_sdk/types/ad.rb
 lib/whop_sdk/types/ad_call_to_action.rb
 lib/whop_sdk/types/ad_campaign.rb
+lib/whop_sdk/types/ad_campaign_bid_type.rb
 lib/whop_sdk/types/ad_campaign_budget_optimization.rb
 lib/whop_sdk/types/ad_campaign_budget_type.rb
 lib/whop_sdk/types/ad_campaign_campaign_type.rb

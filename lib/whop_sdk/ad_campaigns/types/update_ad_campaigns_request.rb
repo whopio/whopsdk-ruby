@@ -8,6 +8,8 @@ module Whop_sdk
 
         field :allows_optimizations, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
+        field :bid_type, -> { Whop_sdk::AdCampaigns::Types::UpdateAdCampaignsRequestBidType }, optional: true, nullable: false
+
         field :budget_amount, -> { Integer }, optional: true, nullable: false
 
         field :budget_amount_local, -> { Integer }, optional: true, nullable: false

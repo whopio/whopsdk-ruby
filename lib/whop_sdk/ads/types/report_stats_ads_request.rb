@@ -6,7 +6,11 @@ module Whop_sdk
       class ReportStatsAdsRequest < Internal::Types::Model
         field :ad_id, -> { String }, optional: false, nullable: false
 
+        field :bid_cap, -> { Whop_sdk::Ads::Types::ReportStatsAdsRequestBidCap }, optional: true, nullable: false
+
         field :breakdowns, -> { Internal::Types::Array[Whop_sdk::Ads::Types::ReportStatsAdsRequestBreakdownsItem] }, optional: true, nullable: false
+
+        field :cost_cap, -> { Whop_sdk::Ads::Types::ReportStatsAdsRequestCostCap }, optional: true, nullable: false
 
         field :hour_started_at, -> { String }, optional: false, nullable: false
 

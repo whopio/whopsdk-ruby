@@ -5,6 +5,8 @@ module Whop_sdk
     class FinancingApplication < Internal::Types::Model
       field :account_id, -> { String }, optional: false, nullable: false
 
+      field :also_applied_for, -> { Internal::Types::Array[Whop_sdk::Types::FinancingApplicationAlsoAppliedForItem] }, optional: true, nullable: false
+
       field :created_at, -> { String }, optional: false, nullable: false
 
       field :feedback, -> { String }, optional: true, nullable: false

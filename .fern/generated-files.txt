@@ -3482,6 +3482,7 @@ lib/whop_sdk/types/financing_access_change_object.rb
 lib/whop_sdk/types/financing_access_change_provider.rb
 lib/whop_sdk/types/financing_access_change_reason.rb
 lib/whop_sdk/types/financing_application.rb
+lib/whop_sdk/types/financing_application_also_applied_for_item.rb
 lib/whop_sdk/types/financing_application_status.rb
 lib/whop_sdk/types/financing_provider.rb
 lib/whop_sdk/types/financing_provider_action.rb

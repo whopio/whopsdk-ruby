@@ -30,6 +30,23 @@ module Whop_sdk
       PY = "py"
       BO = "bo"
       ZA = "za"
+      IN = "in"
+      ID = "id"
+      PK = "pk"
+      AE = "ae"
+      HK = "hk"
+      NP = "np"
+      TR = "tr"
+      BD = "bd"
+      VN = "vn"
+      GH = "gh"
+      UG = "ug"
+      RW = "rw"
+      TH = "th"
+      JP = "jp"
+      SG = "sg"
+      IL = "il"
+      LK = "lk"
     end
   end
 end

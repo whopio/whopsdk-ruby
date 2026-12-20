@@ -47,6 +47,7 @@ module Whop_sdk
       MAKE_CHECKOUT_ONBRAND = "make_checkout_onbrand"
       CREATE_AND_LAUNCH_AD_CAMPAIGN = "create_and_launch_ad_campaign"
       REFRESH_AD_CREATIVE = "refresh_ad_creative"
+      CHANGE_AD_CONVERSION_EVENT = "change_ad_conversion_event"
     end
   end
 end

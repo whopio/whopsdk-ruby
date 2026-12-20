@@ -4068,6 +4068,8 @@ lib/whop_sdk/types/receipt_status.rb
 lib/whop_sdk/types/receipt_tax_behaviors.rb
 lib/whop_sdk/types/receipt_v2order.rb
 lib/whop_sdk/types/recommended_action.rb
+lib/whop_sdk/types/recommended_action_ad_conversion_event_funnel_step.rb
+lib/whop_sdk/types/recommended_action_ad_conversion_event_preview.rb
 lib/whop_sdk/types/recommended_action_ad_video_preview.rb
 lib/whop_sdk/types/recommended_action_ad_video_preview_call_to_action.rb
 lib/whop_sdk/types/recommended_action_automation_preview.rb

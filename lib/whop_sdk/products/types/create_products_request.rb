@@ -46,6 +46,8 @@ module Whop_sdk
 
         field :title, -> { String }, optional: false, nullable: false
 
+        field :transferable, -> { Internal::Types::Boolean }, optional: true, nullable: false
+
         field :visibility, -> { String }, optional: true, nullable: false
 
         field :weight, -> { Whop_sdk::Products::Types::CreateProductsRequestWeight }, optional: true, nullable: false

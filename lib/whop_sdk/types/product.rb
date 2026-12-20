@@ -73,6 +73,8 @@ module Whop_sdk
 
       field :title, -> { String }, optional: false, nullable: false
 
+      field :transferable, -> { Internal::Types::Boolean }, optional: false, nullable: false
+
       field :updated_at, -> { String }, optional: false, nullable: false
 
       field :variant_attributes, -> { Internal::Types::Hash[String, Object] }, optional: false, nullable: true

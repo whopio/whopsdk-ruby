@@ -38882,6 +38882,14 @@ client.products.create(
 <dl>
 <dd>
 
+**transferable:** `Internal::Types::Boolean` — Whether customers can transfer their memberships to another user from their billing portal. Defaults to `true`. When `false`, buyers cannot create transfer links. You can still transfer memberships on their behalf.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **visibility:** `String` — Whether the product is visible to customers.
     
 </dd>
@@ -39171,6 +39179,14 @@ client.products.update(
 <dd>
 
 **title:** `String` — The display name of the product. Maximum 80 characters.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**transferable:** `Internal::Types::Boolean` — Whether customers can transfer their memberships to another user from their billing portal. Defaults to `true`. When `false`, buyers cannot create transfer links. You can still transfer memberships on their behalf.
     
 </dd>
 </dl>

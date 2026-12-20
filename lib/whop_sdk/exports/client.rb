@@ -69,8 +69,7 @@ module Whop_sdk
       end
 
       # Starts an asynchronous export of a resource for an account. Returns the export in `pending`. Poll `GET
-      # /exports/:id` until `status` is `completed` or `failed`, then check `download_url`. The `tax_reports` resource
-      # is not available to all accounts yet.
+      # /exports/:id` until `status` is `completed` or `failed`, then check `download_url`.
       #
       # @param request_options [Hash]
       # @param params [Whop_sdk::Exports::Types::CreateExportsRequest]

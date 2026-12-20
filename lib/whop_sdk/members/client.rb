@@ -14,8 +14,12 @@ module Whop_sdk
         @environment = environment
       end
 
-      # Lists the members of an account. A member is one buyer's relationship with the account, regardless of how many
-      # memberships they hold.
+      # Lists the members of an account, including those who have never made a purchase. Members must match every
+      # supplied filter. Within each location filter, any listed value matches. Users with missing profile values do not
+      # match filters on those values. Location and time zone filters exclude users who hide their location. Profile and
+      # spending filters search only the account's newest 90,000 member records, including drafts, before filtering and
+      # sorting. With metadata, the smaller metadata limit applies. These searches return a 400 error if they take over
+      # 5 seconds.
       #
       # @param request_options [Hash]
       # @param params [Hash]
@@ -28,6 +32,14 @@ module Whop_sdk
       # @option params [Whop_sdk::Members::Types::ListMembersRequestAccessLevel, nil] :access_level
       # @option params [Whop_sdk::Members::Types::ListMembersRequestStatus, nil] :status
       # @option params [String, nil] :user_ids
+      # @option params [String, nil] :countries
+      # @option params [String, nil] :states
+      # @option params [String, nil] :cities
+      # @option params [String, nil] :time_zone
+      # @option params [String, nil] :locale
+      # @option params [Integer, nil] :usd_total_spent
+      # @option params [Integer, nil] :usd_total_spent_min
+      # @option params [Integer, nil] :usd_total_spent_max
       # @option params [Whop_sdk::Members::Types::ListMembersRequestMostRecentActionsItem, nil] :most_recent_actions
       # @option params [Whop_sdk::Members::Types::ListMembersRequestMembershipStatus, nil] :membership_status
       # @option params [String, nil] :product_ids
@@ -52,6 +64,14 @@ module Whop_sdk
       # @example
       #   client.members.list(
       #     user_ids: ["user_xxxxxxxxxxxxxx"],
+      #     countries: ["CR"],
+      #     states: ["TX"],
+      #     cities: ["San José"],
+      #     time_zone: "America/Costa_Rica",
+      #     locale: "es",
+      #     usd_total_spent: 0,
+      #     usd_total_spent_min: 10.5,
+      #     usd_total_spent_max: 100,
       #     product_ids: ["prod_xxxxxxxxxxxxx"],
       #     variant_ids: ["plan_xxxxxxxxxxxxx"],
       #     promo_code_ids: ["promo_xxxxxxxxxxxx"],
@@ -67,6 +87,14 @@ module Whop_sdk
         query_params["access_level"] = params[:access_level] if params.key?(:access_level)
         query_params["status"] = params[:status] if params.key?(:status)
         query_params["user_ids"] = params[:user_ids] if params.key?(:user_ids)
+        query_params["countries"] = params[:countries] if params.key?(:countries)
+        query_params["states"] = params[:states] if params.key?(:states)
+        query_params["cities"] = params[:cities] if params.key?(:cities)
+        query_params["time_zone"] = params[:time_zone] if params.key?(:time_zone)
+        query_params["locale"] = params[:locale] if params.key?(:locale)
+        query_params["usd_total_spent"] = params[:usd_total_spent] if params.key?(:usd_total_spent)
+        query_params["usd_total_spent_min"] = params[:usd_total_spent_min] if params.key?(:usd_total_spent_min)
+        query_params["usd_total_spent_max"] = params[:usd_total_spent_max] if params.key?(:usd_total_spent_max)
         query_params["most_recent_actions"] = params[:most_recent_actions] if params.key?(:most_recent_actions)
         query_params["membership_status"] = params[:membership_status] if params.key?(:membership_status)
         query_params["product_ids"] = params[:product_ids] if params.key?(:product_ids)

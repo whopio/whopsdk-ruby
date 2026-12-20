@@ -12,6 +12,22 @@ module Whop_sdk
 
         field :user_ids, -> { String }, optional: true, nullable: false
 
+        field :countries, -> { String }, optional: true, nullable: false
+
+        field :states, -> { String }, optional: true, nullable: false
+
+        field :cities, -> { String }, optional: true, nullable: false
+
+        field :time_zone, -> { String }, optional: true, nullable: false
+
+        field :locale, -> { String }, optional: true, nullable: false
+
+        field :usd_total_spent, -> { Integer }, optional: true, nullable: false
+
+        field :usd_total_spent_min, -> { Integer }, optional: true, nullable: false
+
+        field :usd_total_spent_max, -> { Integer }, optional: true, nullable: false
+
         field :most_recent_actions, -> { Whop_sdk::Members::Types::ListMembersRequestMostRecentActionsItem }, optional: true, nullable: false
 
         field :membership_status, -> { Whop_sdk::Members::Types::ListMembersRequestMembershipStatus }, optional: true, nullable: false

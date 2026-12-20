@@ -27,8 +27,6 @@ module Whop_sdk
 
       field :cards, -> { Whop_sdk::Types::AccountCards }, optional: false, nullable: true
 
-      field :collect_vat_id, -> { Internal::Types::Boolean }, optional: false, nullable: false
-
       field :company_formation, -> { Whop_sdk::Types::AccountCompanyFormation }, optional: false, nullable: false
 
       field :country, -> { String }, optional: false, nullable: true
@@ -101,8 +99,6 @@ module Whop_sdk
 
       field :privacy_policy, -> { Whop_sdk::Types::File }, optional: false, nullable: true
 
-      field :product_tax_code, -> { Internal::Types::Hash[String, Object] }, optional: false, nullable: true
-
       field :published_reviews_count, -> { Integer }, optional: false, nullable: false
 
       field :recommended_actions, -> { Internal::Types::Array[Whop_sdk::Types::AccountRecommendedAction] }, optional: false, nullable: true
@@ -141,13 +137,7 @@ module Whop_sdk
 
       field :target_audience, -> { String }, optional: false, nullable: true
 
-      field :tax_collection_enabled_states, -> { Internal::Types::Array[String] }, optional: false, nullable: false
-
-      field :tax_identifiers, -> { Internal::Types::Array[Whop_sdk::Types::AccountTaxIdentifier] }, optional: false, nullable: false
-
-      field :tax_remitted_by, -> { Whop_sdk::Types::AccountTaxRemittedBy }, optional: false, nullable: true
-
-      field :tax_type, -> { Whop_sdk::Types::AccountTaxType }, optional: false, nullable: true
+      field :tax, -> { Whop_sdk::Types::AccountTax }, optional: false, nullable: false
 
       field :terms_of_service, -> { Whop_sdk::Types::File }, optional: false, nullable: true
 

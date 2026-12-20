@@ -2,7 +2,7 @@
 
 module Whop_sdk
   module Types
-    module AccountTaxIdentifierTaxIDType
+    module AccountTaxRegistrationType
       extend Whop_sdk::Internal::Types::Enum
 
       AD_NRT = "ad_nrt"

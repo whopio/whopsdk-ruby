@@ -2852,6 +2852,8 @@ lib/whop_sdk/types/account_company_formation_status.rb
 lib/whop_sdk/types/account_covered_payout_fees.rb
 lib/whop_sdk/types/account_customer_tracking.rb
 lib/whop_sdk/types/account_customer_tracking_button_text_color.rb
+lib/whop_sdk/types/account_default_product_tax_code.rb
+lib/whop_sdk/types/account_default_product_tax_code_product_type.rb
 lib/whop_sdk/types/account_dispute_alert_auto_refund_control.rb
 lib/whop_sdk/types/account_dispute_insurance.rb
 lib/whop_sdk/types/account_dispute_insurance_status.rb
@@ -2923,13 +2925,15 @@ lib/whop_sdk/types/account_subaccount_fee_mode_available_modes_item.rb
 lib/whop_sdk/types/account_subaccount_fee_mode_mode.rb
 lib/whop_sdk/types/account_subaccount_fee_mode_unadjustable_reason.rb
 lib/whop_sdk/types/account_summary.rb
-lib/whop_sdk/types/account_tax_identifier.rb
-lib/whop_sdk/types/account_tax_identifier_tax_id_type.rb
+lib/whop_sdk/types/account_tax.rb
+lib/whop_sdk/types/account_tax_price_behavior.rb
+lib/whop_sdk/types/account_tax_registration.rb
+lib/whop_sdk/types/account_tax_registration_type.rb
 lib/whop_sdk/types/account_tax_remitted_by.rb
-lib/whop_sdk/types/account_tax_type.rb
 lib/whop_sdk/types/account_tax_validation.rb
 lib/whop_sdk/types/account_tax_validation_reason.rb
 lib/whop_sdk/types/account_tax_validation_status.rb
+lib/whop_sdk/types/account_tax_vat_registration_status.rb
 lib/whop_sdk/types/account_three_ds_level.rb
 lib/whop_sdk/types/account_wallet.rb
 lib/whop_sdk/types/account_wallet_network.rb

@@ -2,7 +2,7 @@
 
 module Whop_sdk
   module Types
-    module AccountTaxType
+    module AccountTaxPriceBehavior
       extend Whop_sdk::Internal::Types::Enum
 
       INCLUSIVE = "inclusive"

@@ -8,6 +8,7 @@ module Whop_sdk
       PRIVATE = "private"
       COMMUNITY = "community"
       SUPPORT = "support"
+      LIVESTREAM = "livestream"
     end
   end
 end

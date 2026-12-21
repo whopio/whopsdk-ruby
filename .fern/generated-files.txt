@@ -3356,6 +3356,8 @@ lib/whop_sdk/types/domain_owner.rb
 lib/whop_sdk/types/domain_pixel.rb
 lib/whop_sdk/types/domain_pixel_audit.rb
 lib/whop_sdk/types/domain_pixel_audit_fix.rb
+lib/whop_sdk/types/domain_pixel_audit_fix_action.rb
+lib/whop_sdk/types/domain_pixel_audit_fix_action_type.rb
 lib/whop_sdk/types/domain_pixel_audit_recording.rb
 lib/whop_sdk/types/domain_pixel_audit_status.rb
 lib/whop_sdk/types/domain_pixel_audit_verdict.rb

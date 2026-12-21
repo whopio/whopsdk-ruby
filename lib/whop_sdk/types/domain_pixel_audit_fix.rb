@@ -3,7 +3,11 @@
 module Whop_sdk
   module Types
     class DomainPixelAuditFix < Internal::Types::Model
+      field :action, -> { Whop_sdk::Types::DomainPixelAuditFixAction }, optional: false, nullable: true
+
       field :campaign_ids, -> { Internal::Types::Array[String] }, optional: false, nullable: false
+
+      field :done, -> { Internal::Types::Boolean }, optional: false, nullable: false
 
       field :last_spend_date, -> { String }, optional: false, nullable: true
 

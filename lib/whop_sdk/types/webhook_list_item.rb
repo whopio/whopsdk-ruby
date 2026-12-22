@@ -29,6 +29,8 @@ module Whop_sdk
 
       field :resource_id, -> { String }, optional: false, nullable: false
 
+      field :test_passed_at, -> { String }, optional: false, nullable: true
+
       field :title, -> { String }, optional: false, nullable: true
 
       field :url, -> { String }, optional: false, nullable: false

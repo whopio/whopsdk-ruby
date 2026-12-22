@@ -278,6 +278,7 @@ module Whop_sdk
       USER_PAYMENT_CHARGE = "user:payment:charge"
       USER_PROFILE_UPDATE = "user:profile:update"
       USER_STAFF_READ = "user:staff:read"
+      USER_WEBHOOK_CREATE = "user:webhook:create"
       WAITLIST_ENTRY_CANCEL = "waitlist_entry:cancel"
       WAITLIST_ENTRY_CREATE = "waitlist_entry:create"
       WAITLIST_ENTRY_READ = "waitlist_entry:read"

@@ -3162,9 +3162,11 @@ lib/whop_sdk/types/card_present_onboarding.rb
 lib/whop_sdk/types/card_present_onboarding_android.rb
 lib/whop_sdk/types/card_present_onboarding_android_object.rb
 lib/whop_sdk/types/card_present_onboarding_android_status.rb
+lib/whop_sdk/types/card_present_onboarding_android_unsupported_reason.rb
 lib/whop_sdk/types/card_present_onboarding_ios.rb
 lib/whop_sdk/types/card_present_onboarding_ios_object.rb
 lib/whop_sdk/types/card_present_onboarding_ios_status.rb
+lib/whop_sdk/types/card_present_onboarding_ios_unsupported_reason.rb
 lib/whop_sdk/types/card_surcharge_preferences.rb
 lib/whop_sdk/types/card_transaction.rb
 lib/whop_sdk/types/card_transaction_legacy.rb

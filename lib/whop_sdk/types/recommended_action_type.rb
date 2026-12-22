@@ -47,6 +47,7 @@ module Whop_sdk
       TEST_BRANDED_CHECKOUT = "test_branded_checkout"
       CREATE_AND_LAUNCH_AD_CAMPAIGN = "create_and_launch_ad_campaign"
       REFRESH_AD_CREATIVE = "refresh_ad_creative"
+      CREATE_AD_VARIATION = "create_ad_variation"
       CHANGE_AD_CONVERSION_EVENT = "change_ad_conversion_event"
     end
   end

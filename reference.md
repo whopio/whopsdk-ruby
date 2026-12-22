@@ -26235,6 +26235,14 @@ client.invoices.create(
 <dl>
 <dd>
 
+**bill_to_name:** `String` — Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. Whop removes spaces at the start and end. `null` or a blank string removes the override. You can change it on `draft`, `open`, and `uncollectible` invoices.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **billing_address:** `Whop_sdk::Invoices::Types::CreateInvoicesRequestBillingAddress` — Create a billing address linked to this member.
     
 </dd>
@@ -26527,7 +26535,7 @@ client.invoices.delete(id: "id")
 <dl>
 <dd>
 
-Updates draft invoice items and billing fields. Updates of only `recipient_emails`, `memo`, and `reminders_enabled` are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs `invoice:update`, `invoice:create`, or `payment:charge`. Every other update, and setting `payment_method_id`, needs `payment:charge`.
+Updates draft invoice items and billing fields. Updates of only `recipient_emails`, `memo`, `bill_to_name`, and `reminders_enabled` are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs `invoice:update`, `invoice:create`, or `payment:charge`. Every other update, and setting `payment_method_id`, needs `payment:charge`.
 </dd>
 </dl>
 </dd>
@@ -26558,6 +26566,14 @@ client.invoices.update(id: "id")
 <dd>
 
 **id:** `String` — The invoice's pay_ ID.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**bill_to_name:** `String` — Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. Whop removes spaces at the start and end. `null` or a blank string removes the override. You can change it on `draft`, `open`, and `uncollectible` invoices.
     
 </dd>
 </dl>

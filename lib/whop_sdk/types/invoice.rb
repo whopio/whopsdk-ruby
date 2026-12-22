@@ -9,6 +9,8 @@ module Whop_sdk
 
       field :amount_due, -> { Whop_sdk::Types::Money }, optional: false, nullable: false
 
+      field :bill_to_name, -> { String }, optional: false, nullable: true
+
       field :billing_address, -> { Whop_sdk::Types::PaymentAddress }, optional: false, nullable: true
 
       field :buyer_fee_amount, -> { Whop_sdk::Types::Money }, optional: false, nullable: false

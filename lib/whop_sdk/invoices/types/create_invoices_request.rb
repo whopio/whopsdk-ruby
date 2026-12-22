@@ -6,6 +6,8 @@ module Whop_sdk
       class CreateInvoicesRequest < Internal::Types::Model
         field :account_id, -> { String }, optional: false, nullable: false
 
+        field :bill_to_name, -> { String }, optional: true, nullable: false
+
         field :billing_address, -> { Whop_sdk::Invoices::Types::CreateInvoicesRequestBillingAddress }, optional: true, nullable: false
 
         field :buyer_fee_percentage, -> { Integer }, optional: true, nullable: false

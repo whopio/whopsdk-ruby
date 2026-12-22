@@ -3788,6 +3788,9 @@ lib/whop_sdk/types/partner_payout_tier.rb
 lib/whop_sdk/types/partner_payout_tier_tier.rb
 lib/whop_sdk/types/partner_referral_request.rb
 lib/whop_sdk/types/partner_referral_request_lead.rb
+lib/whop_sdk/types/partner_referral_request_lead_setup_step.rb
+lib/whop_sdk/types/partner_referral_request_lead_setup_step_action.rb
+lib/whop_sdk/types/partner_referral_request_lead_setup_step_status.rb
 lib/whop_sdk/types/partner_referral_request_request_type.rb
 lib/whop_sdk/types/partner_referral_request_status.rb
 lib/whop_sdk/types/partner_referral_request_status_reason.rb

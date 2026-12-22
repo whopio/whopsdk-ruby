@@ -19,6 +19,8 @@ module Whop_sdk
 
       field :revenue_band, -> { String }, optional: false, nullable: true
 
+      field :setup_steps, -> { Internal::Types::Array[Whop_sdk::Types::PartnerReferralRequestLeadSetupStep] }, optional: false, nullable: false
+
       field :signed_up_at, -> { String }, optional: false, nullable: false
 
       field :website, -> { String }, optional: false, nullable: true

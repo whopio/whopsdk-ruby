@@ -608,6 +608,7 @@ lib/whop_sdk/audiences/types/create_audiences_response.rb
 lib/whop_sdk/audiences/types/create_audiences_response_data.rb
 lib/whop_sdk/audiences/types/delete_audiences_request.rb
 lib/whop_sdk/audiences/types/delete_audiences_response.rb
+lib/whop_sdk/audiences/types/download_audiences_request.rb
 lib/whop_sdk/audiences/types/list_audiences_request.rb
 lib/whop_sdk/audiences/types/list_audiences_request_audience_type.rb
 lib/whop_sdk/audiences/types/list_audiences_request_source_type.rb
@@ -3088,6 +3089,12 @@ lib/whop_sdk/types/app_view_types.rb
 lib/whop_sdk/types/article.rb
 lib/whop_sdk/types/audience.rb
 lib/whop_sdk/types/audience_audience_type.rb
+lib/whop_sdk/types/audience_hashed_file.rb
+lib/whop_sdk/types/audience_hashed_file_download.rb
+lib/whop_sdk/types/audience_hashed_file_download_format.rb
+lib/whop_sdk/types/audience_hashed_file_download_purpose.rb
+lib/whop_sdk/types/audience_hashed_file_format.rb
+lib/whop_sdk/types/audience_hashed_file_purpose.rb
 lib/whop_sdk/types/audience_source_type.rb
 lib/whop_sdk/types/audience_status.rb
 lib/whop_sdk/types/authorized_user.rb

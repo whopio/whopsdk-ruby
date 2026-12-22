@@ -23,15 +23,16 @@ module Whop_sdk
       # @option request_options [Hash{String => Object}] :additional_query_parameters
       # @option request_options [Hash{String => Object}] :additional_body_parameters
       # @option request_options [Integer] :timeout_in_seconds
-      # @option params [String] :account_id
+      # @option params [String, nil] :account_id
       # @option params [String, nil] :audience_id
       # @option params [Whop_sdk::Audiences::Types::ListAudiencesRequestAudienceType, nil] :audience_type
       # @option params [Whop_sdk::Audiences::Types::ListAudiencesRequestSourceType, nil] :source_type
+      # @option params [String, nil] :ad_campaign_ids
       # @option params [Integer, nil] :first
       # @option params [String, nil] :after
       #
       # @example
-      #   client.audiences.list(account_id: "account_id")
+      #   client.audiences.list
       #
       # @return [Whop_sdk::Audiences::Types::ListAudiencesResponse]
       def list(request_options: {}, **params)
@@ -41,6 +42,7 @@ module Whop_sdk
         query_params["audience_id"] = params[:audience_id] if params.key?(:audience_id)
         query_params["audience_type"] = params[:audience_type] if params.key?(:audience_type)
         query_params["source_type"] = params[:source_type] if params.key?(:source_type)
+        query_params["ad_campaign_ids"] = params[:ad_campaign_ids] if params.key?(:ad_campaign_ids)
         query_params["first"] = params[:first] if params.key?(:first)
         query_params["after"] = params[:after] if params.key?(:after)
 
@@ -232,6 +234,54 @@ module Whop_sdk
         code = response.code.to_i
         if code.between?(200, 299)
           (response.body.to_s.empty? ? nil : Whop_sdk::Types::Audience.load(response.body))
+        else
+          error_class = Whop_sdk::Errors::ResponseError.subclass_for_code(code)
+          raise error_class.new(response.body, code: code)
+        end
+      end
+
+      # Mints a 15-minute presigned download URL for an audience's SHA-256 hashed customer list CSV
+      # (`sha256_customer_list` layout). Takes a Whop session or a user API key with `ad_campaign:basic:read`. You must
+      # hold a live claim on `ad_campaign_id`, have signed the Runner Agreement, and have access to the audience. Every
+      # minted download is logged.
+      #
+      # @param request_options [Hash]
+      # @param params [Whop_sdk::Audiences::Types::DownloadAudiencesRequest]
+      # @option request_options [String] :base_url
+      # @option request_options [Hash{String => Object}] :additional_headers
+      # @option request_options [Hash{String => Object}] :additional_query_parameters
+      # @option request_options [Hash{String => Object}] :additional_body_parameters
+      # @option request_options [Integer] :timeout_in_seconds
+      # @option params [String] :id
+      #
+      # @example
+      #   client.audiences.download(
+      #     id: "id",
+      #     ad_campaign_id: "adcamp_xxxxxxxxxxxxxx"
+      #   )
+      #
+      # @return [Whop_sdk::Types::AudienceHashedFileDownload]
+      def download(request_options: {}, **params)
+        params = Whop_sdk::Internal::Types::Utils.normalize_keys(params)
+        request_data = Whop_sdk::Audiences::Types::DownloadAudiencesRequest.new(params).to_h
+        non_body_param_names = %w[id]
+        body = request_data.except(*non_body_param_names)
+
+        request = Whop_sdk::Internal::JSON::Request.new(
+          base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
+          method: "POST",
+          path: "audiences/#{URI.encode_uri_component(params[:id].to_s)}/download",
+          body: body,
+          request_options: request_options
+        )
+        begin
+          response = @client.send(request)
+        rescue Net::HTTPRequestTimeout
+          raise Whop_sdk::Errors::TimeoutError
+        end
+        code = response.code.to_i
+        if code.between?(200, 299)
+          (response.body.to_s.empty? ? nil : Whop_sdk::Types::AudienceHashedFileDownload.load(response.body))
         else
           error_class = Whop_sdk::Errors::ResponseError.subclass_for_code(code)
           raise error_class.new(response.body, code: code)

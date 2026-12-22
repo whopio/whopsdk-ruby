@@ -9154,7 +9154,7 @@ Lists an account's custom and lookalike audiences.
 <dd>
 
 ```ruby
-client.audiences.list(account_id: "account_id")
+client.audiences.list
 ```
 </dd>
 </dl>
@@ -9169,7 +9169,7 @@ client.audiences.list(account_id: "account_id")
 <dl>
 <dd>
 
-**account_id:** `String` — Account ID, prefixed `biz_`.
+**account_id:** `String` — Account ID, prefixed `biz_`. Required unless you pass `ad_campaign_ids`.
     
 </dd>
 </dl>
@@ -9194,6 +9194,14 @@ client.audiences.list(account_id: "account_id")
 <dd>
 
 **source_type:** `Whop_sdk::Audiences::Types::ListAudiencesRequestSourceType` — Filter by uploaded customer lists, Whop People filters, or social engagement.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ad_campaign_ids:** `String` — Campaign IDs, prefixed `adcamp_`, used in place of `account_id` through the open advertising supply protocol. Lists non-PII People filters on unclaimed campaigns and hashed customer lists on campaigns you currently hold.
     
 </dd>
 </dl>
@@ -9565,6 +9573,79 @@ client.audiences.add_people(
 <dd>
 
 **file_id:** `String` — The new customer CSV — a file id (`file_...`) returned by `POST /files`. Its headers must match the audience's saved column mapping.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Whop_sdk::Audiences::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.audiences.<a href="/lib/whop_sdk/audiences/client.rb">download</a>(id:, request) -> Whop_sdk::Types::AudienceHashedFileDownload</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Mints a 15-minute presigned download URL for an audience's SHA-256 hashed customer list CSV (`sha256_customer_list` layout). Takes a Whop session or a user API key with `ad_campaign:basic:read`. You must hold a live claim on `ad_campaign_id`, have signed the Runner Agreement, and have access to the audience. Every minted download is logged.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.audiences.download(
+  id: "id",
+  ad_campaign_id: "adcamp_xxxxxxxxxxxxxx"
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — Audience ID, prefixed `adaud_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ad_campaign_id:** `String` — The claimed ad campaign ID, prefixed `adcamp_`.
     
 </dd>
 </dl>

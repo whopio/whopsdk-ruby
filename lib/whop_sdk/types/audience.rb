@@ -13,6 +13,8 @@ module Whop_sdk
 
       field :filters, -> { Internal::Types::Hash[String, Object] }, optional: false, nullable: true
 
+      field :hashed_file, -> { Whop_sdk::Types::AudienceHashedFile }, optional: true, nullable: false
+
       field :id, -> { String }, optional: false, nullable: false
 
       field :last_refreshed_at, -> { String }, optional: false, nullable: true

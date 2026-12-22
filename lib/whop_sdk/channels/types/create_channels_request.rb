@@ -6,6 +6,8 @@ module Whop_sdk
       class CreateChannelsRequest < Internal::Types::Model
         field :account_id, -> { String }, optional: true, nullable: false
 
+        field :create_experience, -> { Internal::Types::Boolean }, optional: true, nullable: false
+
         field :customer_user_id, -> { String }, optional: true, nullable: false
 
         field :external_id, -> { String }, optional: true, nullable: false

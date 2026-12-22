@@ -188,10 +188,10 @@ module Whop_sdk
         end
       end
 
-      # Delete a channel. Deleting a support channel requires `support_chat:create` on the account. Community channels
-      # delete their backing experience and accept account API keys with the `experience:delete` permission. Private and
-      # support channels require a user identity with channel management permission; account API keys cannot act as a
-      # channel participant.
+      # Delete a channel. Standalone community channels require `chat:moderate` on the owning account. Experience-backed
+      # channels delete their backing experience and require `experience:delete`. Deleting a support channel requires
+      # `support_chat:create` on the account. Account API keys can delete community channels only. Private and support
+      # channels require a user identity with channel management permission.
       #
       # @param request_options [Hash]
       # @param params [Hash]
@@ -226,11 +226,11 @@ module Whop_sdk
         raise error_class.new(response.body, code: code)
       end
 
-      # Update a channel. Community icon changes update the experience logo and require `experience:update`. Group
-      # private channel icon changes set the channel's own icon and require a group member. One-to-one private and
-      # support channels reject icon changes. Support rename and notification changes require `support_chat:create`.
-      # Private and support writes require a user identity with channel management permission. Account API keys can
-      # update community channels only.
+      # Update a channel. Standalone community changes require `chat:moderate`. Experience-backed icon changes update
+      # the experience logo and require `experience:update`. Group private icon changes require a group member.
+      # One-to-one private and support channels reject icon changes. Support rename and notification changes require
+      # `support_chat:create`. Private and support writes require a user identity. Account API keys can update community
+      # channels only.
       #
       # @param request_options [Hash]
       # @param params [Whop_sdk::Channels::Types::UpdateChannelsRequest]

@@ -76,7 +76,7 @@ module Whop_sdk
         end
       end
 
-      # Add a member to a direct or support channel.
+      # Add a member to a private, support, or standalone community channel.
       #
       # @param request_options [Hash]
       # @param params [Whop_sdk::ChannelMembers::Types::CreateChannelMembersRequest]
@@ -153,8 +153,9 @@ module Whop_sdk
         end
       end
 
-      # Remove a channel member, or leave the channel yourself. Requires dms:channel:manage and access to the channel.
-      # Removing someone else also requires permission to manage its members.
+      # Remove a channel member. Members can leave standalone community channels with chat:read. Removing another member
+      # requires chat:moderate on the owning account. Private and support channels require dms:channel:manage and
+      # channel access.
       #
       # @param request_options [Hash]
       # @param params [Hash]
@@ -189,7 +190,7 @@ module Whop_sdk
         raise error_class.new(response.body, code: code)
       end
 
-      # Update your notification preference using your stored membership ID in a private or support channel.
+      # Update your notification preference using your stored membership ID.
       #
       # @param request_options [Hash]
       # @param params [Whop_sdk::ChannelMembers::Types::UpdateChannelMembersRequest]

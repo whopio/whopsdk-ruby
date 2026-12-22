@@ -1899,6 +1899,7 @@ lib/whop_sdk/payment_rules/types/replace_payment_rules_request_conditions.rb
 lib/whop_sdk/payment_rules/types/replace_payment_rules_request_conditions_all_item.rb
 lib/whop_sdk/payment_rules/types/replace_payment_rules_request_conditions_all_item_field.rb
 lib/whop_sdk/payment_rules/types/replace_payment_rules_request_conditions_all_item_operator.rb
+lib/whop_sdk/payment_rules/types/retrieve_check_shares_payment_rules_request.rb
 lib/whop_sdk/payment_rules/types/retrieve_payment_rules_request.rb
 lib/whop_sdk/payment_rules/types/update_payment_rules_request.rb
 lib/whop_sdk/payments/client.rb
@@ -3960,6 +3961,8 @@ lib/whop_sdk/types/payment_resolution_center_ineligible_reason.rb
 lib/whop_sdk/types/payment_risk_analysis.rb
 lib/whop_sdk/types/payment_rule.rb
 lib/whop_sdk/types/payment_rule_action.rb
+lib/whop_sdk/types/payment_rule_check_share.rb
+lib/whop_sdk/types/payment_rule_check_shares.rb
 lib/whop_sdk/types/payment_rule_condition.rb
 lib/whop_sdk/types/payment_rule_condition_field.rb
 lib/whop_sdk/types/payment_rule_condition_operator.rb

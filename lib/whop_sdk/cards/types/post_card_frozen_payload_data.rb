@@ -28,8 +28,6 @@ module Whop_sdk
 
         field :object, -> { Whop_sdk::Cards::Types::PostCardFrozenPayloadDataObject }, optional: false, nullable: false
 
-        field :secrets, -> { Whop_sdk::Cards::Types::PostCardFrozenPayloadDataSecrets }, optional: true, nullable: false
-
         field :spent_last_month, -> { Integer }, optional: false, nullable: true
 
         field :status, -> { Whop_sdk::Cards::Types::PostCardFrozenPayloadDataStatus }, optional: false, nullable: true

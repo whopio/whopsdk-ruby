@@ -28,8 +28,6 @@ module Whop_sdk
 
         field :object, -> { Whop_sdk::Cards::Types::ListCardsResponseDataItemObject }, optional: false, nullable: false
 
-        field :secrets, -> { Whop_sdk::Cards::Types::ListCardsResponseDataItemSecrets }, optional: true, nullable: false
-
         field :spent_last_month, -> { Integer }, optional: false, nullable: true
 
         field :status, -> { Whop_sdk::Cards::Types::ListCardsResponseDataItemStatus }, optional: false, nullable: true

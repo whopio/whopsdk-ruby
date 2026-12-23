@@ -728,9 +728,12 @@ lib/whop_sdk/cards/types/create_cards_response_digital_wallets_item.rb
 lib/whop_sdk/cards/types/create_cards_response_limit.rb
 lib/whop_sdk/cards/types/create_cards_response_limit_frequency.rb
 lib/whop_sdk/cards/types/create_cards_response_object.rb
-lib/whop_sdk/cards/types/create_cards_response_secrets.rb
 lib/whop_sdk/cards/types/create_cards_response_status.rb
 lib/whop_sdk/cards/types/create_cards_response_type.rb
+lib/whop_sdk/cards/types/create_session_cards_request.rb
+lib/whop_sdk/cards/types/create_session_cards_response.rb
+lib/whop_sdk/cards/types/create_session_cards_response_object.rb
+lib/whop_sdk/cards/types/create_session_cards_response_session.rb
 lib/whop_sdk/cards/types/list_cards_request.rb
 lib/whop_sdk/cards/types/list_cards_response.rb
 lib/whop_sdk/cards/types/list_cards_response_data_item.rb
@@ -739,7 +742,6 @@ lib/whop_sdk/cards/types/list_cards_response_data_item_digital_wallets_item.rb
 lib/whop_sdk/cards/types/list_cards_response_data_item_limit.rb
 lib/whop_sdk/cards/types/list_cards_response_data_item_limit_frequency.rb
 lib/whop_sdk/cards/types/list_cards_response_data_item_object.rb
-lib/whop_sdk/cards/types/list_cards_response_data_item_secrets.rb
 lib/whop_sdk/cards/types/list_cards_response_data_item_status.rb
 lib/whop_sdk/cards/types/list_cards_response_data_item_type.rb
 lib/whop_sdk/cards/types/post_card_application_approved_payload.rb
@@ -774,7 +776,6 @@ lib/whop_sdk/cards/types/post_card_canceled_payload_data_digital_wallets_item.rb
 lib/whop_sdk/cards/types/post_card_canceled_payload_data_limit.rb
 lib/whop_sdk/cards/types/post_card_canceled_payload_data_limit_frequency.rb
 lib/whop_sdk/cards/types/post_card_canceled_payload_data_object.rb
-lib/whop_sdk/cards/types/post_card_canceled_payload_data_secrets.rb
 lib/whop_sdk/cards/types/post_card_canceled_payload_data_status.rb
 lib/whop_sdk/cards/types/post_card_canceled_payload_data_type.rb
 lib/whop_sdk/cards/types/post_card_canceled_payload_type.rb
@@ -786,7 +787,6 @@ lib/whop_sdk/cards/types/post_card_created_payload_data_digital_wallets_item.rb
 lib/whop_sdk/cards/types/post_card_created_payload_data_limit.rb
 lib/whop_sdk/cards/types/post_card_created_payload_data_limit_frequency.rb
 lib/whop_sdk/cards/types/post_card_created_payload_data_object.rb
-lib/whop_sdk/cards/types/post_card_created_payload_data_secrets.rb
 lib/whop_sdk/cards/types/post_card_created_payload_data_status.rb
 lib/whop_sdk/cards/types/post_card_created_payload_data_type.rb
 lib/whop_sdk/cards/types/post_card_created_payload_type.rb
@@ -798,7 +798,6 @@ lib/whop_sdk/cards/types/post_card_frozen_payload_data_digital_wallets_item.rb
 lib/whop_sdk/cards/types/post_card_frozen_payload_data_limit.rb
 lib/whop_sdk/cards/types/post_card_frozen_payload_data_limit_frequency.rb
 lib/whop_sdk/cards/types/post_card_frozen_payload_data_object.rb
-lib/whop_sdk/cards/types/post_card_frozen_payload_data_secrets.rb
 lib/whop_sdk/cards/types/post_card_frozen_payload_data_status.rb
 lib/whop_sdk/cards/types/post_card_frozen_payload_data_type.rb
 lib/whop_sdk/cards/types/post_card_frozen_payload_type.rb
@@ -825,7 +824,6 @@ lib/whop_sdk/cards/types/post_card_updated_payload_data_digital_wallets_item.rb
 lib/whop_sdk/cards/types/post_card_updated_payload_data_limit.rb
 lib/whop_sdk/cards/types/post_card_updated_payload_data_limit_frequency.rb
 lib/whop_sdk/cards/types/post_card_updated_payload_data_object.rb
-lib/whop_sdk/cards/types/post_card_updated_payload_data_secrets.rb
 lib/whop_sdk/cards/types/post_card_updated_payload_data_status.rb
 lib/whop_sdk/cards/types/post_card_updated_payload_data_type.rb
 lib/whop_sdk/cards/types/post_card_updated_payload_type.rb
@@ -836,7 +834,6 @@ lib/whop_sdk/cards/types/retrieve_cards_response_digital_wallets_item.rb
 lib/whop_sdk/cards/types/retrieve_cards_response_limit.rb
 lib/whop_sdk/cards/types/retrieve_cards_response_limit_frequency.rb
 lib/whop_sdk/cards/types/retrieve_cards_response_object.rb
-lib/whop_sdk/cards/types/retrieve_cards_response_secrets.rb
 lib/whop_sdk/cards/types/retrieve_cards_response_status.rb
 lib/whop_sdk/cards/types/retrieve_cards_response_type.rb
 lib/whop_sdk/cards/types/update_cards_request.rb
@@ -849,7 +846,6 @@ lib/whop_sdk/cards/types/update_cards_response_digital_wallets_item.rb
 lib/whop_sdk/cards/types/update_cards_response_limit.rb
 lib/whop_sdk/cards/types/update_cards_response_limit_frequency.rb
 lib/whop_sdk/cards/types/update_cards_response_object.rb
-lib/whop_sdk/cards/types/update_cards_response_secrets.rb
 lib/whop_sdk/cards/types/update_cards_response_status.rb
 lib/whop_sdk/cards/types/update_cards_response_type.rb
 lib/whop_sdk/cashback_rules/client.rb

@@ -97,7 +97,8 @@ module Whop_sdk
         end
       end
 
-      # Retrieves a single card, including its `secrets` (card number, CVC, and PIN), which List Cards does not return.
+      # Retrieves a single card. The response has the last four digits of the card number, not the full number, the CVC,
+      # or the PIN.
       #
       # @param request_options [Hash]
       # @param params [Hash]
@@ -179,6 +180,53 @@ module Whop_sdk
         code = response.code.to_i
         if code.between?(200, 299)
           (response.body.to_s.empty? ? nil : Whop_sdk::Cards::Types::UpdateCardsResponse.load(response.body))
+        else
+          error_class = Whop_sdk::Errors::ResponseError.subclass_for_code(code)
+          raise error_class.new(response.body, code: code)
+        end
+      end
+
+      # Creates a short session that shows the details of an active card in Basis Theory Elements. A Basis Theory token
+      # holds the card number and CVC, and the PIN when the caller is the cardholder. The values go from the card issuer
+      # to Basis Theory, so they never pass through your servers. The session and the token expire after 3 minutes.
+      #
+      # @param request_options [Hash]
+      # @param params [Whop_sdk::Cards::Types::CreateSessionCardsRequest]
+      # @option request_options [String] :base_url
+      # @option request_options [Hash{String => Object}] :additional_headers
+      # @option request_options [Hash{String => Object}] :additional_query_parameters
+      # @option request_options [Hash{String => Object}] :additional_body_parameters
+      # @option request_options [Integer] :timeout_in_seconds
+      # @option params [String] :id
+      #
+      # @example
+      #   client.cards.create_session(
+      #     id: "id",
+      #     nonce: "bt-session-nonce"
+      #   )
+      #
+      # @return [Whop_sdk::Cards::Types::CreateSessionCardsResponse]
+      def create_session(request_options: {}, **params)
+        params = Whop_sdk::Internal::Types::Utils.normalize_keys(params)
+        request_data = Whop_sdk::Cards::Types::CreateSessionCardsRequest.new(params).to_h
+        non_body_param_names = %w[id]
+        body = request_data.except(*non_body_param_names)
+
+        request = Whop_sdk::Internal::JSON::Request.new(
+          base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
+          method: "POST",
+          path: "cards/#{URI.encode_uri_component(params[:id].to_s)}/session",
+          body: body,
+          request_options: request_options
+        )
+        begin
+          response = @client.send(request)
+        rescue Net::HTTPRequestTimeout
+          raise Whop_sdk::Errors::TimeoutError
+        end
+        code = response.code.to_i
+        if code.between?(200, 299)
+          (response.body.to_s.empty? ? nil : Whop_sdk::Cards::Types::CreateSessionCardsResponse.load(response.body))
         else
           error_class = Whop_sdk::Errors::ResponseError.subclass_for_code(code)
           raise error_class.new(response.body, code: code)

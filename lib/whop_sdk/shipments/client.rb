@@ -206,7 +206,6 @@ module Whop_sdk
       #   client.shipments.create_quote(
       #     parcel: {
       #       dimension_unit: "in",
-      #       height: 4,
       #       length: 6,
       #       weight: 16,
       #       weight_unit: "oz",

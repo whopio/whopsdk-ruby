@@ -9,6 +9,8 @@ module Whop_sdk
 
       field :length, -> { Integer }, optional: false, nullable: false
 
+      field :package_type, -> { Whop_sdk::Types::ShipmentLabelParcelPackageType }, optional: false, nullable: false
+
       field :weight, -> { Integer }, optional: false, nullable: false
 
       field :weight_unit, -> { Whop_sdk::Types::ShipmentLabelParcelWeightUnit }, optional: false, nullable: false

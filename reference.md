@@ -43674,7 +43674,6 @@ Quotes rates to the shipping address without reserving items or charging for a l
 client.shipments.create_quote(
   parcel: {
     dimension_unit: "in",
-    height: 4,
     length: 6,
     weight: 16,
     weight_unit: "oz",

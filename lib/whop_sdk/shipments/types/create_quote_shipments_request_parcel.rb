@@ -6,9 +6,11 @@ module Whop_sdk
       class CreateQuoteShipmentsRequestParcel < Internal::Types::Model
         field :dimension_unit, -> { Whop_sdk::Shipments::Types::CreateQuoteShipmentsRequestParcelDimensionUnit }, optional: false, nullable: false
 
-        field :height, -> { Integer }, optional: false, nullable: false
+        field :height, -> { Integer }, optional: true, nullable: false
 
         field :length, -> { Integer }, optional: false, nullable: false
+
+        field :package_type, -> { Whop_sdk::Shipments::Types::CreateQuoteShipmentsRequestParcelPackageType }, optional: true, nullable: false
 
         field :weight, -> { Integer }, optional: false, nullable: false
 

@@ -2527,6 +2527,7 @@ lib/whop_sdk/shipments/types/create_quote_shipments_request.rb
 lib/whop_sdk/shipments/types/create_quote_shipments_request_line_items_item.rb
 lib/whop_sdk/shipments/types/create_quote_shipments_request_parcel.rb
 lib/whop_sdk/shipments/types/create_quote_shipments_request_parcel_dimension_unit.rb
+lib/whop_sdk/shipments/types/create_quote_shipments_request_parcel_package_type.rb
 lib/whop_sdk/shipments/types/create_quote_shipments_request_parcel_weight_unit.rb
 lib/whop_sdk/shipments/types/create_quote_shipments_request_ship_from.rb
 lib/whop_sdk/shipments/types/create_quote_shipments_request_ship_from_country.rb
@@ -4220,6 +4221,7 @@ lib/whop_sdk/types/shipment_label_address_country.rb
 lib/whop_sdk/types/shipment_label_label_format.rb
 lib/whop_sdk/types/shipment_label_parcel.rb
 lib/whop_sdk/types/shipment_label_parcel_dimension_unit.rb
+lib/whop_sdk/types/shipment_label_parcel_package_type.rb
 lib/whop_sdk/types/shipment_label_parcel_weight_unit.rb
 lib/whop_sdk/types/shipment_label_source.rb
 lib/whop_sdk/types/shipment_label_status.rb

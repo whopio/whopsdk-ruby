@@ -9,6 +9,8 @@ module Whop_sdk
 
       field :done, -> { Internal::Types::Boolean }, optional: false, nullable: false
 
+      field :kinds, -> { Internal::Types::Array[Whop_sdk::Types::DomainPixelAuditFixKindsItem] }, optional: false, nullable: false
+
       field :last_spend_date, -> { String }, optional: false, nullable: true
 
       field :recording_id, -> { String }, optional: false, nullable: true

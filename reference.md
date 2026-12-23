@@ -31970,6 +31970,14 @@ client.partner_referral_requests.list
 <dl>
 <dd>
 
+**include_last_message:** `Internal::Types::Boolean` — Whether to include `last_message` in the `lead` of each lead offer.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **order:** `Whop_sdk::PartnerReferralRequests::Types::ListPartnerReferralRequestsRequestOrder` — Field used to sort requests.
     
 </dd>

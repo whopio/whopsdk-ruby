@@ -9,6 +9,8 @@ module Whop_sdk
 
       field :industry_type, -> { Whop_sdk::Types::IndustryTypeReference }, optional: false, nullable: true
 
+      field :last_message, -> { Whop_sdk::Types::ChatMessage }, optional: true, nullable: false
+
       field :migrating_from, -> { String }, optional: false, nullable: true
 
       field :owner, -> { Whop_sdk::Types::UserSummary }, optional: false, nullable: false

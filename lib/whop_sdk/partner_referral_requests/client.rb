@@ -33,6 +33,7 @@ module Whop_sdk
       # @option params [String, nil] :authorized_user_id
       # @option params [String, nil] :member_id
       # @option params [Boolean, nil] :personal
+      # @option params [Boolean, nil] :include_last_message
       # @option params [Whop_sdk::PartnerReferralRequests::Types::ListPartnerReferralRequestsRequestOrder, nil] :order
       # @option params [Whop_sdk::PartnerReferralRequests::Types::ListPartnerReferralRequestsRequestDirection, nil] :direction
       # @option params [Integer, nil] :first
@@ -56,6 +57,7 @@ module Whop_sdk
         query_params["authorized_user_id"] = params[:authorized_user_id] if params.key?(:authorized_user_id)
         query_params["member_id"] = params[:member_id] if params.key?(:member_id)
         query_params["personal"] = params[:personal] if params.key?(:personal)
+        query_params["include_last_message"] = params[:include_last_message] if params.key?(:include_last_message)
         query_params["order"] = params[:order] if params.key?(:order)
         query_params["direction"] = params[:direction] if params.key?(:direction)
         query_params["first"] = params[:first] if params.key?(:first)

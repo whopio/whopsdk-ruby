@@ -22,6 +22,8 @@ module Whop_sdk
 
         field :personal, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
+        field :include_last_message, -> { Internal::Types::Boolean }, optional: true, nullable: false
+
         field :order, -> { Whop_sdk::PartnerReferralRequests::Types::ListPartnerReferralRequestsRequestOrder }, optional: true, nullable: false
 
         field :direction, -> { Whop_sdk::PartnerReferralRequests::Types::ListPartnerReferralRequestsRequestDirection }, optional: true, nullable: false

@@ -1467,6 +1467,8 @@ lib/whop_sdk/invoices/sends/client.rb
 lib/whop_sdk/invoices/sends/types/list_sends_request.rb
 lib/whop_sdk/invoices/sends/types/list_sends_response.rb
 lib/whop_sdk/invoices/sends/types/list_sends_response_page_info.rb
+lib/whop_sdk/invoices/types/cancel_invoices_request.rb
+lib/whop_sdk/invoices/types/cancel_invoices_request_cancellation_mode.rb
 lib/whop_sdk/invoices/types/charge_invoices_request.rb
 lib/whop_sdk/invoices/types/create_invoices_request.rb
 lib/whop_sdk/invoices/types/create_invoices_request_billing_address.rb
@@ -1492,7 +1494,6 @@ lib/whop_sdk/invoices/types/list_invoices_request_status.rb
 lib/whop_sdk/invoices/types/list_invoices_request_statuses_item.rb
 lib/whop_sdk/invoices/types/list_invoices_response.rb
 lib/whop_sdk/invoices/types/list_invoices_response_page_info.rb
-lib/whop_sdk/invoices/types/mark_uncollectible_invoices_request.rb
 lib/whop_sdk/invoices/types/post_invoice_created_payload.rb
 lib/whop_sdk/invoices/types/post_invoice_created_payload_api_version.rb
 lib/whop_sdk/invoices/types/post_invoice_created_payload_type.rb
@@ -1526,7 +1527,6 @@ lib/whop_sdk/invoices/types/update_invoices_request_items_item_variant_product_g
 lib/whop_sdk/invoices/types/update_invoices_request_items_item_variant_product_visibility.rb
 lib/whop_sdk/invoices/types/update_invoices_request_items_item_variant_visibility.rb
 lib/whop_sdk/invoices/types/update_invoices_request_payment_method_configuration.rb
-lib/whop_sdk/invoices/types/void_invoices_request.rb
 lib/whop_sdk/ledger_accounts/client.rb
 lib/whop_sdk/ledger_accounts/types/post_ledger_account_funds_available_payload.rb
 lib/whop_sdk/ledger_accounts/types/post_ledger_account_funds_available_payload_api_version.rb

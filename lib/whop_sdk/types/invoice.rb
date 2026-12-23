@@ -21,6 +21,10 @@ module Whop_sdk
 
       field :checkout_link, -> { String }, optional: false, nullable: true
 
+      field :closable, -> { Internal::Types::Boolean }, optional: false, nullable: false
+
+      field :closed_at, -> { String }, optional: false, nullable: true
+
       field :created_at, -> { String }, optional: false, nullable: false
 
       field :customer_name, -> { String }, optional: false, nullable: true

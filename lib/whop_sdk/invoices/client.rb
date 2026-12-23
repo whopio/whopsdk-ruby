@@ -265,9 +265,60 @@ module Whop_sdk
         end
       end
 
+      # Cancels an invoice in the way `cancellation_mode` names. `void` voids a draft, open, or uncollectible invoice,
+      # and its `status` becomes `void`. `uncollectible` marks an open invoice as one you don't expect to collect. Its
+      # `status` becomes `uncollectible`, and its payment link stops working. `close` stops the past due reminders and
+      # automatic charges of an open invoice whose items are all one-time. Its `status` stays `open`, and the customer
+      # can still pay it with its payment link. A closed invoice can't be opened again. An invoice already canceled in
+      # the requested way is returned unchanged.
+      #
+      # @param request_options [Hash]
+      # @param params [Whop_sdk::Invoices::Types::CancelInvoicesRequest]
+      # @option request_options [String] :base_url
+      # @option request_options [Hash{String => Object}] :additional_headers
+      # @option request_options [Hash{String => Object}] :additional_query_parameters
+      # @option request_options [Hash{String => Object}] :additional_body_parameters
+      # @option request_options [Integer] :timeout_in_seconds
+      # @option params [String] :id
+      #
+      # @example
+      #   client.invoices.cancel(
+      #     id: "id",
+      #     cancellation_mode: "void"
+      #   )
+      #
+      # @return [Whop_sdk::Types::Invoice]
+      def cancel(request_options: {}, **params)
+        params = Whop_sdk::Internal::Types::Utils.normalize_keys(params)
+        request_data = Whop_sdk::Invoices::Types::CancelInvoicesRequest.new(params).to_h
+        non_body_param_names = %w[id]
+        body = request_data.except(*non_body_param_names)
+
+        request = Whop_sdk::Internal::JSON::Request.new(
+          base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
+          method: "POST",
+          path: "invoices/#{URI.encode_uri_component(params[:id].to_s)}/cancel",
+          body: body,
+          request_options: request_options
+        )
+        begin
+          response = @client.send(request)
+        rescue Net::HTTPRequestTimeout
+          raise Whop_sdk::Errors::TimeoutError
+        end
+        code = response.code.to_i
+        if code.between?(200, 299)
+          (response.body.to_s.empty? ? nil : Whop_sdk::Types::Invoice.load(response.body))
+        else
+          error_class = Whop_sdk::Errors::ResponseError.subclass_for_code(code)
+          raise error_class.new(response.body, code: code)
+        end
+      end
+
       # Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for
       # later. The charge completes asynchronously: the invoice becomes `paid`, or, if declined, stays `open` and its
-      # recipients are emailed the `checkout_link`. Refused for drafts and while another payment is in progress.
+      # recipients are emailed the `checkout_link`. Refused for drafts, for closed invoices, and while another payment
+      # is in progress.
       #
       # @param request_options [Hash]
       # @param params [Whop_sdk::Invoices::Types::ChargeInvoicesRequest]
@@ -400,43 +451,6 @@ module Whop_sdk
         end
       end
 
-      # Marks an open invoice as uncollectible. Its checkout link stops working.
-      #
-      # @param request_options [Hash]
-      # @param params [Hash]
-      # @option request_options [String] :base_url
-      # @option request_options [Hash{String => Object}] :additional_headers
-      # @option request_options [Hash{String => Object}] :additional_query_parameters
-      # @option request_options [Hash{String => Object}] :additional_body_parameters
-      # @option request_options [Integer] :timeout_in_seconds
-      # @option params [String] :id
-      #
-      # @example
-      #   client.invoices.mark_uncollectible(id: "id")
-      #
-      # @return [Whop_sdk::Types::Invoice]
-      def mark_uncollectible(request_options: {}, **params)
-        params = Whop_sdk::Internal::Types::Utils.normalize_keys(params)
-        request = Whop_sdk::Internal::JSON::Request.new(
-          base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
-          method: "POST",
-          path: "invoices/#{URI.encode_uri_component(params[:id].to_s)}/mark_uncollectible",
-          request_options: request_options
-        )
-        begin
-          response = @client.send(request)
-        rescue Net::HTTPRequestTimeout
-          raise Whop_sdk::Errors::TimeoutError
-        end
-        code = response.code.to_i
-        if code.between?(200, 299)
-          (response.body.to_s.empty? ? nil : Whop_sdk::Types::Invoice.load(response.body))
-        else
-          error_class = Whop_sdk::Errors::ResponseError.subclass_for_code(code)
-          raise error_class.new(response.body, code: code)
-        end
-      end
-
       # Issues a draft and emails it to its recipients, with reminders after the due date. A draft with no
       # `payment_method_id` needs `invoice:update`, `invoice:create`, or `payment:charge`, and is never charged. A draft
       # with a `payment_method_id` needs `payment:charge`: with a `charge_at`, or when its `due_at` is still ahead, it
@@ -516,43 +530,6 @@ module Whop_sdk
           base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
           method: "POST",
           path: "invoices/#{URI.encode_uri_component(params[:id].to_s)}/unschedule",
-          request_options: request_options
-        )
-        begin
-          response = @client.send(request)
-        rescue Net::HTTPRequestTimeout
-          raise Whop_sdk::Errors::TimeoutError
-        end
-        code = response.code.to_i
-        if code.between?(200, 299)
-          (response.body.to_s.empty? ? nil : Whop_sdk::Types::Invoice.load(response.body))
-        else
-          error_class = Whop_sdk::Errors::ResponseError.subclass_for_code(code)
-          raise error_class.new(response.body, code: code)
-        end
-      end
-
-      # Voids a draft or unpaid invoice.
-      #
-      # @param request_options [Hash]
-      # @param params [Hash]
-      # @option request_options [String] :base_url
-      # @option request_options [Hash{String => Object}] :additional_headers
-      # @option request_options [Hash{String => Object}] :additional_query_parameters
-      # @option request_options [Hash{String => Object}] :additional_body_parameters
-      # @option request_options [Integer] :timeout_in_seconds
-      # @option params [String] :id
-      #
-      # @example
-      #   client.invoices.void(id: "id")
-      #
-      # @return [Whop_sdk::Types::Invoice]
-      def void(request_options: {}, **params)
-        params = Whop_sdk::Internal::Types::Utils.normalize_keys(params)
-        request = Whop_sdk::Internal::JSON::Request.new(
-          base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
-          method: "POST",
-          path: "invoices/#{URI.encode_uri_component(params[:id].to_s)}/void",
           request_options: request_options
         )
         begin

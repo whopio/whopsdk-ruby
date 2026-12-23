@@ -26810,6 +26810,79 @@ client.invoices.update(id: "id")
 </dl>
 </details>
 
+<details><summary><code>client.invoices.<a href="/lib/whop_sdk/invoices/client.rb">cancel</a>(id:, request) -> Whop_sdk::Types::Invoice</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Cancels an invoice in the way `cancellation_mode` names. `void` voids a draft, open, or uncollectible invoice, and its `status` becomes `void`. `uncollectible` marks an open invoice as one you don't expect to collect. Its `status` becomes `uncollectible`, and its payment link stops working. `close` stops the past due reminders and automatic charges of an open invoice whose items are all one-time. Its `status` stays `open`, and the customer can still pay it with its payment link. A closed invoice can't be opened again. An invoice already canceled in the requested way is returned unchanged.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.invoices.cancel(
+  id: "id",
+  cancellation_mode: "void"
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The invoice's pay_ ID.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cancellation_mode:** `Whop_sdk::Invoices::Types::CancelInvoicesRequestCancellationMode` — How to cancel the invoice: `void`, `uncollectible`, or `close`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Whop_sdk::Invoices::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.invoices.<a href="/lib/whop_sdk/invoices/client.rb">charge</a>(id:, request) -> Whop_sdk::Types::Invoice</code></summary>
 <dl>
 <dd>
@@ -26822,7 +26895,7 @@ client.invoices.update(id: "id")
 <dl>
 <dd>
 
-Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes `paid`, or, if declined, stays `open` and its recipients are emailed the `checkout_link`. Refused for drafts and while another payment is in progress.
+Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes `paid`, or, if declined, stays `open` and its recipients are emailed the `checkout_link`. Refused for drafts, for closed invoices, and while another payment is in progress.
 </dd>
 </dl>
 </dd>
@@ -27028,68 +27101,6 @@ client.invoices.issue(id: "id")
 </dl>
 </details>
 
-<details><summary><code>client.invoices.<a href="/lib/whop_sdk/invoices/client.rb">mark_uncollectible</a>(id:) -> Whop_sdk::Types::Invoice</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Marks an open invoice as uncollectible. Its checkout link stops working.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```ruby
-client.invoices.mark_uncollectible(id: "id")
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `String` — The invoice's pay_ ID.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `Whop_sdk::Invoices::RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
 <details><summary><code>client.invoices.<a href="/lib/whop_sdk/invoices/client.rb">send_</a>(id:, request) -> Whop_sdk::Types::Invoice</code></summary>
 <dl>
 <dd>
@@ -27228,68 +27239,6 @@ Cancels a draft's scheduled send, so it can be edited again. An invoice with no 
 
 ```ruby
 client.invoices.unschedule(id: "id")
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `String` — The invoice's pay_ ID.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `Whop_sdk::Invoices::RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.invoices.<a href="/lib/whop_sdk/invoices/client.rb">void</a>(id:) -> Whop_sdk::Types::Invoice</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Voids a draft or unpaid invoice.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```ruby
-client.invoices.void(id: "id")
 ```
 </dd>
 </dl>

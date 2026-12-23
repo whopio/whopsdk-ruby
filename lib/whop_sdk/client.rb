@@ -108,6 +108,11 @@ module Whop_sdk
       @audiences ||= Whop_sdk::Audiences::Client.new(client: @raw_client, base_url: @base_url, environment: @environment)
     end
 
+    # @return [Whop_sdk::AuthorizedRoles::Client]
+    def authorized_roles
+      @authorized_roles ||= Whop_sdk::AuthorizedRoles::Client.new(client: @raw_client, base_url: @base_url, environment: @environment)
+    end
+
     # @return [Whop_sdk::AuthorizedUsers::Client]
     def authorized_users
       @authorized_users ||= Whop_sdk::AuthorizedUsers::Client.new(client: @raw_client, base_url: @base_url, environment: @environment)

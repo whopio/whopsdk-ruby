@@ -19,6 +19,8 @@ module Whop_sdk
 
       field :legal_name, -> { String }, optional: false, nullable: true
 
+      field :partner_org_payout_percentage, -> { Integer }, optional: false, nullable: true
+
       field :reports, -> { Whop_sdk::Types::TeamReports }, optional: false, nullable: true
 
       field :reports_to_chain, -> { Internal::Types::Array[Whop_sdk::Types::TeamMemberManager] }, optional: false, nullable: true

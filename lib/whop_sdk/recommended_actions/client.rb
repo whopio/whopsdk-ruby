@@ -14,7 +14,7 @@ module Whop_sdk
         @environment = environment
       end
 
-      # Lists the actions Whop recommends for accounts with Economic Intelligence, newest first.
+      # Lists recommended actions, newest first.
       #
       # @param request_options [Hash]
       # @param params [Hash]

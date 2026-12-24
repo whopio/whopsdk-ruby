@@ -41078,7 +41078,7 @@ client.reactions.delete(id: "reac_xxxxxxxxxxxxxxxxxxxxxx")
 <dl>
 <dd>
 
-Lists the actions Whop recommends for accounts with Economic Intelligence, newest first.
+Lists recommended actions, newest first.
 </dd>
 </dl>
 </dd>
@@ -41108,7 +41108,7 @@ client.recommended_actions.list
 <dl>
 <dd>
 
-**account_id:** `String` — Only this account's actions, prefixed `biz_`. Without it, a user gets the actions of every account they can read that has Economic Intelligence. An account credential gets its own account.
+**account_id:** `String` — Only this account's actions, prefixed `biz_`. Without it, a user gets the actions of every account they can read. An account credential gets its own account.
     
 </dd>
 </dl>

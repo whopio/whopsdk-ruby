@@ -11,6 +11,7 @@ module Whop_sdk
       SEND_EMAIL_BLAST = "send_email_blast"
       TEST_REVISED_CHAT_AUTOMATION = "test_revised_chat_automation"
       TEST_REVISED_EMAIL_AUTOMATION = "test_revised_email_automation"
+      TEST_REVISED_AUTOMATION = "test_revised_automation"
       REQUEST_CARD_UPDATE_AFTER_FAILED_RENEWAL = "request_card_update_after_failed_renewal"
       SEND_TRIAL_ENDING_REMINDER = "send_trial_ending_reminder"
       ASK_WHY_SUBSCRIBERS_ARE_CANCELLING = "ask_why_subscribers_are_cancelling"

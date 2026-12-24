@@ -5743,6 +5743,142 @@ client.affiliates.unarchive(id: "aff_xxxxxxxxxxxxxx")
 </dl>
 </details>
 
+## AI Chat Messages
+<details><summary><code>client.ai_chat_messages.<a href="/lib/whop_sdk/ai_chat_messages/client.rb">list</a>() -> Whop_sdk::AiChatMessages::Types::ListAiChatMessagesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists every message of one Whop AI chat, oldest first, in one page.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.ai_chat_messages.list(ai_chat_id: "ai_chat_id")
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**ai_chat_id:** `String` — The AI chat to list messages for, prefixed `aich_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Whop_sdk::AiChatMessages::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ai_chat_messages.<a href="/lib/whop_sdk/ai_chat_messages/client.rb">create</a>(request) -> Whop_sdk::Types::AiChatMessage</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sends a user message to one of the authenticated user's Whop AI chats and starts an agent reply.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```ruby
+client.ai_chat_messages.create(
+  ai_chat_id: "aich_xxxxxxxxxxxxxx",
+  text: "Can you check my payout status?"
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**ai_chat_id:** `String` — The AI chat to send a message to, prefixed `aich_`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**text:** `String` — Text of the message to send to the AI agent.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `Whop_sdk::AiChatMessages::RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## AiChats
 <details><summary><code>client.ai_chats.<a href="/lib/whop_sdk/ai_chats/client.rb">list</a>() -> Whop_sdk::AiChats::Types::ListAiChatsResponse</code></summary>
 <dl>

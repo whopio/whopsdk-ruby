@@ -68,6 +68,11 @@ module Whop_sdk
       @affiliates ||= Whop_sdk::Affiliates::Client.new(client: @raw_client, base_url: @base_url, environment: @environment)
     end
 
+    # @return [Whop_sdk::AiChatMessages::Client]
+    def ai_chat_messages
+      @ai_chat_messages ||= Whop_sdk::AiChatMessages::Client.new(client: @raw_client, base_url: @base_url, environment: @environment)
+    end
+
     # @return [Whop_sdk::AiChats::Client]
     def ai_chats
       @ai_chats ||= Whop_sdk::AiChats::Client.new(client: @raw_client, base_url: @base_url, environment: @environment)

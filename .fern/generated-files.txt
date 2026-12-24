@@ -478,6 +478,11 @@ lib/whop_sdk/affiliates/types/list_affiliates_request.rb
 lib/whop_sdk/affiliates/types/list_affiliates_response.rb
 lib/whop_sdk/affiliates/types/retrieve_affiliates_request.rb
 lib/whop_sdk/affiliates/types/unarchive_affiliates_request.rb
+lib/whop_sdk/ai_chat_messages/client.rb
+lib/whop_sdk/ai_chat_messages/types/create_ai_chat_messages_request.rb
+lib/whop_sdk/ai_chat_messages/types/list_ai_chat_messages_request.rb
+lib/whop_sdk/ai_chat_messages/types/list_ai_chat_messages_response.rb
+lib/whop_sdk/ai_chat_messages/types/list_ai_chat_messages_response_page_info.rb
 lib/whop_sdk/ai_chats/client.rb
 lib/whop_sdk/ai_chats/types/create_ai_chats_request.rb
 lib/whop_sdk/ai_chats/types/create_ai_chats_request_message_attachments_item.rb
@@ -3048,6 +3053,8 @@ lib/whop_sdk/types/ai_chat.rb
 lib/whop_sdk/types/ai_chat_agent_identifiers.rb
 lib/whop_sdk/types/ai_chat_list_item.rb
 lib/whop_sdk/types/ai_chat_list_item_user.rb
+lib/whop_sdk/types/ai_chat_message.rb
+lib/whop_sdk/types/ai_chat_message_role.rb
 lib/whop_sdk/types/ai_chat_message_source_types.rb
 lib/whop_sdk/types/ai_chat_notification_preferences.rb
 lib/whop_sdk/types/ai_chat_user.rb

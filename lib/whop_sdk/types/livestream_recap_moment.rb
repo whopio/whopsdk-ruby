@@ -11,6 +11,8 @@ module Whop_sdk
 
       field :offset_seconds, -> { Integer }, optional: false, nullable: false
 
+      field :thumbnail_url, -> { String }, optional: false, nullable: true
+
       field :title, -> { String }, optional: false, nullable: false
     end
   end

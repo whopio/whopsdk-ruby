@@ -17,6 +17,8 @@ module Whop_sdk
 
       field :page_paths, -> { Internal::Types::Array[String] }, optional: false, nullable: false
 
+      field :seo_changes, -> { Internal::Types::Array[Whop_sdk::Types::RecommendedActionSeoChange] }, optional: false, nullable: false
+
       field :traffic_percent, -> { Integer }, optional: false, nullable: true
     end
   end

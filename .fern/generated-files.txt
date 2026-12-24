@@ -4123,6 +4123,8 @@ lib/whop_sdk/types/recommended_action_checkout_change_preview.rb
 lib/whop_sdk/types/recommended_action_checkout_preview_side.rb
 lib/whop_sdk/types/recommended_action_email_preview.rb
 lib/whop_sdk/types/recommended_action_preview.rb
+lib/whop_sdk/types/recommended_action_seo_change.rb
+lib/whop_sdk/types/recommended_action_seo_page.rb
 lib/whop_sdk/types/recommended_action_stat.rb
 lib/whop_sdk/types/recommended_action_stat_direction.rb
 lib/whop_sdk/types/recommended_action_status.rb

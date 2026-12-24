@@ -3470,6 +3470,7 @@ lib/whop_sdk/types/experiment_control.rb
 lib/whop_sdk/types/experiment_decision_mode.rb
 lib/whop_sdk/types/experiment_exposure.rb
 lib/whop_sdk/types/experiment_exposure_batch.rb
+lib/whop_sdk/types/experiment_exposure_batch_errors_value.rb
 lib/whop_sdk/types/experiment_kind.rb
 lib/whop_sdk/types/experiment_reading.rb
 lib/whop_sdk/types/experiment_reading_direction.rb

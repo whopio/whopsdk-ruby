@@ -1292,6 +1292,7 @@ require_relative "whop_sdk/experiments/types/create_experiments_request_targetin
 require_relative "whop_sdk/experiments/types/create_experiments_request_targeting_rules_item"
 require_relative "whop_sdk/experiments/types/create_experiments_request_variants_item"
 require_relative "whop_sdk/types/experiment_exposure"
+require_relative "whop_sdk/types/experiment_exposure_batch_errors_value"
 require_relative "whop_sdk/types/experiment_exposure_batch"
 require_relative "whop_sdk/experiments/types/exposures_experiments_response"
 require_relative "whop_sdk/experiments/types/update_experiments_request_control"

@@ -333,6 +333,19 @@ module Whop_sdk
       end
     end
 
+    def test_close_ends_a_stream_that_is_waiting_for_an_access_token
+      asked = Queue.new
+      provider = WhopSDK::Helpers::Oidc.token_provider(role_id: "aurl_xxxxxxxxxxxxx", identity_token: -> { asked.push(true) && sleep })
+      client = Whop_sdk::Client.new(token: provider, base_url: "http://127.0.0.1:9")
+      stream = client.stats.time_series.watch(metric: "gmv", from: FROM, to: TO)
+      loop_over = Thread.new { stream.to_a }
+      asked.pop
+      stream.close
+
+      assert loop_over.join(5), "the loop outlived close"
+      assert_empty loop_over.value
+    end
+
     def test_breaking_out_of_a_block_closes_the_connection
       LiveServer.new(events(snapshot(1), snapshot(2), after: :hold)) do |server|
         seen = []

@@ -197,20 +197,26 @@ in the process.
 
 ## Authenticating with OIDC
 
-A workload in GitHub Actions or Google Cloud can trade its OIDC identity token for a short-lived Whop
-access token instead of holding an API key:
+A workload in GitHub Actions or Google Cloud can trade its OIDC identity token for short-lived Whop
+access tokens instead of holding an API key:
 
 ```ruby
-token = WhopSDK::Helpers::Oidc.access_token(
-  role_id: "aurl_xxxxxxxxxxxxx",
-  identity_token: WhopSDK::Helpers::Oidc.github_actions_identity_token
+oidc = WhopSDK::Helpers::Oidc
+client = Whop_sdk::Client.new(
+  token: oidc.token_provider(
+    role_id: "aurl_xxxxxxxxxxxxx",
+    identity_token: -> { oidc.github_actions_identity_token }
+  )
 )
-client = Whop_sdk::Client.new(token: token)
 ```
 
-The token lasts an hour by default (`expires_at:` sets up to three). In GitHub Actions the job needs
-`permissions: id-token: write`; on Google Cloud use `WhopSDK::Helpers::Oidc.google_cloud_identity_token`.
-A failed exchange raises `WhopSDK::Helpers::Oidc::Error`.
+The client renews its access token before it expires, calling `identity_token:` for a fresh identity
+token each time. The exchange goes to the client's own `environment:` or `base_url:`. In GitHub Actions
+the job needs `permissions: id-token: write`; on Google Cloud call `oidc.google_cloud_identity_token`. A
+request whose exchange failed raises `WhopSDK::Helpers::Oidc::Error`, whose `retry_at` is when the client
+exchanges again.
+
+`WhopSDK::Helpers::Oidc.access_token` is deprecated: it returns one token, which the client can't renew.
 
 ## Live reads
 

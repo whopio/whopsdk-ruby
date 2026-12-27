@@ -353,7 +353,9 @@ module Whop_sdk
       # Opens one connection, hands `answers` each answer, and says how it ended: `:end` for good,
       # `:reconnect` for a close that asks for a new connection. Raises what ended it otherwise.
       def connect(session, answers)
-        connection, request = capture
+        connection, request = interruptibly(session) { capture }
+        return :end unless connection
+
         request["Accept"] = EVENT_STREAM
         prefer = request["Prefer"]
         request["Prefer"] = prefer.to_s.empty? ? PATCH_PREFERENCE : "#{prefer}, #{PATCH_PREFERENCE}"
@@ -362,7 +364,7 @@ module Whop_sdk
         request["Connection"] ||= "close"
         connection.read_timeout = Live.idle_timeout
         begin
-          return :end unless establish(session, connection) && session.attach(connection)
+          return :end unless interruptibly(session) { connection.start } && session.attach(connection)
 
           connection.request(request) do |response|
             return events(session, response, answers) if event_stream?(response)
@@ -386,27 +388,25 @@ module Whop_sdk
         nil
       end
 
-      # Connects (TCP, then TLS) on a thread of its own, which `stop` interrupts with {Stopped}: until
-      # the connection is open there is no socket to close, and the caller's thread is not this
-      # runtime's to interrupt. Net::HTTP closes a half-open socket on the error. Returns false when
-      # the session stopped first.
-      def establish(session, connection)
+      # Runs what comes before the connection is open on a thread of its own, which `stop` interrupts
+      # with {Stopped}: building the request, which can wait for an access token, and connecting (TCP,
+      # then TLS). Until then there is no socket to close, and the caller's thread is not this runtime's
+      # to interrupt. Net::HTTP closes a half-open socket on the error. Returns nil when the session
+      # stopped first.
+      def interruptibly(session, &work)
         opener = Thread.handle_interrupt(Stopped => :never) do
           Thread.new do
             Thread.current.report_on_exception = false
-            Thread.handle_interrupt(Stopped => :immediate) { connection.start }
+            Thread.handle_interrupt(Stopped => :immediate, &work)
           end
         end
-        return false unless session.opening(opener)
-
-        opener.value
-        true
+        opener.value if session.opening(opener)
       ensure
         session.opened
         settle(opener) if opener
       end
 
-      # Ends the opener and waits for it, so whether the connection started is settled.
+      # Ends the opener and waits for it, so whether its work finished is settled.
       def settle(opener)
         opener.raise(Stopped)
         opener.join

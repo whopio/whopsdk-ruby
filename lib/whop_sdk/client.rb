@@ -2,7 +2,7 @@
 
 module Whop_sdk
   class Client
-    # @param token [String]
+    # @param token [String, WhopSDK::Helpers::Oidc::TokenProvider]
     # @param base_url [String, nil]
     # @param environment [Hash[Symbol, String], nil]
     # @param api_version_date [String, nil]
@@ -20,7 +20,10 @@ module Whop_sdk
         "Api-Version-Date" => api_version_date.to_s
       }
       headers["Idempotency-Key"] = idempotency_key.to_s unless idempotency_key.nil?
+      auth_provider = WhopSDK::Helpers::Oidc.auth_provider(token, base_url || environment&.dig(:api))
+      headers.delete(:Authorization) if auth_provider
       @raw_client = Whop_sdk::Internal::Http::RawClient.new(
+        auth_provider: auth_provider,
         base_url: base_url || environment&.dig(:api),
         headers: headers,
         overridable_headers: %w[Api-Version-Date Idempotency-Key],

@@ -233,6 +233,21 @@ module WhopSDK
         at(3600 - 30) { assert_raises(Oidc::Error) { access_token(provider) } }
       end
 
+      def test_requests_exchange_again_when_the_renewal_the_process_was_frozen_in_failed
+        assert_equal %w[whop-token-3 whop-token-3], requests_during_a_renewal_that_takes(3 * 3600, refused)
+        assert_requested :post, EXCHANGE_URL, times: 3
+      end
+
+      def test_requests_exchange_again_when_the_renewal_the_process_was_frozen_in_returned_a_token_that_has_expired
+        assert_equal %w[whop-token-3 whop-token-3], requests_during_a_renewal_that_takes(3 * 3600, granted("whop-token-2"))
+        assert_requested :post, EXCHANGE_URL, times: 3
+      end
+
+      def test_a_renewal_that_fails_as_the_token_stops_being_usable_raises_its_error
+        assert_equal ["oidc_exchange_no_match"] * 2, requests_during_a_renewal_that_takes(2, refused)
+        assert_requested :post, EXCHANGE_URL, times: 2
+      end
+
       def test_a_hung_identity_token_source_fails_the_renewal_at_its_deadline
         provider = token_provider(-> { sleep })
         timeout = Timeout.method(:timeout)
@@ -294,6 +309,37 @@ module WhopSDK
 
       def token_provider(identity_token = -> { "id-token" })
         Oidc.token_provider(role_id: ROLE_ID, identity_token: identity_token)
+      end
+
+      # What two requests get, a token or an error's code, that wait for a renewal sent 31 seconds before expiry.
+      def requests_during_a_renewal_that_takes(seconds, ended)
+        sent = Queue.new
+        read = Queue.new
+        renewal = ->(_request) {
+          sent << true
+          read.pop
+          ended
+        }
+        stub_exchange(granted("whop-token-1"), renewal, granted("whop-token-3"))
+        provider = token_provider
+
+        at(0) { assert_equal "whop-token-1", access_token(provider) }
+        at(3600 - 31) do
+          assert_equal "whop-token-1", access_token(provider)
+          sent.pop
+        end
+        at(3600 - 31 + seconds) do
+          waiting = Array.new(2) { Thread.new { token_or_error_code(provider) } }
+          Thread.pass until waiting.all?(&:stop?)
+          read << true
+          waiting.map(&:value)
+        end
+      end
+
+      def token_or_error_code(provider)
+        access_token(provider)
+      rescue Oidc::Error => e
+        e.code
       end
 
       def granted(token) = { status: 200, body: { access_token: token, expires_in: 3600 }.to_json }

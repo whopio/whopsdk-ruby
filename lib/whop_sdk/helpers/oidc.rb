@@ -113,13 +113,16 @@ module WhopSDK
             return @grant.access_token if @grant && now < @grant.renew_at
 
             backing_off = @failure && now < @failure.retry_at
+            usable = usable?
             # A process forked during a renewal has none of its threads.
-            @renewal = start_renewal unless backing_off || @renewal&.alive?
-            return @grant.access_token if @grant && now < @grant.usable_until
+            @renewal = start_renewal(usable) unless backing_off || @renewal&.alive?
+            return @grant.access_token if usable
 
             backing_off ? @failure : @renewal
           end
           outcome = outcome.value if outcome.is_a?(Thread)
+          return access_token if outcome == :outdated
+
           # A copy, because Ruby keeps the backtrace of an error's first raise.
           raise outcome.error.dup, cause: outcome.cause if outcome.is_a?(Failure)
 
@@ -128,24 +131,36 @@ module WhopSDK
 
         private
 
-        def start_renewal
+        def usable? = !@grant.nil? && Oidc.monotonic_now < @grant.usable_until
+
+        # Whether a renewal that began with a usable token ended with an expired one. The deadline is too
+        # short for that unless the process was frozen meanwhile, so the renewal's error or token is out
+        # of date, and callers exchange again.
+        def outdated?(began_usable)
+          began_usable && Oidc.monotonic_now >= @grant.usable_until + UNUSABLE_BEFORE_EXPIRY_SECONDS
+        end
+
+        def start_renewal(began_usable)
           Thread.new do
             Thread.current.report_on_exception = false
             Thread.current.name = "whop-oidc-renewal"
-            renew
+            renew(began_usable)
           end
         end
 
-        def renew
+        def renew(began_usable)
           grant = Timeout.timeout(RENEWAL_TIMEOUT_SECONDS, nil, "The token renewal timed out after #{RENEWAL_TIMEOUT_SECONDS} seconds.", &@exchange)
           @lock.synchronize do
             @renewal = nil
             @failure = nil
             @grant = grant
+            outdated?(began_usable) ? :outdated : grant
           end
         rescue StandardError, ScriptError => e
           @lock.synchronize do
             @renewal = nil
+            next :outdated if outdated?(began_usable)
+
             @failure = failure(e)
           end
         end
@@ -202,6 +217,7 @@ module WhopSDK
         }.compact
 
         uri = URI("#{base_url.to_s.chomp("/")}/access_tokens/exchange")
+        sent_at = monotonic_now
         response = request(uri, Net::HTTP::Post.new(uri, "Content-Type" => "application/json").tap { _1.body = JSON.generate(body) })
         payload = parse(response.body)
 
@@ -213,11 +229,11 @@ module WhopSDK
         access_token = payload["access_token"]
         raise Error.new("The token exchange returned no access token.", status: response.code.to_i) unless access_token.is_a?(String)
 
-        grant(access_token, payload["expires_in"].to_f)
+        grant(access_token, sent_at, payload["expires_in"].to_f)
       end
 
-      def self.grant(access_token, lifetime)
-        expires_at = monotonic_now + lifetime
+      def self.grant(access_token, sent_at, lifetime)
+        expires_at = sent_at + lifetime
         Grant.new(access_token, expires_at - [rand(RENEW_BEFORE_EXPIRY_SECONDS), lifetime / 2].min, expires_at - UNUSABLE_BEFORE_EXPIRY_SECONDS)
       end
       private_class_method :grant

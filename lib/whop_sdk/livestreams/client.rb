@@ -14,7 +14,9 @@ module Whop_sdk
         @environment = environment
       end
 
-      # Lists the livestreams in an experience, live and ended, newest first.
+      # Lists livestreams, the one that went live most recently first. Set `order` to `scheduled_at` and `direction` to
+      # `asc` to list scheduled livestreams soonest first. Without authentication, send `experience_id` for a public
+      # experience.
       #
       # @param request_options [Hash]
       # @param params [Hash]
@@ -23,16 +25,21 @@ module Whop_sdk
       # @option request_options [Hash{String => Object}] :additional_query_parameters
       # @option request_options [Hash{String => Object}] :additional_body_parameters
       # @option request_options [Integer] :timeout_in_seconds
-      # @option params [String] :experience_id
+      # @option params [String, nil] :experience_id
       # @option params [Boolean, nil] :pinned
-      # @option params [Boolean, nil] :recorded
+      # @option params [Whop_sdk::Livestreams::Types::ListLivestreamsRequestRecordingStatusesItem, nil] :recording_statuses
+      # @option params [Whop_sdk::Livestreams::Types::ListLivestreamsRequestStatus, nil] :status
+      # @option params [Whop_sdk::Livestreams::Types::ListLivestreamsRequestOrder, nil] :order
+      # @option params [Whop_sdk::Livestreams::Types::ListLivestreamsRequestDirection, nil] :direction
       # @option params [Integer, nil] :first
       # @option params [String, nil] :after
       # @option params [Integer, nil] :last
       # @option params [String, nil] :before
+      # @option params [Boolean, nil] :include_total_count
+      # @option params [Boolean, nil] :recorded
       #
       # @example
-      #   client.livestreams.list(experience_id: "experience_id")
+      #   client.livestreams.list
       #
       # @return [Whop_sdk::Livestreams::Types::ListLivestreamsResponse]
       def list(request_options: {}, **params)
@@ -40,11 +47,16 @@ module Whop_sdk
         query_params = {}
         query_params["experience_id"] = params[:experience_id] if params.key?(:experience_id)
         query_params["pinned"] = params[:pinned] if params.key?(:pinned)
-        query_params["recorded"] = params[:recorded] if params.key?(:recorded)
+        query_params["recording_statuses"] = params[:recording_statuses] if params.key?(:recording_statuses)
+        query_params["status"] = params[:status] if params.key?(:status)
+        query_params["order"] = params[:order] if params.key?(:order)
+        query_params["direction"] = params[:direction] if params.key?(:direction)
         query_params["first"] = params[:first] if params.key?(:first)
         query_params["after"] = params[:after] if params.key?(:after)
         query_params["last"] = params[:last] if params.key?(:last)
         query_params["before"] = params[:before] if params.key?(:before)
+        query_params["include_total_count"] = params[:include_total_count] if params.key?(:include_total_count)
+        query_params["recorded"] = params[:recorded] if params.key?(:recorded)
 
         Whop_sdk::Internal::CursorItemIterator.new(
           cursor_field: :end_cursor,
@@ -75,8 +87,52 @@ module Whop_sdk
         end
       end
 
+      # Goes live now, or schedules a livestream when you send `scheduled_at`. Going live starts a livestream hosted by
+      # you. Join it to get a token for your camera and microphone. When a scheduled livestream in the experience is
+      # due, going live starts that livestream. Members see a scheduled livestream as upcoming and get a reminder 15
+      # minutes before `scheduled_at`. An experience can have up to 10 scheduled livestreams.
+      #
+      # @param request_options [Hash]
+      # @param params [Whop_sdk::Livestreams::Types::CreateLivestreamsRequest]
+      # @option request_options [String] :base_url
+      # @option request_options [Hash{String => Object}] :additional_headers
+      # @option request_options [Hash{String => Object}] :additional_query_parameters
+      # @option request_options [Hash{String => Object}] :additional_body_parameters
+      # @option request_options [Integer] :timeout_in_seconds
+      #
+      # @example
+      #   client.livestreams.create(
+      #     experience_id: "exp_xxxxxxxxxxxxxx",
+      #     title: "Ceramic coating walkthrough"
+      #   )
+      #
+      # @return [Whop_sdk::Types::Livestream]
+      def create(request_options: {}, **params)
+        params = Whop_sdk::Internal::Types::Utils.normalize_keys(params)
+        request = Whop_sdk::Internal::JSON::Request.new(
+          base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
+          method: "POST",
+          path: "livestreams",
+          body: Whop_sdk::Livestreams::Types::CreateLivestreamsRequest.new(params).to_h,
+          request_options: request_options
+        )
+        begin
+          response = @client.send(request)
+        rescue Net::HTTPRequestTimeout
+          raise Whop_sdk::Errors::TimeoutError
+        end
+        code = response.code.to_i
+        if code.between?(200, 299)
+          (response.body.to_s.empty? ? nil : Whop_sdk::Types::Livestream.load(response.body))
+        else
+          error_class = Whop_sdk::Errors::ResponseError.subclass_for_code(code)
+          raise error_class.new(response.body, code: code)
+        end
+      end
+
       # Retrieves a livestream by ID, with a `recap` of the top moments AI picked from chat. Callers with the
-      # `livestream:moderate` permission also get the chat activity in its `recap`.
+      # `livestream:moderate` permission also get the chat activity in its `recap`. Without authentication, retrieves a
+      # livestream in a public experience, without its `recap`.
       #
       # @param request_options [Hash]
       # @param params [Hash]
@@ -97,6 +153,87 @@ module Whop_sdk
           base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
           method: "GET",
           path: "livestreams/#{URI.encode_uri_component(params[:id].to_s)}",
+          request_options: request_options
+        )
+        begin
+          response = @client.send(request)
+        rescue Net::HTTPRequestTimeout
+          raise Whop_sdk::Errors::TimeoutError
+        end
+        code = response.code.to_i
+        if code.between?(200, 299)
+          (response.body.to_s.empty? ? nil : Whop_sdk::Types::Livestream.load(response.body))
+        else
+          error_class = Whop_sdk::Errors::ResponseError.subclass_for_code(code)
+          raise error_class.new(response.body, code: code)
+        end
+      end
+
+      # Deletes a livestream. Deleting a livestream that has not started cancels the members' reminder. Deleting an
+      # ended livestream deletes its recording. End a live livestream before you delete it.
+      #
+      # @param request_options [Hash]
+      # @param params [Hash]
+      # @option request_options [String] :base_url
+      # @option request_options [Hash{String => Object}] :additional_headers
+      # @option request_options [Hash{String => Object}] :additional_query_parameters
+      # @option request_options [Hash{String => Object}] :additional_body_parameters
+      # @option request_options [Integer] :timeout_in_seconds
+      # @option params [String] :id
+      #
+      # @example
+      #   client.livestreams.delete(id: "id")
+      #
+      # @return [Whop_sdk::Livestreams::Types::DeleteLivestreamsResponse]
+      def delete(request_options: {}, **params)
+        params = Whop_sdk::Internal::Types::Utils.normalize_keys(params)
+        request = Whop_sdk::Internal::JSON::Request.new(
+          base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
+          method: "DELETE",
+          path: "livestreams/#{URI.encode_uri_component(params[:id].to_s)}",
+          request_options: request_options
+        )
+        begin
+          response = @client.send(request)
+        rescue Net::HTTPRequestTimeout
+          raise Whop_sdk::Errors::TimeoutError
+        end
+        code = response.code.to_i
+        if code.between?(200, 299)
+          (response.body.to_s.empty? ? nil : Whop_sdk::Livestreams::Types::DeleteLivestreamsResponse.load(response.body))
+        else
+          error_class = Whop_sdk::Errors::ResponseError.subclass_for_code(code)
+          raise error_class.new(response.body, code: code)
+        end
+      end
+
+      # Updates a livestream's title and live reactions, or reschedules a livestream that has not started. Rescheduling
+      # moves the members' reminder to the new time. Co-hosts of a live livestream can turn live reactions on or off.
+      #
+      # @param request_options [Hash]
+      # @param params [Whop_sdk::Livestreams::Types::UpdateLivestreamsRequest]
+      # @option request_options [String] :base_url
+      # @option request_options [Hash{String => Object}] :additional_headers
+      # @option request_options [Hash{String => Object}] :additional_query_parameters
+      # @option request_options [Hash{String => Object}] :additional_body_parameters
+      # @option request_options [Integer] :timeout_in_seconds
+      # @option params [String] :id
+      #
+      # @example
+      #   client.livestreams.update(id: "id")
+      #
+      # @return [Whop_sdk::Types::Livestream]
+      def update(request_options: {}, **params)
+        params = Whop_sdk::Internal::Types::Utils.normalize_keys(params)
+        request_data = Whop_sdk::Livestreams::Types::UpdateLivestreamsRequest.new(params).to_h
+        non_body_param_names = %w[id]
+        body = request_data.except(*non_body_param_names)
+
+        request = Whop_sdk::Internal::JSON::Request.new(
+          base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
+          method: "PATCH",
+          path: "livestreams/#{URI.encode_uri_component(params[:id].to_s)}",
+          body: body,
           request_options: request_options
         )
         begin
@@ -143,6 +280,81 @@ module Whop_sdk
           method: "POST",
           path: "livestreams/#{URI.encode_uri_component(params[:id].to_s)}/add_co_host",
           body: body,
+          request_options: request_options
+        )
+        begin
+          response = @client.send(request)
+        rescue Net::HTTPRequestTimeout
+          raise Whop_sdk::Errors::TimeoutError
+        end
+        code = response.code.to_i
+        if code.between?(200, 299)
+          (response.body.to_s.empty? ? nil : Whop_sdk::Types::Livestream.load(response.body))
+        else
+          error_class = Whop_sdk::Errors::ResponseError.subclass_for_code(code)
+          raise error_class.new(response.body, code: code)
+        end
+      end
+
+      # Ends a live livestream. Everyone in it is disconnected, and the recording starts processing. The host or a team
+      # admin can end it. Ending a livestream that already ended changes nothing.
+      #
+      # @param request_options [Hash]
+      # @param params [Hash]
+      # @option request_options [String] :base_url
+      # @option request_options [Hash{String => Object}] :additional_headers
+      # @option request_options [Hash{String => Object}] :additional_query_parameters
+      # @option request_options [Hash{String => Object}] :additional_body_parameters
+      # @option request_options [Integer] :timeout_in_seconds
+      # @option params [String] :id
+      #
+      # @example
+      #   client.livestreams.end_(id: "id")
+      #
+      # @return [Whop_sdk::Types::Livestream]
+      def end_(request_options: {}, **params)
+        params = Whop_sdk::Internal::Types::Utils.normalize_keys(params)
+        request = Whop_sdk::Internal::JSON::Request.new(
+          base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
+          method: "POST",
+          path: "livestreams/#{URI.encode_uri_component(params[:id].to_s)}/end",
+          request_options: request_options
+        )
+        begin
+          response = @client.send(request)
+        rescue Net::HTTPRequestTimeout
+          raise Whop_sdk::Errors::TimeoutError
+        end
+        code = response.code.to_i
+        if code.between?(200, 299)
+          (response.body.to_s.empty? ? nil : Whop_sdk::Types::Livestream.load(response.body))
+        else
+          error_class = Whop_sdk::Errors::ResponseError.subclass_for_code(code)
+          raise error_class.new(response.body, code: code)
+        end
+      end
+
+      # Sends members a notification that the livestream is live. Only the host can send it, once every 20 minutes.
+      #
+      # @param request_options [Hash]
+      # @param params [Hash]
+      # @option request_options [String] :base_url
+      # @option request_options [Hash{String => Object}] :additional_headers
+      # @option request_options [Hash{String => Object}] :additional_query_parameters
+      # @option request_options [Hash{String => Object}] :additional_body_parameters
+      # @option request_options [Integer] :timeout_in_seconds
+      # @option params [String] :id
+      #
+      # @example
+      #   client.livestreams.notify(id: "id")
+      #
+      # @return [Whop_sdk::Types::Livestream]
+      def notify(request_options: {}, **params)
+        params = Whop_sdk::Internal::Types::Utils.normalize_keys(params)
+        request = Whop_sdk::Internal::JSON::Request.new(
+          base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
+          method: "POST",
+          path: "livestreams/#{URI.encode_uri_component(params[:id].to_s)}/notify",
           request_options: request_options
         )
         begin
@@ -231,6 +443,49 @@ module Whop_sdk
           base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
           method: "POST",
           path: "livestreams/#{URI.encode_uri_component(params[:id].to_s)}/remove_co_host",
+          body: body,
+          request_options: request_options
+        )
+        begin
+          response = @client.send(request)
+        rescue Net::HTTPRequestTimeout
+          raise Whop_sdk::Errors::TimeoutError
+        end
+        code = response.code.to_i
+        if code.between?(200, 299)
+          (response.body.to_s.empty? ? nil : Whop_sdk::Types::Livestream.load(response.body))
+        else
+          error_class = Whop_sdk::Errors::ResponseError.subclass_for_code(code)
+          raise error_class.new(response.body, code: code)
+        end
+      end
+
+      # Starts a scheduled livestream, from an hour before its `scheduled_at`. The caller becomes its host, and members
+      # waiting for it join the live stream.
+      #
+      # @param request_options [Hash]
+      # @param params [Whop_sdk::Livestreams::Types::StartLivestreamsRequest]
+      # @option request_options [String] :base_url
+      # @option request_options [Hash{String => Object}] :additional_headers
+      # @option request_options [Hash{String => Object}] :additional_query_parameters
+      # @option request_options [Hash{String => Object}] :additional_body_parameters
+      # @option request_options [Integer] :timeout_in_seconds
+      # @option params [String] :id
+      #
+      # @example
+      #   client.livestreams.start(id: "id")
+      #
+      # @return [Whop_sdk::Types::Livestream]
+      def start(request_options: {}, **params)
+        params = Whop_sdk::Internal::Types::Utils.normalize_keys(params)
+        request_data = Whop_sdk::Livestreams::Types::StartLivestreamsRequest.new(params).to_h
+        non_body_param_names = %w[id]
+        body = request_data.except(*non_body_param_names)
+
+        request = Whop_sdk::Internal::JSON::Request.new(
+          base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
+          method: "POST",
+          path: "livestreams/#{URI.encode_uri_component(params[:id].to_s)}/start",
           body: body,
           request_options: request_options
         )

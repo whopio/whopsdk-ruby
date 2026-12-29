@@ -37804,7 +37804,7 @@ client.payouts.create(
 <dl>
 <dd>
 
-**speed:** `Whop_sdk::Payouts::Types::CreatePayoutsRequestSpeed` — How fast the funds should arrive. `instant` is only accepted when the account and payout method are eligible; otherwise the payout is rejected.
+**speed:** `Whop_sdk::Payouts::Types::CreatePayoutsRequestSpeed` — How fast the funds should arrive. `instant` is only accepted when the account and payout method are eligible. Otherwise, the payout is rejected. A US bank account saved once can be paid at either speed: `standard` goes over ACH and `instant` over RTP, which the bank must support.
     
 </dd>
 </dl>
@@ -37938,7 +37938,7 @@ client.payouts.create_quote(payout_method_id: "potk_xxxxxxxxxxxxxx")
 <dl>
 <dd>
 
-**speed:** `Whop_sdk::Payouts::Types::CreateQuotePayoutsRequestSpeed` — How fast the funds should arrive.
+**speed:** `Whop_sdk::Payouts::Types::CreateQuotePayoutsRequestSpeed` — How fast the funds should arrive. A US bank account saved once can be paid at either speed: `standard` goes over ACH and `instant` over RTP, which the bank must support.
     
 </dd>
 </dl>

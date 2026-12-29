@@ -3,6 +3,8 @@
 module Whop_sdk
   module Types
     class RecommendedActionAdImagePreview < Internal::Types::Model
+      field :ads, -> { Internal::Types::Array[Whop_sdk::Types::RecommendedActionAdImagePreviewAd] }, optional: true, nullable: false
+
       field :call_to_action, -> { Whop_sdk::Types::RecommendedActionAdImagePreviewCallToAction }, optional: false, nullable: false
 
       field :headline, -> { String }, optional: false, nullable: false

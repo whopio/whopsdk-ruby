@@ -32,6 +32,8 @@ module Whop_sdk
 
         field :desired_cost_per_result, -> { Integer }, optional: true, nullable: false
 
+        field :effective_budget_amount, -> { Integer }, optional: false, nullable: true
+
         field :ends_at, -> { String }, optional: false, nullable: true
 
         field :id, -> { String }, optional: false, nullable: false

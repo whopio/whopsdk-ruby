@@ -20,6 +20,8 @@ module Whop_sdk
 
         field :related, -> { Whop_sdk::Events::Types::PostEventsCreatedPayloadDataEventsItemRelated }, optional: true, nullable: false
 
+        field :revision, -> { Integer }, optional: true, nullable: false
+
         field :title, -> { String }, optional: true, nullable: false
 
         field :url, -> { String }, optional: true, nullable: false

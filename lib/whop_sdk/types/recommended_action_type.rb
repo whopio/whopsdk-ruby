@@ -9,6 +9,7 @@ module Whop_sdk
       CREATE_EMAIL_AUTOMATION = "create_email_automation"
       SEND_MESSAGE_BLAST = "send_message_blast"
       SEND_EMAIL_BLAST = "send_email_blast"
+      BLAST_CUSTOMERS_FOR_FEEDBACK = "blast_customers_for_feedback"
       TEST_REVISED_CHAT_AUTOMATION = "test_revised_chat_automation"
       TEST_REVISED_EMAIL_AUTOMATION = "test_revised_email_automation"
       TEST_REVISED_AUTOMATION = "test_revised_automation"

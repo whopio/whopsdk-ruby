@@ -7,6 +7,8 @@ module Whop_sdk
 
       field :cards_auto_top_up, -> { Internal::Types::Boolean }, optional: false, nullable: false
 
+      field :partner_lead_message, -> { String }, optional: false, nullable: true
+
       field :show_joined_whops, -> { Internal::Types::Boolean }, optional: false, nullable: false
 
       field :show_level, -> { Internal::Types::Boolean }, optional: false, nullable: false

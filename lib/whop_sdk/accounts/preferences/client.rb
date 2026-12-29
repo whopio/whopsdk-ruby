@@ -69,7 +69,8 @@ module Whop_sdk
         # `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`,
         # `invoice_reminder_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`,
         # `apple_iap_fee_payer`.
-        # - `company:manage_checkout`: `feedback_options`, `customer_tracking`, `pos_receipt`.
+        # - `company:manage_checkout`: `feedback_options`, `allow_disabled_card_brands_on_rebills`, `customer_tracking`,
+        # `pos_receipt`.
         # - `affiliate:update`: `affiliate_program`.
         #
         # To update keys under more than one scope, the API key needs all of those scopes.

@@ -17,6 +17,8 @@ module Whop_sdk
 
       field :affiliate_program, -> { Whop_sdk::Types::AccountAffiliateProgram }, optional: false, nullable: false
 
+      field :allow_disabled_card_brands_on_rebills, -> { Internal::Types::Boolean }, optional: false, nullable: false
+
       field :apple_iap_fee_payer, -> { Whop_sdk::Types::AccountPreferencesAppleIapFeePayer }, optional: false, nullable: false
 
       field :cancellation_emails, -> { Internal::Types::Boolean }, optional: false, nullable: false

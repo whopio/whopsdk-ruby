@@ -27,6 +27,8 @@ module Whop_sdk
 
       field :category, -> { Whop_sdk::Types::AppCategory }, optional: false, nullable: true
 
+      field :created_at, -> { String }, optional: false, nullable: false
+
       field :creator, -> { Whop_sdk::Types::AppCreator }, optional: false, nullable: false
 
       field :dashboard_path, -> { String }, optional: false, nullable: true

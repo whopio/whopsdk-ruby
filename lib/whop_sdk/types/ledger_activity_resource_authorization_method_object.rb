@@ -2,7 +2,7 @@
 
 module Whop_sdk
   module Types
-    module LedgerActivityResourceAuthorizedAtObject
+    module LedgerActivityResourceAuthorizationMethodObject
       extend Whop_sdk::Internal::Types::Enum
 
       CARD_TRANSACTION = "card_transaction"

@@ -20,6 +20,8 @@ module Whop_sdk
 
         field :created_before, -> { String }, optional: true, nullable: false
 
+        field :merchant_external_id, -> { String }, optional: true, nullable: false
+
         field :order, -> { Whop_sdk::CardTransactions::Types::ListCardTransactionsRequestOrder }, optional: true, nullable: false
 
         field :direction, -> { Whop_sdk::CardTransactions::Types::ListCardTransactionsRequestDirection }, optional: true, nullable: false

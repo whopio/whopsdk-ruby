@@ -33,6 +33,7 @@ module Whop_sdk
       # @option params [Whop_sdk::CardTransactions::Types::ListCardTransactionsRequestStatus, nil] :status
       # @option params [String, nil] :created_after
       # @option params [String, nil] :created_before
+      # @option params [String, nil] :merchant_external_id
       # @option params [Whop_sdk::CardTransactions::Types::ListCardTransactionsRequestOrder, nil] :order
       # @option params [Whop_sdk::CardTransactions::Types::ListCardTransactionsRequestDirection, nil] :direction
       # @option params [Integer, nil] :first
@@ -59,6 +60,7 @@ module Whop_sdk
         query_params["status"] = params[:status] if params.key?(:status)
         query_params["created_after"] = params[:created_after] if params.key?(:created_after)
         query_params["created_before"] = params[:created_before] if params.key?(:created_before)
+        query_params["merchant_external_id"] = params[:merchant_external_id] if params.key?(:merchant_external_id)
         query_params["order"] = params[:order] if params.key?(:order)
         query_params["direction"] = params[:direction] if params.key?(:direction)
         query_params["first"] = params[:first] if params.key?(:first)

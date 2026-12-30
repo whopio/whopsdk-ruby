@@ -18,7 +18,7 @@ module Whop_sdk
 
       member -> { Whop_sdk::Types::LedgerActivityResourceAccountReference }
 
-      member -> { Whop_sdk::Types::LedgerActivityResourceAuthorizedAt }
+      member -> { Whop_sdk::Types::LedgerActivityResourceAuthorizationMethod }
     end
   end
 end

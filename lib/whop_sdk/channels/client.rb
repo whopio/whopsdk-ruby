@@ -38,6 +38,8 @@ module Whop_sdk
       # @option params [Boolean, nil] :unread
       # @option params [Boolean, nil] :pinned
       # @option params [Boolean, nil] :viewed
+      # @option params [String, nil] :experience_id
+      # @option params [Boolean, nil] :joined
       # @option params [Boolean, nil] :requested
       # @option params [Boolean, nil] :has_messages
       # @option params [Whop_sdk::Channels::Types::ListChannelsRequestOrder, nil] :order
@@ -71,6 +73,8 @@ module Whop_sdk
         query_params["unread"] = params[:unread] if params.key?(:unread)
         query_params["pinned"] = params[:pinned] if params.key?(:pinned)
         query_params["viewed"] = params[:viewed] if params.key?(:viewed)
+        query_params["experience_id"] = params[:experience_id] if params.key?(:experience_id)
+        query_params["joined"] = params[:joined] if params.key?(:joined)
         query_params["requested"] = params[:requested] if params.key?(:requested)
         query_params["has_messages"] = params[:has_messages] if params.key?(:has_messages)
         query_params["order"] = params[:order] if params.key?(:order)

@@ -14676,6 +14676,22 @@ client.channels.list(kind: ["private"])
 <dl>
 <dd>
 
+**experience_id:** `String` — Pass an experience ID prefixed `exp_` for one experience, `not_null` for any channel with an experience, or `null` for channels without one. Omit to return both.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**joined:** `Internal::Types::Boolean` — `true` returns channels where you have an active, accepted channel membership. `false` returns other channels you can access. Access through an experience or an account alone does not count. Requires authenticating as a user.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **requested:** `Internal::Types::Boolean` — `true` returns your pending direct-message requests; `false` returns your accepted private channels. Requires `private` in `kind` and authenticating as a user. With `support` also in `kind`, `false` keeps support channels and `true` returns only pending requests.
     
 </dd>
@@ -14732,7 +14748,7 @@ client.channels.list(kind: ["private"])
 <dl>
 <dd>
 
-**updated_after:** `String` — Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, has_messages, created_before, or created_after.
+**updated_after:** `String` — Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, has_messages, experience_id, joined, created_before, or created_after.
     
 </dd>
 </dl>

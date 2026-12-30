@@ -34,6 +34,10 @@ module Whop_sdk
 
         field :viewed, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
+        field :experience_id, -> { String }, optional: true, nullable: false
+
+        field :joined, -> { Internal::Types::Boolean }, optional: true, nullable: false
+
         field :requested, -> { Internal::Types::Boolean }, optional: true, nullable: false
 
         field :has_messages, -> { Internal::Types::Boolean }, optional: true, nullable: false

@@ -245,11 +245,11 @@ module Whop_sdk
         end
       end
 
-      # Runs an `email`, `message` or `logic_branch` step's code for one member, as if they had reached it. Returns what
-      # it would send, or the branch it would take. Nothing is sent. The step's code reads the account with every
-      # account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`. So
-      # previewing, like setting `source_code`, needs `automation:write` and every one of those permissions. OAuth apps
-      # can't be granted all of them, so they can't preview or set step code.
+      # Runs an `email`, `message`, `handwritten_card` or `logic_branch` step's code for one member, as if they had
+      # reached it. Returns what it would send, or the branch it would take. Nothing is sent. The step's code reads the
+      # account with every account-level `:read` permission that both the admin role and Whop AI hold, except
+      # `payout:account:read`. So previewing, like setting `source_code`, needs `automation:write` and every one of
+      # those permissions. OAuth apps can't be granted all of them, so they can't preview or set step code.
       #
       # @param request_options [Hash]
       # @param params [Whop_sdk::AutomationSteps::Types::PreviewAutomationStepsRequest]

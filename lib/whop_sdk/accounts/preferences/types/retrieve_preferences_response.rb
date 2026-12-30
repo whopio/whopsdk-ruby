@@ -69,6 +69,8 @@ module Whop_sdk
 
           field :feedback_options, -> { Internal::Types::Array[Whop_sdk::Accounts::Preferences::Types::RetrievePreferencesResponseFeedbackOptionsItem] }, optional: false, nullable: false
 
+          field :handwritten_cards_payment_method, -> { Whop_sdk::Accounts::Preferences::Types::RetrievePreferencesResponseHandwrittenCardsPaymentMethod }, optional: false, nullable: true
+
           field :invoice_reminder_emails, -> { Internal::Types::Boolean }, optional: false, nullable: false
 
           field :merchant_of_record, -> { Whop_sdk::Accounts::Preferences::Types::RetrievePreferencesResponseMerchantOfRecord }, optional: false, nullable: true

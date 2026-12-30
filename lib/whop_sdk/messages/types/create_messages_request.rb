@@ -14,6 +14,8 @@ module Whop_sdk
 
         field :email_address, -> { String }, optional: true, nullable: false
 
+        field :external_message, -> { Whop_sdk::Messages::Types::CreateMessagesRequestExternalMessage }, optional: true, nullable: false
+
         field :gifs, -> { Internal::Types::Array[Whop_sdk::Messages::Types::CreateMessagesRequestGifsItem] }, optional: true, nullable: false
 
         field :id, -> { String }, optional: true, nullable: false

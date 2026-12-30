@@ -129,6 +129,8 @@ lib/whop_sdk/accounts/preferences/types/retrieve_preferences_response_economic_i
 lib/whop_sdk/accounts/preferences/types/retrieve_preferences_response_economic_intelligence_previous_period.rb
 lib/whop_sdk/accounts/preferences/types/retrieve_preferences_response_feedback_options_item.rb
 lib/whop_sdk/accounts/preferences/types/retrieve_preferences_response_feedback_options_item_category.rb
+lib/whop_sdk/accounts/preferences/types/retrieve_preferences_response_handwritten_cards_payment_method.rb
+lib/whop_sdk/accounts/preferences/types/retrieve_preferences_response_handwritten_cards_payment_method_type.rb
 lib/whop_sdk/accounts/preferences/types/retrieve_preferences_response_merchant_of_record.rb
 lib/whop_sdk/accounts/preferences/types/retrieve_preferences_response_preferred_settlement_currency.rb
 lib/whop_sdk/accounts/preferences/types/retrieve_preferences_response_subscription_failure_behavior.rb
@@ -152,6 +154,8 @@ lib/whop_sdk/accounts/preferences/types/update_preferences_request_dispute_insur
 lib/whop_sdk/accounts/preferences/types/update_preferences_request_economic_intelligence_duration_key.rb
 lib/whop_sdk/accounts/preferences/types/update_preferences_request_feedback_options_item.rb
 lib/whop_sdk/accounts/preferences/types/update_preferences_request_feedback_options_item_category.rb
+lib/whop_sdk/accounts/preferences/types/update_preferences_request_handwritten_cards_payment_method.rb
+lib/whop_sdk/accounts/preferences/types/update_preferences_request_handwritten_cards_payment_method_type.rb
 lib/whop_sdk/accounts/preferences/types/update_preferences_request_merchant_of_record.rb
 lib/whop_sdk/accounts/preferences/types/update_preferences_request_pos_receipt.rb
 lib/whop_sdk/accounts/preferences/types/update_preferences_request_pos_receipt_logo.rb
@@ -183,6 +187,8 @@ lib/whop_sdk/accounts/preferences/types/update_preferences_response_economic_int
 lib/whop_sdk/accounts/preferences/types/update_preferences_response_economic_intelligence_previous_period.rb
 lib/whop_sdk/accounts/preferences/types/update_preferences_response_feedback_options_item.rb
 lib/whop_sdk/accounts/preferences/types/update_preferences_response_feedback_options_item_category.rb
+lib/whop_sdk/accounts/preferences/types/update_preferences_response_handwritten_cards_payment_method.rb
+lib/whop_sdk/accounts/preferences/types/update_preferences_response_handwritten_cards_payment_method_type.rb
 lib/whop_sdk/accounts/preferences/types/update_preferences_response_merchant_of_record.rb
 lib/whop_sdk/accounts/preferences/types/update_preferences_response_preferred_settlement_currency.rb
 lib/whop_sdk/accounts/preferences/types/update_preferences_response_subscription_failure_behavior.rb
@@ -1661,6 +1667,8 @@ lib/whop_sdk/memberships/types/update_memberships_request.rb
 lib/whop_sdk/messages/client.rb
 lib/whop_sdk/messages/types/create_messages_request.rb
 lib/whop_sdk/messages/types/create_messages_request_attachments_item.rb
+lib/whop_sdk/messages/types/create_messages_request_external_message.rb
+lib/whop_sdk/messages/types/create_messages_request_external_message_object.rb
 lib/whop_sdk/messages/types/create_messages_request_gifs_item.rb
 lib/whop_sdk/messages/types/create_messages_request_link_previews_item.rb
 lib/whop_sdk/messages/types/create_messages_request_poll.rb
@@ -3155,6 +3163,7 @@ lib/whop_sdk/types/automation_step_branch_config.rb
 lib/whop_sdk/types/automation_step_config.rb
 lib/whop_sdk/types/automation_step_email_address_sender.rb
 lib/whop_sdk/types/automation_step_email_config.rb
+lib/whop_sdk/types/automation_step_handwritten_card_config.rb
 lib/whop_sdk/types/automation_step_message_config.rb
 lib/whop_sdk/types/automation_step_preview.rb
 lib/whop_sdk/types/automation_step_preview_action_type.rb
@@ -3520,8 +3529,9 @@ lib/whop_sdk/types/external_account_resource.rb
 lib/whop_sdk/types/external_account_resource_type.rb
 lib/whop_sdk/types/external_message.rb
 lib/whop_sdk/types/external_message_email.rb
-lib/whop_sdk/types/external_message_email_object.rb
 lib/whop_sdk/types/external_message_email_status.rb
+lib/whop_sdk/types/external_message_handwritten_card.rb
+lib/whop_sdk/types/external_message_handwritten_card_status.rb
 lib/whop_sdk/types/fee_markup.rb
 lib/whop_sdk/types/fee_markup_list_item.rb
 lib/whop_sdk/types/fee_markup_types.rb

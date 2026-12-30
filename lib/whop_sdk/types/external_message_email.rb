@@ -9,8 +9,6 @@ module Whop_sdk
 
       field :id, -> { String }, optional: false, nullable: false
 
-      field :object, -> { Whop_sdk::Types::ExternalMessageEmailObject }, optional: false, nullable: false
-
       field :opened_at, -> { String }, optional: false, nullable: true
 
       field :status, -> { Whop_sdk::Types::ExternalMessageEmailStatus }, optional: false, nullable: false

@@ -241,7 +241,8 @@ module Whop_sdk
       # copied into the next draft version, whose steps get new IDs and keep their `key`. Every draft step's `issues`
       # must be empty. When the draft has no edits since the last publish, no new version is made. Publishing then only
       # makes a `closed` or `stopped` automation `active` again. Publishing requires Economic Intelligence unless this
-      # is the account's copy of a Whop default.
+      # is the account's copy of a Whop default. Publishing a draft with a `handwritten_card` step also requires
+      # `payment:manage`.
       #
       # @param request_options [Hash]
       # @param params [Hash]
@@ -281,7 +282,8 @@ module Whop_sdk
       # Enrolls members into an active automation at the first step of its published version. These are the members you
       # name, or every member `GET /members` lists with the filters you pass, as they match now. A member already in the
       # automation enrolls again. Enrolling runs in the background, so this returns the automation right away and
-      # `active_enrollments_count` grows as members enroll.
+      # `active_enrollments_count` grows as members enroll. An automation with a `handwritten_card` step also requires
+      # `payment:manage`.
       #
       # @param request_options [Hash]
       # @param params [Whop_sdk::Automations::Types::TriggerAutomationsRequest]

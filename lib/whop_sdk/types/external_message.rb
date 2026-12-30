@@ -2,22 +2,15 @@
 
 module Whop_sdk
   module Types
-    module ExternalMessage
-      # ExternalMessage is an alias for ExternalMessageEmail
+    # The message outside chat that this message was sent or received as. `object` says which kind it is.
+    class ExternalMessage < Internal::Types::Model
+      extend Whop_sdk::Internal::Types::Union
 
-      # @option str [String]
-      #
-      # @return [untyped]
-      def self.load(str)
-        ::JSON.parse(str)
-      end
+      discriminant :object
 
-      # @option value [untyped]
-      #
-      # @return [String]
-      def self.dump(value)
-        ::JSON.generate(value)
-      end
+      member -> { Whop_sdk::Types::ExternalMessageEmail }, key: "EMAIL_MESSAGE"
+
+      member -> { Whop_sdk::Types::ExternalMessageHandwrittenCard }, key: "HANDWRITTEN_CARD"
     end
   end
 end

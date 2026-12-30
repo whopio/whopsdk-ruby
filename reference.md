@@ -27040,7 +27040,7 @@ client.invoices.create(
 <dl>
 <dd>
 
-**metadata:** `Internal::Types::Hash[String, String]` — Up to 50 caller-owned string key/value pairs. An update replaces all of the pairs, and an empty object clears them. The `invoice_memo` key is reserved and ignored. Set `memo` instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed.
+**metadata:** `Internal::Types::Hash[String, String]` — Up to 50 caller-owned string key/value pairs. The `invoice_memo` key is reserved and ignored. Set `memo` instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed.
     
 </dd>
 </dl>
@@ -27362,7 +27362,7 @@ client.invoices.update(id: "id")
 <dl>
 <dd>
 
-**metadata:** `Internal::Types::Hash[String, String]` — Up to 50 caller-owned string key/value pairs. An update replaces all of the pairs, and an empty object clears them. The `invoice_memo` key is reserved and ignored. Set `memo` instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed.
+**metadata:** `Internal::Types::Hash[String, String]` — An update sets the keys you send and keeps the rest. Send a key as `null` to remove it. Up to 50 caller-owned string key/value pairs. The `invoice_memo` key is reserved and ignored. Set `memo` instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed.
     
 </dd>
 </dl>
@@ -30539,7 +30539,7 @@ client.memberships.update(
 <dl>
 <dd>
 
-**metadata:** `Internal::Types::Hash[String, Object]` — Key-value pairs to merge into the membership's metadata. Pass an empty object to clear it.
+**metadata:** `Internal::Types::Hash[String, Object]` — Key-value pairs to merge into the membership's metadata. Pass an empty object to clear it. Keys that Whop manages can't be added or changed.
     
 </dd>
 </dl>

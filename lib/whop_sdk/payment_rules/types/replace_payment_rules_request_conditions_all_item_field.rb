@@ -12,6 +12,7 @@ module Whop_sdk
         CARD_BRAND = "card_brand"
         CARD_FUNDING = "card_funding"
         CARD_BIN = "card_bin"
+        CARD_CURRENCY_MATCH = "card_currency_match"
         BILLING_COUNTRY = "billing_country"
         BILLING_POSTAL_CODE = "billing_postal_code"
         BILLING_CITY = "billing_city"

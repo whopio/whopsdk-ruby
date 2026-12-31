@@ -1594,6 +1594,7 @@ lib/whop_sdk/livestreams/types/start_livestreams_request.rb
 lib/whop_sdk/livestreams/types/unpin_livestreams_request.rb
 lib/whop_sdk/livestreams/types/update_livestreams_request.rb
 lib/whop_sdk/mailing_addresses/client.rb
+lib/whop_sdk/mailing_addresses/types/create_mailing_addresses_request.rb
 lib/whop_sdk/mailing_addresses/types/list_mailing_addresses_request.rb
 lib/whop_sdk/mailing_addresses/types/list_mailing_addresses_response.rb
 lib/whop_sdk/mailing_addresses/types/list_mailing_addresses_response_page_info.rb

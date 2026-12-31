@@ -73,6 +73,50 @@ module Whop_sdk
           end
         end
       end
+
+      # Adds a mailing address for a member of an account. The address is separate from the ones the member saved, which
+      # do not change. It comes first in the member's mailing addresses. If the same address was already added and the
+      # caller can list the member's addresses, that address is returned.
+      #
+      # @param request_options [Hash]
+      # @param params [Whop_sdk::MailingAddresses::Types::CreateMailingAddressesRequest]
+      # @option request_options [String] :base_url
+      # @option request_options [Hash{String => Object}] :additional_headers
+      # @option request_options [Hash{String => Object}] :additional_query_parameters
+      # @option request_options [Hash{String => Object}] :additional_body_parameters
+      # @option request_options [Integer] :timeout_in_seconds
+      #
+      # @example
+      #   client.mailing_addresses.create(
+      #     city: "San Francisco",
+      #     country: "US",
+      #     line1: "500 Howard St",
+      #     member_id: "mber_xxxxxxxxxxxxx"
+      #   )
+      #
+      # @return [Whop_sdk::Types::MailingAddress]
+      def create(request_options: {}, **params)
+        params = Whop_sdk::Internal::Types::Utils.normalize_keys(params)
+        request = Whop_sdk::Internal::JSON::Request.new(
+          base_url: request_options[:base_url] || @base_url || @environment&.dig(:api),
+          method: "POST",
+          path: "mailing_addresses",
+          body: Whop_sdk::MailingAddresses::Types::CreateMailingAddressesRequest.new(params).to_h,
+          request_options: request_options
+        )
+        begin
+          response = @client.send(request)
+        rescue Net::HTTPRequestTimeout
+          raise Whop_sdk::Errors::TimeoutError
+        end
+        code = response.code.to_i
+        if code.between?(200, 299)
+          (response.body.to_s.empty? ? nil : Whop_sdk::Types::MailingAddress.load(response.body))
+        else
+          error_class = Whop_sdk::Errors::ResponseError.subclass_for_code(code)
+          raise error_class.new(response.body, code: code)
+        end
+      end
     end
   end
 end

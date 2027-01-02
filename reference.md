@@ -443,7 +443,7 @@ client.accounts.list
 <dl>
 <dd>
 
-Creates an account. User tokens create business accounts; Account API keys create subaccounts. Tax fields (`tax_remitted_by`, `tax_type`, `product_tax_code_id`, `business_address`, `tax_identifiers`) are configured with Update Account, not at creation.
+Creates an account. User tokens create business accounts. Account API keys create subaccounts. Tax fields (`tax_remitted_by`, `tax_type`, `product_tax_code_id`, `business_address`, `tax_identifiers`) are configured with Update Account, not at creation. Partner codes for subaccounts are not available to all accounts yet.
 </dd>
 </dl>
 </dd>
@@ -473,7 +473,7 @@ client.accounts.create
 <dl>
 <dd>
 
-**affiliate_code:** `String` — A saved partner referral link code for this new business account. An existing primary user referral takes priority. Used with user tokens creating top-level accounts.
+**affiliate_code:** `String` — Code of a partner referral link. The link's partner becomes the new account's partner. The code cannot pay anyone on your platform's team. A code that cannot be used returns a 400 for a new subaccount and has no effect for other accounts. A request that returns an existing subaccount does not change its partner.
     
 </dd>
 </dl>
@@ -1135,7 +1135,7 @@ client.accounts.update(id: "id")
 <dl>
 <dd>
 
-**payment_controls:** `Whop_sdk::Accounts::Types::UpdateAccountsRequestPaymentControls` — Payment controls to change. Only `resolution_center_auto_refund` and `reserve` can change. Whop ignores the other fields, so you can send back the object from `GET`. `resolution_center_auto_refund` requires the `payment:resolution_center` and `company:balance:read` scopes. `reserve` requires `company:balance:read`.
+**payment_controls:** `Whop_sdk::Accounts::Types::UpdateAccountsRequestPaymentControls` — Payment controls to change. Only `resolution_center_auto_refund`, `reserve` and `withdrawal_schedule` can change. Whop ignores the other fields, so you can send back the object from `GET`. `resolution_center_auto_refund` requires the `payment:resolution_center` and `company:balance:read` scopes. `reserve` requires `company:balance:read`. `withdrawal_schedule` requires `company:balance:read`, and `payout:account:update` to change it. Turning automatic withdrawals on, or changing them while on, also requires `payout:withdraw_funds`.
     
 </dd>
 </dl>
@@ -3775,7 +3775,7 @@ client.ads.report_issues(issues: [{
 <dl>
 <dd>
 
-Records hourly stats for a claimed ad and credits the caller for the reported spend. Send the ad's totals so far for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. Hours before the caller's first report on the campaign can be reported too. Only an ad with its own image or video can be reported, except on a search campaign. An ad the caller added can be reported once the business approves it. `breakdowns` can split the hour by audience or placement. They show how the hour spent and are never credited on their own. Whop credits the spend you report. Reserve your margin within the budget before you spend on ads. The API allows up to 25% above the daily budget for unexpected overages. That budget is the ad group's daily budget, or the campaign's when the campaign sets it. On a split campaign, it is the caller's held daily share. A report that would go past it is refused, and the error names the most the ad's hour can hold. Requires a user API key or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403. Anyone not holding the ad's campaign gets a 404.
+Records hourly stats for a claimed ad and credits the caller for the reported spend. Send the ad's totals so far for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. After the campaign is completed, send impressions, likes, comments, and shares without raising spend. Leave spend out then and Whop keeps the spend already recorded for the hour. A higher spend on a completed campaign is refused. Likes, comments, and shares are zero when left out, which replaces what the hour held. Hours before the caller's first report on the campaign can be reported too. Only an ad with its own image or video can be reported, except on a search campaign. An ad the caller added can be reported once the business approves it. `breakdowns` can split the hour by audience or placement. They show how the hour spent and are never credited on their own. Whop credits the spend you report. Reserve your margin within the budget before you spend on ads. The API allows up to 25% above the daily budget for unexpected overages. That budget is the ad group's daily budget, or the campaign's when the campaign sets it. On a split campaign, it is the caller's held daily share. A report that would go past it is refused, and the error names the most the ad's hour can hold. Requires a user API key or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403. Anyone not holding the ad's campaign gets a 404.
 </dd>
 </dl>
 </dd>
@@ -3792,8 +3792,7 @@ Records hourly stats for a claimed ad and credits the caller for the reported sp
 ```ruby
 client.ads.report_stats(
   ad_id: "ad_xxxxxxxxxxxxxx",
-  hour_started_at: "2026-01-01T12:00:00Z",
-  spend: 1.1
+  hour_started_at: "2026-01-01T12:00:00Z"
 )
 ```
 </dd>
@@ -3833,6 +3832,14 @@ client.ads.report_stats(
 <dl>
 <dd>
 
+**comments:** `Whop_sdk::Ads::Types::ReportStatsAdsRequestComments` — Comments on the ad in the hour so far. Zero when left out, which replaces comments already recorded for the hour.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **cost_cap:** `Whop_sdk::Ads::Types::ReportStatsAdsRequestCostCap` — The cost cap the ad runs under on your network now, in USD to the cent. It's the average cost per result the network keeps the ad to. Omit or send `null` when it runs without one.
     
 </dd>
@@ -3857,7 +3864,23 @@ client.ads.report_stats(
 <dl>
 <dd>
 
-**spend:** `Whop_sdk::Ads::Types::ReportStatsAdsRequestSpend` — Total in USD for this ad so far this hour, to the cent, including your margin. For a 5% margin on a 100.00 daily budget, spend 95.00 on ads and report 100.00 across the day.
+**likes:** `Whop_sdk::Ads::Types::ReportStatsAdsRequestLikes` — Likes on the ad in the hour so far. Zero when left out, which replaces likes already recorded for the hour.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**shares:** `Whop_sdk::Ads::Types::ReportStatsAdsRequestShares` — Shares of the ad in the hour so far. Zero when left out, which replaces shares already recorded for the hour.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**spend:** `Whop_sdk::Ads::Types::ReportStatsAdsRequestSpend` — Total in USD for this ad so far this hour, to the cent, including your margin. Required while the campaign is still running. For a 5% margin on a 100.00 daily budget, spend 95.00 on ads and report 100.00 across the day. After the campaign is completed, leave it out to keep the spend already recorded, or send that same spend. A higher spend is refused.
     
 </dd>
 </dl>
@@ -4192,6 +4215,14 @@ client.ads.create
 <dl>
 <dd>
 
+**post_url:** `String` — An optional link to the live social post. Whop stores it and does not fetch the post. Send an empty string to clear it. The ad still needs its uploaded creative.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **primary_texts:** `Internal::Types::Array[Whop_sdk::Ads::Types::CreateAdsRequestPrimaryTextsItem]` — The primary text shown in the ad body. Several entries make text variations.
     
 </dd>
@@ -4475,6 +4506,14 @@ client.ads.update(id: "id")
 <dd>
 
 **headlines:** `Internal::Types::Array[Whop_sdk::Ads::Types::UpdateAdsRequestHeadlinesItem]` — The headline shown on the ad.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**post_url:** `String` — An optional link to the live social post. Whop stores it and does not fetch the post. Send an empty string to clear it. The ad still needs its uploaded creative.
     
 </dd>
 </dl>
@@ -29505,6 +29544,14 @@ client.members.list(
 <dl>
 <dd>
 
+**invoice_statuses:** `Whop_sdk::Members::Types::ListMembersRequestInvoiceStatusesItem` — Only return members with at least one invoice in one of these statuses. A quote is a `draft` invoice. An overdue invoice is `open`. Legacy invoices do not count. A search that takes over 5 seconds returns a 400. Requires `payment:basic:read`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **membership_status:** `Whop_sdk::Members::Types::ListMembersRequestMembershipStatus` — `active` returns members holding at least one membership that currently grants access; `inactive` returns members holding at least one membership that does not. Combined with `product_ids`, `variant_ids`, or `promo_code_ids`, one membership must match all of them.
     
 </dd>
@@ -29577,7 +29624,7 @@ client.members.list(
 <dl>
 <dd>
 
-**query:** `String` — Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope.
+**query:** `String` — Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope. A phone number that matches returns only those members when the credential holds the member:phone:read scope. Numbers collected at checkout or imported into member metadata are searched on the account's newest 50,000 members. A phone search that takes over 5 seconds returns a 400, and more than 120 phone searches a minute return a 429.
     
 </dd>
 </dl>

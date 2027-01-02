@@ -15,7 +15,7 @@ module Whop_sdk
 
       field :qr_code, -> { String }, optional: true, nullable: false
 
-      field :qr_format, -> { String }, optional: true, nullable: false
+      field :qr_format, -> { Whop_sdk::Types::PaymentQrQrFormat }, optional: true, nullable: false
     end
   end
 end

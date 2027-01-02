@@ -30,6 +30,8 @@ module Whop_sdk
 
         field :most_recent_actions, -> { Whop_sdk::Members::Types::ListMembersRequestMostRecentActionsItem }, optional: true, nullable: false
 
+        field :invoice_statuses, -> { Whop_sdk::Members::Types::ListMembersRequestInvoiceStatusesItem }, optional: true, nullable: false
+
         field :membership_status, -> { Whop_sdk::Members::Types::ListMembersRequestMembershipStatus }, optional: true, nullable: false
 
         field :product_ids, -> { String }, optional: true, nullable: false

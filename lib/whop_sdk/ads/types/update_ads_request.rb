@@ -14,6 +14,8 @@ module Whop_sdk
 
         field :headlines, -> { Internal::Types::Array[Whop_sdk::Ads::Types::UpdateAdsRequestHeadlinesItem] }, optional: true, nullable: false
 
+        field :post_url, -> { String }, optional: true, nullable: false
+
         field :primary_texts, -> { Internal::Types::Array[Whop_sdk::Ads::Types::UpdateAdsRequestPrimaryTextsItem] }, optional: true, nullable: false
 
         field :reference_files, -> { Internal::Types::Array[Whop_sdk::Ads::Types::UpdateAdsRequestReferenceFilesItem] }, optional: true, nullable: false

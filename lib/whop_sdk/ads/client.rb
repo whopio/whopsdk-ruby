@@ -59,7 +59,10 @@ module Whop_sdk
 
       # Records hourly stats for a claimed ad and credits the caller for the reported spend. Send the ad's totals so far
       # for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours
-      # are rebuilt from their ads. The spend can go up but never down. Hours before the caller's first report on the
+      # are rebuilt from their ads. The spend can go up but never down. After the campaign is completed, send
+      # impressions, likes, comments, and shares without raising spend. Leave spend out then and Whop keeps the spend
+      # already recorded for the hour. A higher spend on a completed campaign is refused. Likes, comments, and shares
+      # are zero when left out, which replaces what the hour held. Hours before the caller's first report on the
       # campaign can be reported too. Only an ad with its own image or video can be reported, except on a search
       # campaign. An ad the caller added can be reported once the business approves it. `breakdowns` can split the hour
       # by audience or placement. They show how the hour spent and are never credited on their own. Whop credits the
@@ -80,8 +83,7 @@ module Whop_sdk
       # @example
       #   client.ads.report_stats(
       #     ad_id: "ad_xxxxxxxxxxxxxx",
-      #     hour_started_at: "2026-01-01T12:00:00Z",
-      #     spend: 1.1
+      #     hour_started_at: "2026-01-01T12:00:00Z"
       #   )
       #
       # @return [Whop_sdk::Types::AdStat]

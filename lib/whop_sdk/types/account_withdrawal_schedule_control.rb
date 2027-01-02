@@ -8,6 +8,8 @@ module Whop_sdk
       field :frequency, -> { Whop_sdk::Types::AccountWithdrawalScheduleControlFrequency }, optional: false, nullable: false
 
       field :next_payout_date, -> { String }, optional: false, nullable: true
+
+      field :payout_method_id, -> { String }, optional: false, nullable: true
     end
   end
 end

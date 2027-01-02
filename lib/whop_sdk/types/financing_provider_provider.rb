@@ -17,7 +17,6 @@ module Whop_sdk
       ALMA = "alma"
       SPLITIT = "splitit"
       CLARITYPAY = "claritypay"
-      FLEX_PAY = "flex_pay"
     end
   end
 end

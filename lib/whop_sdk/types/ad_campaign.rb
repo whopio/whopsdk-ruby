@@ -31,6 +31,8 @@ module Whop_sdk
 
       field :clicks, -> { Integer }, optional: false, nullable: false
 
+      field :comments, -> { Integer }, optional: false, nullable: false
+
       field :completed_registration_value, -> { Integer }, optional: false, nullable: false
 
       field :completed_registrations, -> { Integer }, optional: false, nullable: false
@@ -93,6 +95,8 @@ module Whop_sdk
 
       field :leads, -> { Integer }, optional: false, nullable: false
 
+      field :likes, -> { Integer }, optional: false, nullable: false
+
       field :link_clicks, -> { Integer }, optional: false, nullable: false
 
       field :next_schedule_change_at, -> { String }, optional: false, nullable: true
@@ -116,6 +120,8 @@ module Whop_sdk
       field :schedule_value, -> { Integer }, optional: false, nullable: false
 
       field :schedules, -> { Integer }, optional: false, nullable: false
+
+      field :shares, -> { Integer }, optional: false, nullable: false
 
       field :special_ad_categories, -> { Internal::Types::Array[Whop_sdk::Types::AdCampaignSpecialAdCategoriesItem] }, optional: false, nullable: false
 

@@ -92,9 +92,9 @@ module Whop_sdk
         end
       end
 
-      # Creates an account. User tokens create business accounts; Account API keys create subaccounts. Tax fields
+      # Creates an account. User tokens create business accounts. Account API keys create subaccounts. Tax fields
       # (`tax_remitted_by`, `tax_type`, `product_tax_code_id`, `business_address`, `tax_identifiers`) are configured
-      # with Update Account, not at creation.
+      # with Update Account, not at creation. Partner codes for subaccounts are not available to all accounts yet.
       #
       # @param request_options [Hash]
       # @param params [Whop_sdk::Accounts::Types::CreateAccountsRequest]

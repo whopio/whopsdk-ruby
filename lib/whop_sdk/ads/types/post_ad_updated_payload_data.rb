@@ -32,6 +32,8 @@ module Whop_sdk
 
         field :issues, -> { Internal::Types::Array[Whop_sdk::Types::AdPlatformIssue] }, optional: false, nullable: false
 
+        field :post_url, -> { String }, optional: false, nullable: true
+
         field :primary_texts, -> { Internal::Types::Array[Whop_sdk::Types::AdText] }, optional: false, nullable: false
 
         field :reference_files, -> { Internal::Types::Array[Whop_sdk::Types::File] }, optional: false, nullable: false

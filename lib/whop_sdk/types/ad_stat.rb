@@ -15,11 +15,17 @@ module Whop_sdk
 
       field :clicks, -> { Integer }, optional: false, nullable: false
 
+      field :comments, -> { Integer }, optional: false, nullable: false
+
       field :cost_cap, -> { Whop_sdk::Types::Money }, optional: false, nullable: true
 
       field :hour_started_at, -> { String }, optional: false, nullable: false
 
       field :impressions, -> { Integer }, optional: false, nullable: false
+
+      field :likes, -> { Integer }, optional: false, nullable: false
+
+      field :shares, -> { Integer }, optional: false, nullable: false
 
       field :spend, -> { Whop_sdk::Types::Money }, optional: false, nullable: false
     end

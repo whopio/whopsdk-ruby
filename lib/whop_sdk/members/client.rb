@@ -41,6 +41,7 @@ module Whop_sdk
       # @option params [Integer, nil] :usd_total_spent_min
       # @option params [Integer, nil] :usd_total_spent_max
       # @option params [Whop_sdk::Members::Types::ListMembersRequestMostRecentActionsItem, nil] :most_recent_actions
+      # @option params [Whop_sdk::Members::Types::ListMembersRequestInvoiceStatusesItem, nil] :invoice_statuses
       # @option params [Whop_sdk::Members::Types::ListMembersRequestMembershipStatus, nil] :membership_status
       # @option params [String, nil] :product_ids
       # @option params [String, nil] :variant_ids
@@ -96,6 +97,7 @@ module Whop_sdk
         query_params["usd_total_spent_min"] = params[:usd_total_spent_min] if params.key?(:usd_total_spent_min)
         query_params["usd_total_spent_max"] = params[:usd_total_spent_max] if params.key?(:usd_total_spent_max)
         query_params["most_recent_actions"] = params[:most_recent_actions] if params.key?(:most_recent_actions)
+        query_params["invoice_statuses"] = params[:invoice_statuses] if params.key?(:invoice_statuses)
         query_params["membership_status"] = params[:membership_status] if params.key?(:membership_status)
         query_params["product_ids"] = params[:product_ids] if params.key?(:product_ids)
         query_params["variant_ids"] = params[:variant_ids] if params.key?(:variant_ids)
